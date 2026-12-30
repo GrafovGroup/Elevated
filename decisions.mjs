@@ -10,8 +10,8 @@ export const additions={
  'learning':['Training & funding|Formation et financement','Elevator careers, training and accessibility funding|Carrières en ascenseurs, formation et financement de l’accessibilité','Find apprenticeship and continuing education contacts, explore elevator jobs and check official accessibility funding information.|Explorez les emplois en ascenseurs, trouvez les ressources de formation et consultez les programmes publics d’accessibilité.','crew','case']
 }
 export function decisionPage(id,ctx){
- const {t,link,crumb,photo,extraAlt,over,url}=ctx
- const [,,desc,pic]=additions[id]
+ const {t,link,crumb,photo,over,url}=ctx
+ const [,,desc]=additions[id]
  const compare=id==='compare-contracts',life=id==='repair-or-modernize',switching=id==='switch'
  const headline={
    'compare-contracts':'Compare maintenance contracts.|Comparez les contrats d’entretien.',
@@ -21,7 +21,7 @@ export function decisionPage(id,ctx){
    'technical-library':'Elevator planning guides and drawings|Plans et fiches techniques d’ascenseurs',
    learning:'Elevator training and accessibility funding|Métiers de l’ascenseur et aides à l’accessibilité'
  }[id]
- const head=`<section class="decision-head"><div>${crumb}<h1>${t(headline)}</h1><p>${t(desc)}</p></div><div>${photo(pic,t(extraAlt[pic]),true)}</div></section>`
+ const head=`<section class="decision-head"><div>${crumb}<h1>${t(headline)}</h1><p>${t(desc)}</p></div><div>${photo(id)}</div></section>`
  if(!compare&&!life&&!switching)return head+library(id,ctx)
  const how=life?[
  ['How are the costs compared?|Comment comparer les coûts?',

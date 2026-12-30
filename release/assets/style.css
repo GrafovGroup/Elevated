@@ -100,7 +100,7 @@ h2{font-size:clamp(42px,3.85vw,118px)}
 .visual{position:relative;min-height:38vw;overflow:hidden}
 .visual img{position:absolute;inset:0}
 .visual.service img{object-position:88% center}
-.visual.home img{object-position:76% center}
+.visual.home-elevators img{object-position:76% center}
 .visual.escalator img{object-position:87% center}
 .visual.lobby img{object-position:87% center}
 .story{align-self:center;padding:var(--section) var(--pad)}
@@ -326,6 +326,7 @@ form h2{font-size:1.8em}
 
 .ad-preview{align-self:center}
 .ad-preview>div:first-child{position:relative;aspect-ratio:1}
+:lang(fr) #poster{top:12.5%;left:32.5%;height:56.6%;width:35%}
 #poster{position:absolute;top:10.8%;height:58.5%;left:32.3%;width:35.4%;background:#111;object-fit:contain}
 .art-controls{display:flex;align-items:center;gap:1rem;padding:1.5rem var(--pad);flex-wrap:wrap;background:#1c1b18}
 .art-controls label{cursor:pointer;position:relative;overflow:hidden}

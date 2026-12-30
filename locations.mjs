@@ -26,19 +26,18 @@ export function locationInfo(id,t){
  if(!code)return {
    title:t('Elevator Services by City in Canada|Services d’ascenseurs par ville au Canada'),
    heading:t('Elevator service<br>by city.|Services d’ascenseurs<br>par ville.'),
-   description:t('Find your city or province to plan elevator maintenance, repairs, modernization or installation. Confirm availability for your building and equipment.|Trouvez votre ville ou votre province pour planifier l’entretien, la réparation, la modernisation ou l’installation d’un ascenseur. Précisez votre équipement.'),
-   image:'bank'
+   description:t('Find your city or province to plan elevator maintenance, repairs, modernization or installation. Confirm availability for your building and equipment.|Trouvez votre ville ou votre province pour planifier l’entretien, la réparation, la modernisation ou l’installation d’un ascenseur. Précisez votre équipement.')
  }
- const [,name,article,image]=regions[code]
+ const [,name,article]=regions[code]
  const heading=t('Elevator services in |Services d’ascenseurs ')+t(name.split('|')[0]+'|'+article)
  const list=top(code).map(city=>displayCity(city,t)).join(', ')
- return {title:heading,heading,description:t('Plan elevator maintenance, repairs and installation in |Planifiez l’entretien, la réparation et l’installation d’ascenseurs ')+t(name.split('|')[0]+'|'+article)+'. '+list+'. '+t('Check availability by site.|Vérifiez la disponibilité par site.'),image}
+ return {title:heading,heading,description:t('Plan elevator maintenance, repairs and installation in |Planifiez l’entretien, la réparation et l’installation d’ascenseurs ')+t(name.split('|')[0]+'|'+article)+'. '+list+'. '+t('Check availability by site.|Vérifiez la disponibilité par site.')}
 }
 export function cityOptions(t,code){
  return (code?[code]:codes).map(k=>cities[k].map(s=>`<option data-province="${k}" value="${displayCity(s,t)}" label="${k}"></option>`).join('')).join('')
 }
 const actionText=t=>t('Plan a request|Préparer une demande')
-export function locations({id,t,url,label,ask,over,photo,extraAlt,services}){
+export function locations({id,t,url,label,ask,over,photo,services}){
  const code=regionIds[id], info=locationInfo(id,t)
  const [,,,,authority,authorityUrl,brief]=regions[code]||[]
  const here=key=>t(regions[key][1])
@@ -49,7 +48,7 @@ export function locations({id,t,url,label,ask,over,photo,extraAlt,services}){
  const hero=`<section class="detail location-head"><div class="story">${crumb}
  <h1>${info.heading}</h1><p>${code?t(brief):t('Choose a city to plan elevator maintenance, repairs, modernization or a new installation. We’ll confirm whether we can serve your building.|Choisissez une ville pour planifier l’entretien, la réparation, la modernisation ou l’installation d’un ascenseur. Nous vérifierons si nous pouvons desservir votre immeuble.')}</p>
  ${code?`<a class="under" href="#directory">${t('Browse communities|Parcourir les localités')} ${i('down')}</a>`:`<label class="location-search js">${i('search')}<input type="search" aria-label="${search}" placeholder="${search}" data-find-city maxlength="80" autocomplete="off"></label><div class="nearby" data-suggest></div>`}
- </div><div class="visual ${info.image}">${photo(info.image,t(extraAlt[info.image]),true)}</div></section>`
+ </div><div class="visual">${photo(id)}</div></section>`
  if(!code)return hero+`<section class="block area-list">
  <div class="area-title"><h2>${t('Provinces and territories|Provinces et territoires')}</h2><span data-city-results role="status"></span></div>
  <div class="area-groups">${codes.map(k=>`<section class="area-group" data-region="${k}" data-terms="${regions[k][1]} ${k}">

@@ -10,12 +10,13 @@ import {relatedHeadings} from './subheadings.mjs'
 import {requestHeadings} from './section-headings.mjs'
 import {guide} from './guide.mjs'
 import {symbol,allBrands,fronts} from './concepts.mjs'
-import {networks,photos} from './extended.mjs'
+import {networks} from './extended.mjs'
+import {picture,photoTag} from './pictures.mjs'
 import {directory,groups,intake,specs} from './directory.mjs'
 import {config,makeStudio,designFields} from './studio.mjs'
 import {planner,checks} from './planner.mjs'
 import {mkdirSync,writeFileSync,cpSync} from 'node:fs'
-import {services,finishes} from './catalogue.mjs'
+import {services} from './catalogue.mjs'
 import {icon as i,maple} from './icons.mjs'
 import {mkdtempSync,existsSync,renameSync,readFileSync} from 'node:fs'
 const live=process.argv.includes('--release')
@@ -25,19 +26,12 @@ cpSync('assets',root+'/assets',{recursive:true,filter:file=>!file.split('/').som
 writeFileSync(root+'/assets/mark-1.svg',symbol().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#dcbc8f'))
 writeFileSync(root+'/assets/expand.svg',i('chev').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#805a28'))
 const pages = Object.fromEntries(services.map(s=>[s.id,s]))
-const slides=[
- ['lobby','installation','Commercial elevators|Ascenseurs commerciaux','Open bronze elevator in a dark stone lobby|Ascenseur en bronze ouvert dans un hall en pierre sombre'],
- ['home','home-elevators','Home elevators|Ascenseurs résidentiels','Glass home elevator beside an oak staircase|Ascenseur vitré près d’un escalier en chêne'],
- ['service','maintenance','Elevator maintenance|Entretien d’ascenseurs','Technician reviewing elevator equipment with a tablet|Technicien examinant le système de traction avec une tablette'],
- ['escalator','escalators','Escalators|Escaliers mécaniques','Escalators with illuminated handrails|Escaliers mécaniques aux rampes lumineuses']
-]
 const commercialSlides=[
- ['atrium','passenger-elevators','Passenger elevators|Ascenseurs de passagers','Glass elevators overlooking the Toronto skyline at dusk|Ascenseurs vitrés surplombant Toronto au crépuscule'],
- slides[2],
- ['lobby','modernization','Elevator modernization|Modernisation d’ascenseurs',slides[0][3]],
- slides[3]
+ ['atrium','passenger-elevators','Passenger elevators|Ascenseurs de passagers'],
+ ['service','maintenance','Elevator maintenance|Entretien d’ascenseurs'],
+ ['lobby','modernization','Elevator modernization|Modernisation d’ascenseurs'],
+ ['escalator','escalators','Escalators|Escaliers mécaniques']
 ]
-const photo=(name,alt='',priority=false)=>`<img src="/assets/images/${name}.webp" alt="${alt}" ${priority?'fetchpriority="high"':'loading="lazy"'}>`
 const routes=['',...Object.keys(pages),'request','locations',...Object.keys(regionIds),...workIds,...Object.keys(companyPages)]
 function route(name,fr){
  const slug=fr?name.replace(/^locations(?=\/|$)/,'regions').replace('/british-columbia','/colombie-britannique').replace('/new-brunswick','/nouveau-brunswick').replace('/nova-scotia','/nouvelle-ecosse').replace('/prince-edward-island','/ile-du-prince-edouard').replace('/newfoundland-and-labrador','/terre-neuve-et-labrador').replace('/northwest-territories','/territoires-du-nord-ouest'):name
@@ -60,14 +54,9 @@ const areaLink=`<a href="${url('locations')}">${t('Service areas|Régions')}</a>
 const mega=(name,sections)=>`<details class="menu mega"><summary>${name} ${i('chev')}</summary><div>${sections.map(([heading,items])=>`<section><strong>${t(heading)}</strong>${links(items,true)}</section>`).join('')}</div></details>`
 const dropdown=(name,ids)=>`<details class="menu"><summary>${name} ${i('chev')}</summary><div>${links(ids,true)}</div></details>`
 const language=(id,compact=false)=>`<a class="lang" data-language href="${url(id,true)}" hreflang="${fr?'en':'fr'}" lang="${fr?'en':'fr'}" aria-label="${fr?'EN — English':'FR — Français'}">${i('globe')}${compact?t('FR|EN'):t('Français|English')}</a>`
-const extraAlt={...photos,
-  stair:'Upholstered stairlift on an oak staircase|Monte-escalier à siège rembourré dans un escalier en chêne',
-  parts:'Elevator call buttons and roller assembly|Boutons d’appel et galet d’ascenseur',
-  advert:'A portrait advertising screen inside a walnut elevator|Écran publicitaire vertical dans une cabine en noyer',
-  accessibility:'Glass wheelchair platform lift beside lobby stairs|Plateforme pour fauteuil roulant près des marches du hall'
-}
+const photo=(id,mode)=>photoTag(id,fr,mode)
 const over=txt=>`<div class="over">${txt}</div>`
-const work=commercial({t,url,over,ask,photo,extraAlt})
+const work=commercial({t,url,over,ask,photo})
 const header=id=>`<a class="skip" href="#main">${t('Skip to content|Aller au contenu')}</a>
 <header>${logo}
 <nav id="nav" aria-label="${t('Main|Principal')}">
@@ -94,7 +83,7 @@ function hero(){
 <div class="actions"><a href="${url('compare-contracts')}" class="button gold">${t('Compare maintenance contracts|Comparer les contrats d’entretien')} ${i('ne')}</a><a href="${url('repair-or-modernize')}" class="button outline">${t('Repair or modernize?|Réparer ou moderniser?')} ${i('ne')}</a></div>
 ${ask('repairs',t('Request a non-emergency repair|Demander une réparation non urgente'),'under repair-link')}`
  return `<section class="hero commercial" aria-label="${t('Elevated solutions|Solutions Elevated')}" data-slide="0">
-<div class="scenes">${images.map(([p,,,alt],ix)=>`<div class="scene ${p} ${ix?'':'current'}" aria-hidden="${!!ix}">${p==='atrium'?`<div class="lift-stage">${photo(p,t(alt),true)}<canvas aria-hidden="true" width="544" height="1024"></canvas></div>`:photo(p,t(alt),!ix).replace('src=', 'data-slide-src=')}</div>`).join('')}</div>
+<div class="scenes">${images.map(([p],ix)=>`<div class="scene ${p} ${ix?'':'current'}" aria-hidden="${!!ix}">${p==='atrium'?`<div class="lift-stage">${photo('')}<canvas aria-hidden="true" width="544" height="1024"></canvas></div>`:photo('home-'+p,'slide')}</div>`).join('')}</div>
 <div class="intro">${intro}</div>
 <div class="slidebar">
 <div class="controls js"><button data-shift="-1" aria-label="${t('Previous image|Image précédente')}">${i('prev')}</button><button data-shift="1" aria-label="${t('Next image|Image suivante')}">${i('next')}</button>
@@ -102,30 +91,27 @@ ${ask('repairs',t('Request a non-emergency repair|Demander une réparation non u
 <span class="count">01</span><span class="track"><span></span></span><span class="total">04</span></div>
 <div class="captions" aria-live="polite">${images.map(([,id,name],ix)=>`<a href="${url(id)}" ${ix?'hidden':''}>${t(name)}${i('ne')}</a>`).join('')}</div>
 </div></section>`}
-const tile=name=>{
- const width=['accessibility','advert','parts'].includes(name)?1254:1536
- return `<span class="photo-strip ${name}"><img src="/assets/images/${name}-720.webp" srcset="/assets/images/${name}-720.webp 720w, /assets/images/${name}.webp ${width}w" sizes="(max-width:760px) 94vw, (max-width:1120px) 46vw, 31vw" decoding="async" loading="lazy" alt="${t(extraAlt[name])}"></span>`
-}
+const tile=name=>`<span class="photo-strip ${name}">${photo('home-'+name,'tile')}</span>`
 const solutions=directory({t,url,label,pages,over,ask,tile})
-const modernization=`<section class="feature dark"><div class="visual machine">${photo('machine',t(photos.machine))}</div>
+const modernization=`<section class="feature dark"><div class="visual machine">${photo('home-machine','lazy')}</div>
 <div class="story">${over(t('Modernization|Modernisation'))}<h2>${t('When is it time to upgrade?|Quand moderniser votre ascenseur?')}</h2>
 <p>${t('When the same problems keep coming back, compare the cost of another repair with the benefits of replacing aging equipment.|Lorsque les mêmes pannes se répètent, comparez le coût d’une autre réparation aux avantages d’un remplacement.')}</p>
 <div class="questions">
 ${[['Long waits at peak hours|Longues attentes aux heures de pointe','Check when queues form. Reviewing dispatch settings and traffic patterns can help separate control issues from capacity limits.|Repérez les heures où des files se forment. L’analyse des commandes et de l’achalandage aide à distinguer les problèmes de répartition et de capacité.'],['Recurring door faults|Pannes de portes récurrentes','Group recent service calls by landing and car to see whether the same operator or landing door keeps interrupting service.|Regroupez les interventions par étage et par cabine pour repérer les pannes répétées d’un mécanisme ou d’une porte palière.'],['Parts becoming harder to find|Pièces difficiles à trouver','List components with long lead times. A phased replacement plan can prioritize the ones most likely to extend the next outage.|Dressez la liste des pièces aux longs délais de livraison. Un plan par étapes permet de prioriser celles qui risquent de prolonger une panne.']].map(([q,a])=>`<details><summary>${t(q)}${i('plus')}</summary><p>${t(a)}</p></details>`).join('')}</div>
 <a href="${url('modernization')}" class="under">${t('Explore modernization|Découvrir la modernisation')} ${i('ne')}</a></div></section>`
-const studio=makeStudio(t,ask,over)
+const studio=makeStudio(t,ask,over,photo)
 const industry=`<section class="block industry" id="industry">${over(t('Industry|Industrie'))}<h2>${t('Beyond the ride.|Au-delà du trajet.')}</h2><div>${more.map((id,ix)=>`<a href="${url(id)}">${tile(pages[id].photo)}<h3>${label(id)} ${i('ne')}</h3><p>${t(['Explore technical, design and project roles.|Explorez les postes en technique, en design et en gestion.','Plan a campaign or host a screen in your building.|Planifiez une campagne ou accueillez un écran.','Request pricing for a specific part or accessory.|Obtenez un prix pour une pièce ou un accessoire.'][ix])}</p></a>`).join('')}</div></section>`
-const home=fronts({t,url,label,ask,photo,over,hero,pages})+work.shortcuts+solutions+modernization+areaLinks(t,url,over)+studio+industry
+const home=fronts({t,url,label,hero,pages})+work.shortcuts+solutions+modernization+areaLinks(t,url,over)+studio+industry
 
 const options=(pairs)=>pairs.map(([key,value])=>`<option value="${key}">${t(value)}</option>`).join('')
 const board=`<section class="block board" id="board"><h2>${t('No current openings|Aucun poste à pourvoir')}</h2>
 <p>${t('Check back for confirmed opportunities. To explore training and apprenticeship routes, visit our learning centre.|Revenez pour consulter les postes confirmés. Pour en savoir plus sur les formations et l’apprentissage, consultez notre centre de ressources.')}</p>
 <div class="actions"><a class="button ink" href="${url('learning')}">${t('Explore training|Consulter les formations')} ${i('ne')}</a>${ask('jobs',t('Job board enquiries|Questions sur les offres'),'under','ne','data-opt="2"')}</div></section>`
-const adPreview=`<div class="ad-preview"><div>${photo('advert',t(extraAlt.advert),true)}<img alt="${t('Your artwork|Votre visuel')}" id="poster" hidden></div>
+const adPreview=`<div class="ad-preview"><div>${photo('advertising')}<img alt="${t('Your artwork|Votre visuel')}" id="poster" hidden></div>
 <div class="art-controls js"><label class="button outline">${i('plus')}${t('Try your artwork|Essayer mon visuel')}<input type="file" accept="image/png,image/jpeg,image/webp" id="art"></label><button id="reset-ad" hidden>${t('Remove|Retirer')}</button>
 <small>${t('Portrait JPG, PNG or WebP · 8 MB max. Your image stays on this device and clears when you leave this page.|JPG, PNG ou WebP vertical · 8 Mo max. Votre image reste sur cet appareil et s’efface à la sortie de la page.')}</small><span role="status"></span></div></div>`
 function detail(s){
-let {id,photo:pic,group,desc,opts,note}=s
+let {id,group,desc,opts,note}=s
 let cta=id==='jobs'?t('Check openings|Consulter les postes'):id==='interiors'?t('Design your cab in 3D|Créer votre cabine en 3D'):id==='repairs'?t('Request service|Demander un service'):quote
 let related=({stairlifts:['accessibility','home-elevators'],accessibility:['stairlifts','home-elevators'],installation:['home-elevators','accessibility'],modernization:['interiors','consulting'],interiors:['modernization','advertising'],maintenance:['repairs','modernization'],repairs:['maintenance','parts']})[id]||['maintenance','installation']
 const relatedAreas=networks.filter(set=>set.includes(id)).flat().filter(other=>other!==id)
@@ -134,8 +120,8 @@ return `<section class="detail">
 <div class="story"><div class="crumb" role="navigation" aria-label="${t('Breadcrumb|Fil d’Ariane')}"><a href="${url()}">${t('Home|Accueil')}</a>${i('next')}<span>${label(id)}</span></div>
 <h1>${serviceHeadings[id]?.[fr?'fr':'en']??serviceName(s,t)}</h1><p>${t(desc)}</p>
 ${id==='jobs'||id==='interiors'?`<a class="button gold" href="#${id==='jobs'?'board':'studio'}">${cta}${i('down')}</a>`:ask(id,cta)}${work.detailCta(id)}</div>
-${id==='advertising'?adPreview:`<div class="visual ${pic}">${photo(pic,t(extraAlt[pic]??slides.find(([p])=>p===pic)?.[3]??finishes.find(([p])=>p===pic)[2]),true)}</div>`}</section>
-${id==='jobs'?board:`${id==='interiors'?makeStudio(t,ask,over,true):id==='modernization'?planner(t,over,ask):''}
+${id==='advertising'?adPreview:`<div class="visual ${id}">${photo(id)}</div>`}</section>
+${id==='jobs'?board:`${id==='interiors'?makeStudio(t,ask,over,photo,true):id==='modernization'?planner(t,over,ask):''}
 ${id==='monitoring'?work.report():''}
 ${id==='interiors'?`<div class="cab-compare"><a class="under" href="${url('repair-or-modernize')}">${t('Include these finishes in a modernization plan|Inclure ces finitions dans un plan de modernisation')} ${i('ne')}</a></div>`:''}
 ${guide(id,t,ask,label,over)}
@@ -152,7 +138,8 @@ ${s.id==='modernization'?checks(t,'plan-'):''}
 const request=`<section class="request"><div class="story">${over('Elevated')}<h1>${t('Your request.|Votre demande.')}</h1><p>${t('Tell us what you need and where. We’ll use the location to check service availability and the scope to prepare next steps.|Précisez vos besoins et le lieu. Nous pourrons vérifier la disponibilité du service et planifier les prochaines étapes.')}</p>
 <p class="preview">${t('For an active outage, use the service contact in your agreement. This form cannot dispatch emergency assistance.|Pour une panne en cours, utilisez les coordonnées de service de votre contrat. Ce formulaire ne déclenche aucune intervention d’urgence.')}</p>
 <a class="back" href="${url('contact')}">${t('Use the short contact form|Utiliser le formulaire abrégé')} ${i('ne')}</a>
-<a class="back" href="${url()}#solutions">${i('prev')}${t('Explore solutions|Nos solutions')}</a></div>
+<a class="back" href="${url()}#solutions">${i('prev')}${t('Explore solutions|Nos solutions')}</a>
+${photo('request','lazy')}</div>
 <form class="js" method="dialog" id="inquiry" autocomplete="on" aria-labelledby="details-title">
 <div id="edit"><h2 id="details-title">${t('Request details|Détails de la demande')}</h2>
 ${select('service','What do you need?|Que recherchez-vous?',[['','Select a service|Choisir un service'],...services.map(s=>[s.id,s.title]),['other','Other enquiry|Autre demande']],true)}
@@ -185,20 +172,20 @@ ${live?'':`<p class="preview-only">${t('Private preview. Delivery is disabled.|A
 for(const id of routes) {
 const local=id==='locations'||regionIds[id]
 const tool=workPages[id]
-const geo=companyPages[id]?{title:t(companyPages[id][0]),description:t(companyPages[id][1]),image:'lobby'}:local?locationInfo(id,t):tool?{title:t(tool[1]),description:t(tool[2]),image:tool[3]}:null
+const geo=companyPages[id]?{title:t(companyPages[id][0]),description:t(companyPages[id][1])}:local?locationInfo(id,t):tool?{title:t(tool[1]),description:t(tool[2])}:null
 const title=geo?.title??(id==='request'?t('Elevator service and quote requests|Demandes de service et de prix'):id?serviceName(pages[id],t):t('Commercial Elevator Supply & Service in Canada|Ascenseurs commerciaux et entretien au Canada'))
 const description=geo?.description??(pages[id]?t(pages[id].desc):id==='request'?t('Prepare an elevator service or project request. Review your equipment, location and contact details, then send your request or save a copy.|Préparez votre demande de service ou de projet. Vérifiez votre équipement, votre localité et vos coordonnées avant d’envoyer la demande ou d’en conserver une copie.'):t('Plan commercial elevator maintenance, repairs, modernization and installation in Canada. Compare passenger and freight elevators, escalators and accessibility lifts.|Planifiez l’entretien, la réparation, la modernisation et l’installation d’ascenseurs au Canada. Comparez monte-charges, escaliers mécaniques et plateformes.'))
 let path=root+url(id)
 mkdirSync(path,{recursive:true})
 writeFileSync(path+'index.html',`<!doctype html>
 <html lang="${fr?'fr':'en'}-CA" class="nojs" data-layout="commercial" data-logo="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-${searchHead({live,id,fr,t,url,title,description,image:geo?.image||pages[id]?.photo||'atrium',service:pages[id]})}
+${searchHead({live,id,fr,t,url,title,description,image:picture(id,fr),service:pages[id]})}
 <link rel="stylesheet" href="/assets/areas.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/geist.woff2">
 ${!id?'<script src="/assets/atrium.js" defer></script>':''}
 <script src="/assets/identity.js"></script><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/launch.css"><link rel="stylesheet" href="/assets/concepts.css"><link rel="stylesheet" href="/assets/emblem.css">${['','interiors','request'].includes(id)?`<link rel="stylesheet" href="/assets/studio.css"><script src="/assets/cabin.js" defer></script><script src="/assets/room.js" defer></script><script src="/assets/ride.js" defer></script><script src="/assets/look.js" defer></script><script src="/assets/designer.js" data-config="${config}" defer></script>`:''}<link rel="stylesheet" href="/assets/commercial.css"><link rel="stylesheet" href="/assets/decisions.css">${id==='request'?'<script src="/assets/vendor/formspree-ajax-1.1.5.js" defer></script><script src="/assets/delivery.js" defer></script>':''}<script src="/assets/site.js" defer></script>${tool||id==='request'||id==='monitoring'?'<script src="/assets/library.js" defer></script><script src="/assets/decisions.js" defer></script><script src="/assets/commercial.js" defer></script>':''}</head>
 <body id="top" class="${id?'inner':'front'}">${header(id)}
-<main id="main">${!id?home:companyPages[id]?info({id,t,url,over,photo,i,live}):tool?work.render(id):local?locations({id,t,url,label,ask,over,photo,extraAlt,services}):id==='request'?request:detail(pages[id])}</main>${footer(id)}</body></html>`)
+<main id="main">${!id?home:companyPages[id]?info({id,t,url,over,photo,i,live}):tool?work.render(id):local?locations({id,t,url,label,ask,over,photo,services}):id==='request'?request:detail(pages[id])}</main>${footer(id)}</body></html>`)
 }
 }
 writeFileSync(root+'/robots.txt',live?'User-agent: *\nAllow: /\nSitemap: https://elevated.ca/sitemap.xml\n':'User-agent: *\nDisallow: /\n')
@@ -209,7 +196,7 @@ if(live){
 }
 for(const [prefix,lang] of [['','en'],['/fr','fr']]){
  const fr=lang==='fr',base=prefix+'/'
- writeFileSync(root+prefix+'/404.html',`<!doctype html><html lang="${lang}-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${fr?'Page introuvable':'Page not found'} — Elevated</title><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/launch.css"></head><body><main class="missing"><a class="logo" aria-label="Elevated" href="${base}">${allBrands}</a><div>404</div><h1>${fr?'Page introuvable':'Page not found'}</h1><p>${fr?'Retrouvez un service ou reprenez votre comparaison.':'Find a service or return to your comparison.'}</p><div class="actions"><a class="button gold" href="${base}">${fr?'Accueil':'Home'}</a><a class="button outline" href="${base}compare-contracts/">${fr?'Comparer les contrats':'Compare contracts'}</a><a class="under" href="${fr?'/':'/fr/'}">${fr?'English':'Français'}</a></div></main></body></html>`)
+ writeFileSync(root+prefix+'/404.html',`<!doctype html><html lang="${lang}-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${fr?'Page introuvable':'Page not found'} — Elevated</title><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/launch.css"></head><body><main class="missing"><a class="logo" aria-label="Elevated" href="${base}">${allBrands}</a><div class="missing-content"><div><div>404</div><h1>${fr?'Page introuvable':'Page not found'}</h1><p>${fr?'Retrouvez un service ou reprenez votre comparaison.':'Find a service or return to your comparison.'}</p><div class="actions"><a class="button gold" href="${base}">${fr?'Accueil':'Home'}</a><a class="button outline" href="${base}compare-contracts/">${fr?'Comparer les contrats':'Compare contracts'}</a><a class="under" href="${fr?'/':'/fr/'}">${fr?'English':'Français'}</a></div></div>${photoTag("missing",fr)}</div></main></body></html>`)
 }
 if(existsSync(dest)){
  mkdirSync('private/builds',{recursive:true})

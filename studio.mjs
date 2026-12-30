@@ -46,7 +46,7 @@ function ridePanel(t){
  <button type="button" data-back-design>${icon('prev')}${t('Back to design|Retour au design')}</button>
  </div>`
 }
-export function makeStudio(t,ask,over,interiorPage=false){
+export function makeStudio(t,ask,over,photo,interiorPage=false){
  const sub=t('Choose a collection, then customize each finish. Tap a marker to change that part of the cab.|Choisissez une collection et personnalisez les finis. Touchez un repère pour modifier cet élément de la cabine.')
  const undo=t('Undo|Annuler')
  const expand=t('Enlarge design|Agrandir le visuel')
@@ -80,7 +80,7 @@ export function makeStudio(t,ask,over,interiorPage=false){
  <h2 id="studio-title">${t(interiorPage?'Choose your cab finishes|Choisissez les finis de la cabine':'Design your cab.|Créez votre cabine.')}</h2><p>${sub}</p></div>
  <div class="cab-stage"><div class="cab-viewer">
  <div class="cab-art">
- <img class="cab-fallback" width="1254" height="1254" src="/assets/images/yorkville.webp" loading="lazy" alt="${t('Walnut cab with a bronze handrail and limestone floor|Cabine en noyer avec main courante en bronze et sol en calcaire')}">
+ ${photo(interiorPage?'studio-alt':'home-studio','fallback')}
  <canvas width="1254" height="1254" role="img" aria-label="${name}"></canvas>
  <div class="markers" hidden>${keys.map(key=>`<button data-pin="${key}" aria-label="${t(materials[key][0])}" aria-controls="choices-${key}" title="${t(materials[key][0])}"><span>${icon('plus')}</span></button>`).join('')}${tools}</div>
  </div>
@@ -89,7 +89,7 @@ export function makeStudio(t,ask,over,interiorPage=false){
  </div>
  <div class="cab-editor js">
  <div class="collections" role="group" aria-label="${t('Collections|Collections')}">
- ${finishes.map(([id,n])=>`<button type="button" aria-pressed="false" data-finish="${id}"><img width="48" height="48" loading="lazy" data-material="/assets/images/${id}.webp" alt="">${n}</button>`).join('')}</div>
+ ${finishes.map(([id,n])=>`<button type="button" aria-pressed="false" data-finish="${id}"><span class="finish-palette" aria-hidden="true"></span>${n}</button>`).join('')}</div>
  <div class="cab-tabs" role="group" aria-label="${t('Customize|Personnaliser')}">
  ${keys.map(key=>`<button type="button" id="tab-${key}" data-category="${key}" aria-expanded="false" aria-controls="choices-${key}">${glyph(materials[key][1])}<span>${t(materials[key][0])}</span></button>`).join('')}</div>
  ${keys.map(key=>`<div class="choice-panel" role="group" id="choices-${key}" aria-labelledby="tab-${key}" hidden>

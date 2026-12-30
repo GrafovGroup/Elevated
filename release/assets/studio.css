@@ -30,7 +30,10 @@
 .collections{gap:.55em}
 .collections button{border:1px solid #c9c6bd;flex:1;display:flex;align-items:center;gap:.72em;padding:.55em;border-radius:.4em;font-size:.89em;font-weight:490;letter-spacing:-.02em;min-height:44px}
 .collections button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--coal);border-color:var(--coal);background:white}
-.collections img{width:2.35em;height:2.35em;object-fit:cover;border-radius:.23em}
+.finish-palette{display:block;flex:none;width:2.35em;height:2.35em;border-radius:.23em;box-shadow:inset 0 0 0 1px #0001;background:linear-gradient(125deg,var(--panel) 48%,var(--rail) 49%,var(--rail) 62%,var(--floor) 63%)}
+[data-finish=yorkville]{--panel:#713920;--rail:#ca9c59;--floor:#e3d1b5}
+[data-finish=pacific]{--panel:#c99461;--rail:#a4a4a3;--floor:#efe7df}
+[data-finish=metropolitan]{--panel:#231e1b;--rail:#a6aaac;--floor:#514f4d}
 .collections button:hover,.cab-tabs button:hover{background:#ece7dd}
 .cab-tabs{margin-top:1.75rem;align-items:stretch;border-bottom:1px solid var(--line)}
 .cab-tabs button{display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:.55em;flex:1;line-height:1.12;position:relative;color:#605d57;padding:1em .1em;font-size:.88rem;letter-spacing:-.025em;font-weight:470}
@@ -109,7 +112,7 @@
  .cab-tabs .ic{width:1.68em;height:1.68em}
  .collections{gap:.4em}
  .collections button{font-size:clamp(.71em,3vw,.85em);min-height:40px;justify-content:center;padding:.5em .15em}
- .collections img{display:none}
+ .collections .finish-palette{display:none}
  .samples{gap:.7em}
  .samples button{font-size:.78em}
  .chip{height:clamp(2.7rem,12vw,3.7rem)}

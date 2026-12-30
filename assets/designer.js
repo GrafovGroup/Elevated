@@ -20,11 +20,11 @@ const cabDesigner=(()=>{
    names.forEach(k=>d['cab-'+k]=value[k])
    return d
  }
- async function loadMaterials(getImage){
+ async function loadMaterials(){
    const images={}
    await Promise.all(Object.keys(presets).map(async id=>{
-     const im=getImage(id)
-     im.loading='eager'
+     const im=new Image()
+     im.src='/assets/images/'+id+'.webp'
      await im.decode()
      images[id]=im
    }))
@@ -44,11 +44,7 @@ const cabDesigner=(()=>{
        return
      }
      try{
-       if(!render)render=cabScene(canvas,()=>loadMaterials(id=>{
-         const img=new Image()
-         img.src='/assets/images/'+id+'.webp'
-         return img
-       }).then(imgs=>cabinRenderer(canvas,imgs)),stored)
+       if(!render)render=cabScene(canvas,()=>loadMaterials().then(imgs=>cabinRenderer(canvas,imgs)),stored)
        const paint=await render
        if(latest!==seq)return
        paint.draw(design)
@@ -204,9 +200,8 @@ const cabDesigner=(()=>{
    addEventListener('pageshow',restore)
    async function load(){
      root.classList.add('in-view')
-     for(const img of many('img[data-material]'))img.src=img.dataset.material
      try{
-       const flat=async()=>cabinRenderer(canvas,await loadMaterials(id=>one('[data-finish="'+id+'"] img')))
+       const flat=async()=>cabinRenderer(canvas,await loadMaterials())
        const scene=typeof cabScene==='function'?await cabScene(canvas,flat,read):{draw:await flat()}
        draw=scene.is3D?roomControls(root,canvas,scene,read,write,fr,render):scene.draw
        render()

@@ -18,6 +18,8 @@ The ready-to-host copy is in release. Deploy its contents, including .htaccess, 
 
 ## Editing
 
+- Assign each page and secondary editorial image its own photograph in photography.mjs. Keys combine the locale and shared route ID. The page photo supplies its localized description and search previews. A tile also needs its 720px rendition. Run search-check.mjs to check full-size photos, responsive variants, deferred slides, error pages and social metadata. Keep studio textures and interface icons separate.
+
 - build.mjs generates both languages. catalogue.mjs, extended.mjs, directory.mjs, company.mjs, markets.mjs and answers.mjs supply content. Preserve existing public paths and language pairs.
 - descriptions.mjs supplies shorter English and French search descriptions when needed. Each language falls back to its page introduction. The search check enforces 25–160 characters on sitemap pages and checks consistency with Open Graph and structured data.
 - titles.mjs provides localized search titles where the standard heading needs adjustment. Use 30–60 characters including the automatic “ — Elevated” suffix as the editorial target for sitemap pages. The search check compares decoded titles across languages and checks the Open Graph and structured data values.

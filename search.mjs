@@ -33,12 +33,12 @@ export function searchHead({live,id,fr,t,url,title,description:summary,image,ser
  const page=absolute(url(id))
  const lang=fr?'fr-CA':'en-CA'
  const name=(titles[id]?.[locale]??title)+' — Elevated'
- const photo=absolute('/assets/images/'+image+'.webp')
+ const photo=absolute('/assets/images/'+image.file+'.webp')
  const nodes=[
   {'@type':'Organization','@id':provider,name:'Elevated',url:origin+'/',logo:origin+'/assets/mark-1.svg'},
   {'@type':'WebSite','@id':site,url:origin+'/',name:'Elevated',inLanguage:['en-CA','fr-CA'],publisher:{'@id':provider}}
  ]
- const web={'@type':id==='request'?'ContactPage':id==='locations'?'CollectionPage':'WebPage','@id':page+'#page',url:page,name,inLanguage:lang,description,isPartOf:{'@id':site}}
+ const web={'@type':id==='request'?'ContactPage':id==='locations'?'CollectionPage':'WebPage','@id':page+'#page',url:page,name,inLanguage:lang,description,image:photo,isPartOf:{'@id':site}}
  nodes.push(web)
  if(id&&candidate(id)){
    const trail=[[t('Home|Accueil'),url()]]
@@ -59,7 +59,9 @@ export function searchHead({live,id,fr,t,url,title,description:summary,image,ser
  <meta property="og:type" content="website"><meta property="og:site_name" content="Elevated">
  <meta property="og:locale" content="${fr?'fr_CA':'en_CA'}"><meta property="og:locale:alternate" content="${fr?'en_CA':'fr_CA'}">
  <meta property="og:title" content="${escape(name)}"><meta property="og:description" content="${escape(description)}">
- <meta property="og:url" content="${page}"><meta property="og:image" content="${photo}"><meta name="twitter:card" content="summary_large_image">
+ <meta property="og:url" content="${page}"><meta property="og:image" content="${photo}">
+ <meta property="og:image:alt" content="${escape(image.alt)}"><meta property="og:image:width" content="${image.width}"><meta property="og:image:height" content="${image.height}">
+ <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${photo}"><meta name="twitter:image:alt" content="${escape(image.alt)}">
  <script type="application/ld+json">${graph}</script>`
 }
 // The preview and public build share the intended canonical inventory.

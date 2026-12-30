@@ -104,8 +104,21 @@ document.addEventListener('DOMContentLoaded',async()=>{
    const d=u<ramp?ease(u):u>1-ramp?1-ramp-ease(1-u):u-ramp/2
    return phase<half?d/(1-ramp):1-d/(1-ramp)
  }
+ // The second atrium is photographed square to the tracks. Use one
+ // unobstructed stretch of each shaft to expose rails behind the car.
+ function montreal(t){
+   function lift(x,top,width,height,wallTop,travelBy){
+     const y=top+travelBy
+     ctx.drawImage(photo,x,wallTop,width,height,x,top,width,height)
+     ctx.drawImage(photo,x,top,width,height,x,y,width,height)
+   }
+   lift(817,91,217,389,498,421*travel(t+2.7,15.7,1.7))
+   lift(1080,458,200,377,30,-390*travel(t+3.1,12.8,1.35))
+ }
+ const secondAtrium=photo.getAttribute('src').endsWith('/fr-homepage.webp')
  function render(t){
    ctx.clearRect(752,0,544,1024)
+   if(secondAtrium)return montreal(t)
    railBackground()
    ctx.save()
    ctx.beginPath()

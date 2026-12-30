@@ -36,8 +36,8 @@ export function info({id,t,url,over,photo,i,live}){
  <p>${t('Send only non-sensitive information. Formspree delivers this message to Elevated for a reply.|Omettez les renseignements sensibles. Formspree transmet le message à Elevated pour une réponse.')} <a href="${url('privacy')}">${t('Privacy|Confidentialité')}</a></p>
  <button type="submit" class="button ink">${t('Send message|Envoyer le message')} ${i('ne')}</button></fieldset>
  ${live?'':`<p>${t('Private preview. Sending is disabled.|Aperçu privé. Envoi désactivé.')}</p>`}</form>`
- return `<section class="company"><div class="company-head">${over(t(({about:'About Elevated|À propos d’Elevated',privacy:'Privacy|Confidentialité',contact:'Inquiries|Demandes'})[id]))}<h1>${t(title[id])}</h1><p>${t(intro[id])}</p>
- ${id==='about'?photo('lobby',t('Bronze elevator entrance in a stone lobby|Entrée d’ascenseur en bronze dans un hall en pierre')):link('request','Prepare a detailed request|Préparer une demande détaillée')}</div>
+ return `<section class="company"><div class="company-head">${over(t(({about:'About Elevated|À propos d’Elevated',privacy:'Privacy|Confidentialité',contact:'Inquiries|Demandes'})[id]))}<h1>${t(title[id])}</h1><p>${t(intro[id])}</p>${id==='about'?'':link('request','Prepare a detailed request|Préparer une demande détaillée')}
+ ${photo(id)}</div>
  <div class="company-rows">${id==='about'?about():id==='privacy'?privacy():contact()}</div></section>`
 }
 
