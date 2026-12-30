@@ -1,4 +1,5 @@
 import {icon} from './icons.mjs'
+import {answerHeadings} from './section-headings.mjs'
 
 // Plain-language decisions tied to specific services. The full answers are in the HTML.
 const answers={
@@ -71,6 +72,6 @@ const answers={
 export function questions(id,t,ask,over){
  const rows=answers[id]
  if(!rows)return ''
- return `<section class="block guide answers"><div>${over(t('Common questions|Questions fréquentes'))}<h2>${t('Before you request a quote|Avant de demander un prix')}</h2></div><div>${rows.map(([q,a,opt],j)=>`<details ${j?'':'open'}><summary>${t(q)}${icon('plus')}</summary><p>${t(a)}</p>${opt===undefined?'':ask(id,t('Discuss this coverage|Discuter de la couverture'),'under','next','data-opt="'+opt+'"')}</details>`).join('')}</div></section>`
+ return `<section class="block guide answers"><div>${over(t('Common questions|Questions fréquentes'))}<h2>${t(answerHeadings[id])}</h2></div><div>${rows.map(([q,a,opt],j)=>`<details ${j?'':'open'}><summary>${t(q)}${icon('plus')}</summary><p>${t(a)}</p>${opt===undefined?'':ask(id,t('Discuss this coverage|Discuter de la couverture'),'under','next','data-opt="'+opt+'"')}</details>`).join('')}</div></section>`
 }
 

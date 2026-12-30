@@ -10,7 +10,7 @@ ${priorities.map(([key,label])=>`<label><input type="checkbox" name="${name+key}
 }
 export function planner(t,over,ask){
 return `<section class="block planner js">
-<div>${over(t('Modernization planner|Plan de modernisation'))}<h2>${t('What needs attention?|Que faut-il améliorer?')}</h2>
+<div>${over(t('Modernization planner|Plan de modernisation'))}<h2>${t('Which problems should you tackle first?|Quels problèmes régler en priorité?')}</h2>
 <p>${t('Choose the issues you’ve noticed. Bring this checklist to your next project meeting or include it in your request.|Indiquez les difficultés constatées. Apportez la liste à votre prochaine réunion ou ajoutez-la à votre demande.')}</p>
 ${checks(t,'plan-')}</div>
 <div class="plan-output" aria-live="polite"><h3>${t('Your project checklist|Votre liste de préparation')}</h3>

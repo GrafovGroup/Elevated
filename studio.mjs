@@ -46,7 +46,7 @@ function ridePanel(t){
  <button type="button" data-back-design>${icon('prev')}${t('Back to design|Retour au design')}</button>
  </div>`
 }
-export function makeStudio(t,ask,over){
+export function makeStudio(t,ask,over,interiorPage=false){
  const sub=t('Choose a collection, then customize each finish. Tap a marker to change that part of the cab.|Choisissez une collection et personnalisez les finis. Touchez un repère pour modifier cet élément de la cabine.')
  const undo=t('Undo|Annuler')
  const expand=t('Enlarge design|Agrandir le visuel')
@@ -77,7 +77,7 @@ export function makeStudio(t,ask,over){
  <span id="look-help" class="sr-only">${t('Drag or use arrow keys to look around. Use plus or minus to zoom. Press Home to reset the view.|Glissez ou utilisez les flèches pour explorer la cabine. Réglez le zoom avec les touches plus et moins. Appuyez sur Début pour rétablir la vue.')}</span>`
  return `<section id="studio" aria-labelledby="studio-title">
  <div class="studio-intro">${over(t('Elevated interiors · 3D|Design intérieur Elevated · 3D'))}
- <h2 id="studio-title">${t('Design your cab.|Créez votre cabine.')}</h2><p>${sub}</p></div>
+ <h2 id="studio-title">${t(interiorPage?'Choose your cab finishes|Choisissez les finis de la cabine':'Design your cab.|Créez votre cabine.')}</h2><p>${sub}</p></div>
  <div class="cab-stage"><div class="cab-viewer">
  <div class="cab-art">
  <img class="cab-fallback" width="1254" height="1254" src="/assets/images/yorkville.webp" loading="lazy" alt="${t('Walnut cab with a bronze handrail and limestone floor|Cabine en noyer avec main courante en bronze et sol en calcaire')}">

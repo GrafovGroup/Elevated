@@ -29,7 +29,20 @@ export function commercial({t,url,over,ask,photo,extraAlt}){
  <div>${over(t('Commercial planning|Planification commerciale'))}<h2>${t('Plan your next move.|Planifiez la suite.')}</h2></div>
  ${[['compare-contracts','maintenance-cost','national-contracts','Maintenance contracts|Contrats d’entretien','Compare coverage & costs|Comparer les contrats et les coûts','Plan a national contract|Planifier un contrat national'],['repair-or-modernize','capital-plan','modernization','Modernization|Modernisation','Repair or modernize?|Réparer ou moderniser?','Explore upgrades|Voir les travaux']].map(([key,service,more,label,cta,secondary])=>`<div><a class="plan-lead" href="${url(key)}"><span>${t(label)}</span><strong>${t(cta)} ${i('ne')}</strong></a>${link(service)}${link(more,secondary)}</div>`).join('')}
  </section>`
- const cross=`<section class="planning-index"><h2>${t('Planning tools|Outils de planification')}</h2><div>${toolsMenu}</div></section>`
+ const relatedTools={
+  'maintenance-cost':'Tools for planning maintenance|Outils pour planifier l’entretien',
+  'capital-plan':'Tools for your capital plan|Outils pour votre plan d’investissement',
+  'national-contracts':'Tools for managing multiple buildings|Outils de gestion multi-immeubles',
+  'design-resources':'Tools for developing a project brief|Outils pour préparer le cahier des charges',
+  'case-studies':'Apply these lessons to your building|Appliquer ces exemples à votre immeuble',
+  'compare-contracts':'Tools for evaluating service offers|Outils pour évaluer les offres de service',
+  'repair-or-modernize':'Plan your next elevator upgrade|Préparer la mise à niveau de votre ascenseur',
+  switch:'Tools for a service transition|Outils pour changer de fournisseur',
+  'property-managers':'Planning tools for property managers|Outils pour gestionnaires immobiliers',
+  'technical-library':'From drawings to project costs|Des plans au budget des travaux',
+  learning:'Explore elevator planning tools|Découvrir les outils de planification'
+ }
+ const cross=id=>`<section class="planning-index"><h2>${t(relatedTools[id])}</h2><div>${toolsMenu}</div></section>`
  const crumb=`<a class="work-back" href="${url()}#planning">${i('prev')}${t('Commercial planning|Planification commerciale')}</a>`
  const lead=(id,headline,anchor,action,service)=>`<section class="detail work-head"><div class="story">${crumb}<h1>${t(headline)}</h1><p>${t(tools[id][2])}</p><div class="actions"><a class="button gold" href="#${anchor}">${t(action)} ${i('down')}</a>${service?ask(service,t('Get a quote|Obtenir un prix'),'under'):''}</div></div><div class="visual">${photo(tools[id][3],t(extraAlt[tools[id][3]]),true)}</div></section>`
  const choice=(key,label,values)=>`<label>${t(label)}<select data-key="${key}">${values.map(([id,v])=>`<option value="${id}">${t(v)}</option>`).join('')}</select></label>`
@@ -50,7 +63,7 @@ export function commercial({t,url,over,ask,photo,extraAlt}){
  return `<section class="budget" data-work="${id}">
  <div class="budget-head"><div>${crumb}<h1>${t(cap?'Elevator modernization budget|Budget de modernisation des ascenseurs':'Elevator maintenance estimate|Coût d’entretien des ascenseurs')}</h1></div><div class="tool-switch">${ids.slice(0,2).map((k,j)=>`<a href="${url(k)}" ${k===id?'aria-current="page"':''}>${t(j?'Modernization|Modernisation':'Maintenance|Entretien')}</a>`).join('')}</div></div>
  <div class="budget-panels js">
- <div class="assumptions" id="settings"><div class="work-title"><h2>${t(cap?'Project scope|Votre projet':'Service contract|Votre contrat')}</h2>${reset}</div>
+ <div class="assumptions" id="settings"><div class="work-title"><h2>${t(cap?'Scope and budget|Travaux et budget':'Service contract|Contrat d’entretien')}</h2>${reset}</div>
  <a class="mobile-budget" href="#projection"><span data-short-label></span><strong data-short></strong>${i('down')}</a>
  ${cap?`<div data-sequence hidden><p></p>${link('repair-or-modernize','Edit work by car|Modifier par appareil')}</div>`:''}
  ${qty('units','Elevators|Ascenseurs',cap?5:4,1,cap?100:9999,cap?12:24)}
@@ -71,7 +84,7 @@ export function commercial({t,url,over,ask,photo,extraAlt}){
  </div></div>
  <div class="work-foot">${link(cap?'repair-or-modernize':'compare-contracts')}<a class="return-settings js" href="#settings">${i("up")}${t("Adjust estimate|Ajuster les montants")}</a><div class="actions js">${exportBtn()}${printBtn}</div>
  ${ask(service,t('Skip to a quote|Demander un prix directement'),'under')}</div>
- <section class="method"><div>${over(t('Planning assumptions|Hypothèses de calcul'))}<h2>${t('How it’s calculated|Méthode de calcul')}</h2></div><div>
+ <section class="method"><div>${over(t('Planning assumptions|Hypothèses de calcul'))}<h2>${t(cap?'How the project budget is calculated|Calcul du budget des travaux':'How maintenance costs are calculated|Calcul des frais d’entretien')}</h2></div><div>
  <p>${t(cap?'Each car is budgeted once. Whole cars are spread as evenly as possible across the selected years, with earlier years taking any extra cars. The annual increase compounds from year two. Contingency applies to the adjusted price. Your opening reserve offsets the total once.|Le budget compte chaque appareil une fois. Les travaux sont répartis en nombres entiers sur les années choisies, en commençant par les années les plus chargées. La hausse se cumule dès la deuxième année. Les imprévus sont calculés sur le prix ajusté. La réserve initiale est déduite une seule fois.':'Multiply the monthly rate by 12 and the number of cars. Add the annual parts allowance per car, extra calls across all cars and 12 months of travel. Enter zero for items already covered by your agreement. Each later year applies the annual increase to the previous year’s total.|Multipliez le tarif mensuel par 12 et par le nombre d’appareils. Ajoutez les pièces annuelles par appareil, les appels hors contrat du parc et 12 mois de déplacements. Inscrivez zéro pour les éléments déjà inclus. La hausse annuelle s’applique au total de l’année précédente.')}</p>
  <p>${t(cap?'Changing the scope loads a sample budget and outage per elevator. Weeks shown assume one car at a time. Confirm access, building alterations, engineering, permits and actual schedules separately.|Chaque type de travaux propose un budget et une durée d’arrêt par appareil. Le calendrier suppose un appareil à la fois. Confirmez les accès, les modifications au bâtiment, les études, les permis et les délais.':'The monthly view is an average. Major repairs, upgrades, inspections and after-hours premiums are excluded unless you add them to your figures.|La vue mensuelle présente une moyenne. Les réparations majeures, les mises à niveau, les inspections et les suppléments hors des heures normales sont exclus sauf si vous les ajoutez.')}</p>
  ${link(cap?'modernization':'national-contracts',cap?'Plan modernization work|Planifier la modernisation':'Build a portfolio request|Préparer une demande multi-immeubles')}</div></section></section>`
@@ -127,7 +140,7 @@ export function commercial({t,url,over,ask,photo,extraAlt}){
  }
  const detailLinks={maintenance:[['compare-contracts'],['switch']],repairs:[['repair-or-modernize'],['quoted-repairs','Price a repair|Chiffrer une réparation']],jobs:[['learning']],accessibility:[['learning']],testing:[['property-managers']], 'legacy-equipment':[['repair-or-modernize']], 'quoted-repairs':[['repair-or-modernize']],controllers:[['repair-or-modernize']],modernization:[['repair-or-modernize'],['capital-plan','Plan a five-year budget|Planifier sur cinq ans']],installation:[['design-resources']],consulting:[['design-resources']],'elevator-replacement':[['capital-plan']],monitoring:[]}
  const detailCta=id=>id==='monitoring'?`<a class="under work-cta" href="#report">${t('View a sample report|Voir un exemple de rapport')} ${i('down')}</a>`:(detailLinks[id]||[]).map(([k,s])=>link(k,s,'under work-cta')).join('')
- const render=id=>(additions[id]?decisionPage(id,{t,url,over,ask,photo,extraAlt,link,crumb}):id==='national-contracts'?contract():id==='design-resources'?resources():id==='case-studies'?studies():calc(id==='capital-plan'))+cross
+ const render=id=>(additions[id]?decisionPage(id,{t,url,over,ask,photo,extraAlt,link,crumb}):id==='national-contracts'?contract():id==='design-resources'?resources():id==='case-studies'?studies():calc(id==='capital-plan'))+cross(id)
  const attachment=id=>['maintenance','modernization','consulting','monitoring','elevator-replacement','quoted-repairs'].includes(id)?`<div hidden data-attachment="${id}"><h3>${t('Planning brief|Fiche de planification')}</h3><p tabindex="0"></p><div class="actions"><a class="under" data-edit-brief>${t('Edit plan|Modifier le plan')} ${i('ne')}</a><a class="under" hidden href="${url('national-contracts')}#buildings" data-edit-sites>${t('Edit buildings|Modifier les immeubles')}</a><button type="button" data-unlink>${t('Remove|Retirer')}</button></div></div>`:''
  return {render,toolsMenu,shortcuts,cross,report,detailCta,attachment}
 }

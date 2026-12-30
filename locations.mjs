@@ -4,6 +4,22 @@ import {icon as i} from './icons.mjs'
 
 const codes=Object.keys(regions)
 const top=code=>briefs[code].flatMap(([names])=>names.split(' / ')).slice(0,3)
+// Describe the examples in the regional planning cards, not a coverage promise.
+const cityTopics={
+ BC:'Building access during elevator work|Accès aux immeubles pendant les travaux',
+ AB:'Passenger traffic and equipment upkeep|Achalandage et entretien des appareils',
+ SK:'Passenger information and project planning|Information aux passagers et préparation des projets',
+ MB:'Replacing and maintaining older elevators|Remplacement et entretien des ascenseurs existants',
+ ON:'Elevator projects by building type|Projets d’ascenseurs par type d’immeuble',
+ QC:'Coordinating work in occupied buildings|Travaux dans les immeubles occupés',
+ NB:'Planning for goods and passenger access|Accès des passagers et transport de marchandises',
+ NS:'Planning service visits and repairs|Préparer les visites d’entretien et les réparations',
+ NL:'Tracking faults and planning maintenance|Suivi des pannes et planification de l’entretien',
+ PE:'Scheduling a hotel cab renovation|Planifier la rénovation d’une cabine d’hôtel',
+ YT:'Ordering parts for several buildings|Commander des pièces pour plusieurs immeubles',
+ NT:'Preparing for a maintenance visit|Préparer une visite d’entretien',
+ NU:'Planning equipment delivery and access|Prévoir la livraison et l’accès au chantier'
+}
 export function locationInfo(id,t){
  const code=regionIds[id]
  if(!code)return {
@@ -55,12 +71,12 @@ export function locations({id,t,url,label,ask,over,photo,extraAlt,services}){
  ${coverageFields(t,true)}<p>${note}</p></section>
  ${localPlanning(code,t,url,i)}
  <section class="block market-notes">
- ${over(here(code))}<h2>${t('Planning by city|Planification par ville')}</h2>
+ ${over(here(code))}<h2>${t(cityTopics[code])}</h2>
  <div class="market-grid">${briefs[code].map(([cities,id,copy])=>`<article><h3>${cities.split(' / ').map(name=>displayCity(name,t)).join(' / ')}</h3><p>${t(copy)}</p>
  <a href="${url(id)}" class="under">${label(id)} ${i('next')}</a></article>`).join('')}</div>
  ${authorityUrl?`<div class="authority"><p>${t('Where can I find local elevator information?|Où trouver les renseignements officiels sur les ascenseurs?')}</p><a href="${authorityUrl}" class="under">${authority} ${i('next')}</a></div>`:''}
  </section>
- <section class="block community" id="directory"><div class="area-title"><h2>${t('Choose your community|Choisissez votre localité')}</h2><a href="${url('locations')}" class="under">${t('All regions|Toutes les régions')} ${i('next')}</a></div>
+ <section class="block community" id="directory"><div class="area-title"><h2>${t('Communities in '+here(code)+'|Localités '+regions[code][2])}</h2><a href="${url('locations')}" class="under">${t('All regions|Toutes les régions')} ${i('next')}</a></div>
  <div class="community-list">${cities[code].map(city=>place(code,city)).join('')}</div>
  <p>${t('For any other community, type its name in the |Pour toute autre localité, saisissez son nom dans le ')}<a class="under" href="#project">${t('city field|champ de localité')}</a>.</p>
  </section>`

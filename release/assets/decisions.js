@@ -152,7 +152,7 @@ function contract(){
  return `<div class="scope-choices">${plans.map((p,j)=>btn('plan'+j,`<span>0${j+1} <b>✓</b></span><strong>${t(p)}</strong><small>${t(['Scheduled visits and service records|Visites prévues et registres','Adds regular calls, repair labour and selected parts|Avec appels réguliers, main-d’œuvre et certaines pièces','Adds after-hours premiums, monitoring and capital reviews|Avec primes hors heures, surveillance et bilan annuel'][j])}</small>`,'',`aria-pressed="${j===+d.plan}"`)).join('')}</div>
  <p class="d-hint">${t('Tailor each proposed scope and enter your own prices. Your edits stay with each option in this tab.|Adaptez les formules proposées et inscrivez vos propres prix. Cet onglet conserve vos modifications pour chaque formule.')}</p>
  <details class="all-scopes" ${d.matrix?'open':''}><summary>${t('Compare all three scopes|Comparer les trois formules')}</summary><div data-matrix></div></details>
- <div class="d-split"><div class="d-edit">${tag(1,'Set the base fee|Tarif de base')}
+ <div class="d-split"><div class="d-edit">${tag(1,'Set the base fee|Fixer le tarif de base')}
 
  ${portfolio()}<div class="d-fields">${fee('rates.0','Current · CAD / car / month|Actuel · CAD / appareil / mois')}${fee('rates.1','Requested · CAD / car / month|Demandé · CAD / appareil / mois')}</div>
  ${tag(2,'Match the coverage|Comparer la couverture')}<p>${t('For extras and allowances, enter one annual amount across all cars.|Pour chaque supplément ou provision, indiquez le total annuel pour tous les appareils.')}</p>
@@ -218,7 +218,7 @@ function lifecycle(){
  ${number('age','Age in years|Âge en années',0,150)}${number('days','Outage days last year|Jours d’arrêt l’an dernier',0,366)}
  ${number('annual','Annual repairs · CAD|Réparations par an · CAD')}${num('increase','Annual increase · all cars (%)|Hausse annuelle · parc (%)',0,30,.1)}</div>
  ${slider(key+'annual','Annual repair spending · CAD|Réparations annuelles · CAD',80000,500)}
- ${tag(2,'Choose a scope|Choisir les travaux')}
+ ${tag(2,'Choose the work to include|Choisir les travaux')}
  <p>${t('Select a path to edit the project cost, future repairs and downtime. Replace the sample figures with your quotes.|Sélectionnez une option pour modifier le coût, les réparations et les arrêts. Remplacez les exemples par vos devis.')}</p>
  <div class="path-list">${paths.map((p,n)=>btn('pick'+n,`<span>${t(p)}</span><strong data-total="${n}"></strong>`,'',`aria-pressed="${j===n}"`)).join('')}</div>
  <div class="d-fields">${j===1?select(key+'part','Component|Composant',parts):''}

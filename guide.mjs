@@ -19,7 +19,7 @@ const guides=[
   ['lula-elevators',0,'Shared building access|Accès dans un bâtiment collectif','For an enclosed cab serving a few levels, review a LU/LA elevator alongside a passenger elevator. Local requirements and usage will determine eligibility.|Pour une cabine fermée desservant quelques niveaux, comparez un ascenseur à usage limité et un ascenseur classique. Le choix dépend des exigences locales et de l’utilisation.']
  ]],
  [['maintenance','repairs','testing','consulting'],
- 'What should your service plan cover?|Que doit couvrir votre contrat?',
+ 'Scheduled visits, callouts and testing|Visites planifiées, appels de service et essais',
  [
   ['maintenance',3,'Scheduled visits|Visites planifiées','Ask which tasks are included, how visits are recorded and who receives open items after each visit.|Demandez quelles tâches sont comprises, comment les visites sont consignées et qui reçoit la liste des points à régler.'],
   ['maintenance',2,'Callouts, labour and parts|Appels, main-d’œuvre et pièces','Compare regular hours, after-hours rates, travel and exclusions. Separate included parts from work that needs a separate approval.|Comparez les heures normales, les tarifs hors horaire, les déplacements et les exclusions. Repérez les pièces comprises et les travaux à autoriser.'],
@@ -41,11 +41,28 @@ const guides=[
   ['monitoring',0,'Updates for the building team|Suivi par les gestionnaires','Separate events needing an immediate alert from the usage and outage trends you want to review each month.|Distinguez les événements qui exigent une alerte des tendances d’usage et d’interruption à examiner chaque mois.']
  ]]
 ]
+// The same option cards answer a different question on each service page.
+const focus={
+ 'material-lifts':'How will you move goods between levels?|Comment déplacer les charges entre les niveaux?',
+ dumbwaiters:'Which lift suits your daily loads?|Quel appareil convient à vos charges courantes?',
+ 'home-elevators':'Which lift fits your home?|Quel appareil convient à votre maison?',
+ stairlifts:'A stairlift or a platform lift?|Un monte-escalier ou une plateforme?',
+ 'through-floor-lifts':'Vertical travel or a route along the stairs?|Trajet vertical ou le long de l’escalier?',
+ 'lula-elevators':'Access options for a few floors|Solutions d’accès pour quelques étages',
+ repairs:'What might your repair bill include?|Quels frais prévoir pour une réparation?',
+ testing:'Who handles testing and follow-up?|Qui s’occupe des essais et du suivi?',
+ consulting:'What should you compare in service bids?|Que comparer dans les offres d’entretien?',
+ 'passenger-elevators':'Planning for peak passenger traffic|Prévoir les pointes d’achalandage',
+ 'glass-elevators':'Planning space for a glass elevator|Prévoir l’espace pour un ascenseur vitré',
+ 'destination-dispatch':'From the lobby to the right cab|Du hall à la bonne cabine',
+ monitoring:'What should your team know about each trip?|Que faut-il savoir sur chaque trajet?',
+ communications:'Information for riders and building staff|Informer les passagers et le personnel'
+}
 export function guide(id,t,ask,label,over){
  const group=guides.find(([ids])=>ids.includes(id))
  if(!group)return ''
  const [,heading,items]=group
- return `<section class="block guide"><div>${over(t('Compare options|Comparer les options'))}<h2>${t(heading)}</h2></div>
+ return `<section class="block guide"><div>${over(t('Compare options|Comparer les options'))}<h2>${t(focus[id]??heading)}</h2></div>
  <div>${items.map(([key,opt,title,desc])=>`<details><summary>${t(title)}${icon('plus')}</summary><p>${t(desc)}</p>
  ${ask(key,t('Request a quote · |Demander un prix · ')+label(key),'under','ne',`data-opt="${opt??''}"`)}</details>`).join('')}</div></section>`
 }

@@ -17,6 +17,7 @@ async function setup(browser,width){
 async function allRoutes(browser){
  const paths=fs.readdirSync(process.env.OUTPUT||'dist',{recursive:true}).filter(f=>f.endsWith('index.html')).map(f=>'/'+f.replace('index.html',''))
  const p=await setup(browser,1366)
+ const sections=new Map()
  let visited=new Set(),allLinks=new Set()
  for(const path of paths){
   await p.goto(origin+path)
@@ -28,6 +29,22 @@ async function allRoutes(browser){
   assert.equal(check[0],1)
   const mainHeading=p.getByRole('heading',{level:1})
   assert.equal(await mainHeading.count(),1,path+' must have a single accessible H1')
+  if(!/\/(jobs|request)\/$/.test(path)){
+    const labels=await p.locator('h2').evaluateAll(nodes=>nodes.map(node=>{
+      const copy=node.cloneNode(true)
+      // Numbered calculator steps have a decorative prefix.
+      copy.querySelector('small')?.remove()
+      return copy.textContent.normalize('NFC').trim().replace(/\s+/g,' ')
+    }))
+    assert.ok(labels.length,path+' missing H2')
+    assert.equal(await p.getByRole('heading',{level:2}).count(),labels.length,path+' hidden H2')
+    for(const label of labels){
+      const size=Array.from(label).length,key=label.normalize('NFKC').toLowerCase()
+      assert.ok(size>=15&&size<=65,path+' rendered H2 length '+size+': '+label)
+      assert.ok(!sections.has(key),path+' repeats an H2 on '+sections.get(key)+': '+label)
+      sections.set(key,path)
+    }
+  }
   assert.equal(check[1],'https://elevated.ca'+path)
   assert.equal(check[2],2)
   assert.equal(check[5],path.startsWith('/fr/')?'fr-CA':'en-CA')
@@ -53,7 +70,7 @@ async function allRoutes(browser){
   }
  }
  for(const l of allLinks)if(!visited.has(l))errors.push(['unresolved',l])
- console.log(paths.length,'routes',allLinks.size,'link destinations',sizes.length,'widths')
+ console.log(paths.length,'routes',allLinks.size,'link destinations',sizes.length,'widths',sections.size,'unique rendered H2s on sitemap pages')
  await p.close()
 }
 async function journey(browser,width,fr){

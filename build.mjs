@@ -6,6 +6,7 @@ import {regions,regionIds} from './markets.mjs'
 import {questions} from './answers.mjs'
 import {candidate,searchHead,sitemap,serviceName} from './search.mjs'
 import {serviceHeadings} from './headings.mjs'
+import {requestHeadings} from './section-headings.mjs'
 import {guide} from './guide.mjs'
 import {symbol,allBrands,fronts} from './concepts.mjs'
 import {networks,photos} from './extended.mjs'
@@ -132,12 +133,12 @@ return `<section class="detail">
 <h1>${serviceHeadings[id]?.[fr?'fr':'en']??serviceName(s,t)}</h1><p>${t(desc)}</p>
 ${id==='jobs'||id==='interiors'?`<a class="button gold" href="#${id==='jobs'?'board':'studio'}">${cta}${i('down')}</a>`:ask(id,cta)}${work.detailCta(id)}</div>
 ${id==='advertising'?adPreview:`<div class="visual ${pic}">${photo(pic,t(extraAlt[pic]??slides.find(([p])=>p===pic)?.[3]??finishes.find(([p])=>p===pic)[2]),true)}</div>`}</section>
-${id==='jobs'?board:`${id==='interiors'?studio:id==='modernization'?planner(t,over,ask):''}
+${id==='jobs'?board:`${id==='interiors'?makeStudio(t,ask,over,true):id==='modernization'?planner(t,over,ask):''}
 ${id==='monitoring'?work.report():''}
 ${id==='interiors'?`<div class="cab-compare"><a class="under" href="${url('repair-or-modernize')}">${t('Include these finishes in a modernization plan|Inclure ces finitions dans un plan de modernisation')} ${i('ne')}</a></div>`:''}
 ${guide(id,t,ask,label,over)}
 ${questions(id,t,ask,over)}
-<section class="block scope"><div>${over(t('Plan your request|Votre demande'))}<h2>${t('Where should we start?|Par où commencer?')}</h2><p>${t(note)}</p></div>
+<section class="block scope"><div>${over(t('Plan your request|Votre demande'))}<h2>${t(requestHeadings[id])}</h2><p>${t(note)}</p></div>
 <div>${opts.map((v,n)=>ask(id,t(v),'option','ne',`data-opt="${n}"`)).join('')}</div></section>`}
 <aside class="related"><strong>${t('Related solutions|À découvrir')}</strong>${links(related,true)}<a href="${url()}#${group?'solutions':'industry'}">${i('prev')}${t(group?'All solutions|Toutes les solutions':'Industry|Industrie')}</a>${areaLink}</aside>`}
 const select=(key,title,values,required=false)=>`<label>${t(title)}<select name="${key}" ${required?'required':''}>${options(values)}</select></label>`
