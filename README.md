@@ -38,6 +38,10 @@ The ready-to-host copy is in release. Deploy its contents, including .htaccess, 
 
 ## Verification
 
+Public reference links are selected by topic in references.mjs. The authorities in markets.mjs use the existing bilingual format. If a translation is unavailable, label the destination language in the visitor's language. Keep provincial examples clearly identified, and link to the relevant document or guidance.
+
+The offline link check verifies HTTPS, source languages, PDF labels, duplicate links and referrer protection. Check the actual destinations separately when publishing. Review the content and publisher as well as the status code, since some sites return security checks or redirect old links to unrelated pages.
+
 Edit the related service lists, service planning prompts and tool recommendations in connections.mjs. The full catalogue stays in the main navigation. Use route IDs and a section ID only when the link should take the visitor directly to a specific tool or example. Both languages share the route choices.
 
 The search check runs link-check.mjs against the generated anchors. It checks page and section destinations, language switches and matching content paths in both languages. Every indexable page must be reachable from its language homepage through the main content without using a shared menu or footer. Also check visible links with filters, saved plans and JavaScript disabled when updating the directory or calculators.

@@ -40,6 +40,7 @@ const actionText=t=>t('Plan a request|Préparer une demande')
 export function locations({id,t,url,label,ask,over,photo,services}){
  const code=regionIds[id], info=locationInfo(id,t)
  const [,,,,authority,authorityUrl,brief]=regions[code]||[]
+ const sourceLang=authorityUrl?.includes('|')?t('en|fr'):code==='QC'?'fr':'en'
  const here=key=>t(regions[key][1])
  const search=t('Search by city or province|Rechercher une ville ou une province')
  const note=t('We confirm availability, timing and travel costs for each site after reviewing your equipment and location.|Nous confirmons la disponibilité, les délais et les frais de déplacement pour chaque site après étude de votre équipement et de votre emplacement.')
@@ -60,8 +61,8 @@ export function locations({id,t,url,label,ask,over,photo,services}){
  <details class="area-sources"><summary>${t('How did we choose these locations?|Comment avons-nous sélectionné les localités?')} ${i('plus')}</summary>
  <p>${t('We included the main communities in Canada’s metropolitan areas and census agglomerations, municipalities with at least 25,000 residents, every provincial and territorial capital and selected smaller communities.|La liste comprend les principales localités des régions métropolitaines et des agglomérations de recensement du Canada, les municipalités d’au moins 25 000 habitants, les capitales provinciales et territoriales et certaines petites localités.')}</p>
  <p>${t('Adapted from Statistics Canada, population estimates, tables|Adapté de Statistique Canada, estimations démographiques, tableaux')}
- <a href="https://www150.statcan.gc.ca/t1/tbl1/${t('en/tv.action|fr/tv.action')}?pid=1710014801">17-10-0148-01</a> ${t('and|et')}
- <a href="https://www150.statcan.gc.ca/t1/tbl1/${t('en/tv.action|fr/tv.action')}?pid=1710015501">17-10-0155-01</a>, ${t('July 1, 2025. This does not constitute an endorsement by Statistics Canada of this product.|1ᵉʳ juillet 2025. Cela ne constitue pas une approbation de ce produit par Statistique Canada.')}</p></details>
+ <a rel="noreferrer" hreflang="${t('en|fr')}" href="https://www150.statcan.gc.ca/t1/tbl1/${t('en/tv.action|fr/tv.action')}?pid=1710014801">17-10-0148-01</a> ${t('and|et')}
+ <a rel="noreferrer" hreflang="${t('en|fr')}" href="https://www150.statcan.gc.ca/t1/tbl1/${t('en/tv.action|fr/tv.action')}?pid=1710015501">17-10-0155-01</a>, ${t('July 1, 2025. This does not constitute an endorsement by Statistics Canada of this product.|1ᵉʳ juillet 2025. Cela ne constitue pas une approbation de ce produit par Statistique Canada.')}</p></details>
  </section>`
  const city=t('City or community|Ville ou localité')
  return hero+`<section class="project-pick" id="project" data-region-code="${code}" aria-label="${actionText(t)}">
@@ -74,7 +75,7 @@ export function locations({id,t,url,label,ask,over,photo,services}){
  ${over(here(code))}<h2>${t(cityTopics[code])}</h2>
  <div class="market-grid">${briefs[code].map(([cities,id,copy])=>`<article><h3>${cities.split(' / ').map(name=>displayCity(name,t)).join(' / ')} <span>· ${t(exampleTopics[cities])}</span></h3><p>${t(copy)}</p>
  <a href="${url(id)}" class="under">${label(id)} ${i('next')}</a></article>`).join('')}</div>
- ${authorityUrl?`<div class="authority"><p>${t('Where can I find local elevator information?|Où trouver les renseignements officiels sur les ascenseurs?')}</p><a href="${authorityUrl}" class="under">${authority} ${i('next')}</a></div>`:''}
+ ${authorityUrl?`<div class="authority"><p>${t('Where can I find local elevator information?|Où trouver les renseignements officiels sur les ascenseurs?')}</p><a href="${t(authorityUrl)}" hreflang="${sourceLang}" class="under" rel="noreferrer">${t(authority)} ${i('next')}</a></div>`:''}
  </section>
  <section class="block community" id="directory"><div class="area-title"><h2>${t('Communities in '+here(code)+'|Localités '+regions[code][2])}</h2><a href="${url('locations')}" class="under">${t('All regions|Toutes les régions')} ${i('next')}</a></div>
  <div class="community-list">${cities[code].map(city=>place(code,city)).join('')}</div>

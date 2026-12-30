@@ -131,7 +131,7 @@ for(const lang of ['en','fr']){
  for(const code of Object.keys(regions)){
    const path=hub.split('data-region="'+code+'"')[1].match(/href="(.*?)"/)[1]
    const src=read(root+path+'index.html')
-   if(regions[code][5])assert.ok(src.includes(regions[code][5]))
+   assert.ok(regions[code][5]&&src.includes(t(regions[code][5])),code+' missing authority link in '+lang)
    assert.ok(src.includes(t(regions[code][6])))
    for(const name of cities[code]){
      const token='data-place="'+code+'" data-city="'+displayCity(name,t)+'"'

@@ -17,6 +17,7 @@ import {directory,groups,intake,specs} from './directory.mjs'
 import {pageAssets} from './performance.mjs'
 import {makeStudio,designFields} from './studio.mjs'
 import {planner,checks} from './planner.mjs'
+import {reference} from './references.mjs'
 import {mkdirSync,writeFileSync,cpSync} from 'node:fs'
 import {services} from './catalogue.mjs'
 import {icon as i,maple} from './icons.mjs'
@@ -185,7 +186,7 @@ ${assets(id,content,fr)}
 ${searchHead({live,id,fr,t,url,title,description,image:picture(id,fr),service:pages[id]})}
 </head>
 <body id="top" class="${id?'inner':'front'}">${header(id)}
-<main id="main">${content}</main>${footer(id)}</body></html>`)
+<main id="main">${content}${reference(id,t)}</main>${footer(id)}</body></html>`)
 }
 }
 writeFileSync(root+'/robots.txt',live?'User-agent: *\nAllow: /\nSitemap: https://elevated.ca/sitemap.xml\n':'User-agent: *\nDisallow: /\n')
