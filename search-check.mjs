@@ -17,7 +17,8 @@ const root=live?'release':'dist'
 const sitemap=read(root+'/sitemap.xml')
 const locs=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))
 const titles=new Set(),descs=new Set(),routes=new Map()
-const headings=new Map(),sections=new Map(),subsections=new Map(),topics=new Map(),details=new Map()
+const headings=new Map(),h6Counts=new Map()
+const labelsByTag=new Map(['h2','h3','h4','h5','h6'].map(tag=>[tag,new Map()]))
 // Headings can include line breaks, inline emphasis and encoded punctuation.
 const headingText=html=>html.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'')
  .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&amp;','&')
@@ -32,13 +33,15 @@ function checkHeading(src,file){
  assert.ok(!headings.has(key),file+' repeats the H1 on '+headings.get(key))
  headings.set(key,file)
  const main=src.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)[1]
- const subheads=[...main.matchAll(/<(h[2345])\b[^>]*>([\s\S]*?)<\/\1>/gi)]
+ const subheads=[...main.matchAll(/<(h[2-6])\b[^>]*>([\s\S]*?)<\/\1>/gi)]
  assert.ok(subheads.some(m=>m[1]==='h2'),file+' missing H2')
  assert.ok(subheads.some(m=>m[1]==='h3'),file+' missing H3')
- assert.doesNotMatch(src.slice(src.indexOf('</main>')),/<h[2345]\b/i,file+' heading outside main')
+ assert.doesNotMatch(src.slice(src.indexOf('</main>')),/<h[2-6]\b/i,file+' heading outside main')
  // Only templates with nested groups need an H4. Short sections can end at H3.
  const expected={'index.html':9,'modernization/index.html':5,'design-resources/index.html':4}[file.replace(/^fr\//,'')]
  if(expected)assert.equal(subheads.filter(m=>m[1]==='h4').length,expected,file+' missing subsection labels')
+ const h6Count=subheads.filter(m=>m[1].toLowerCase()==='h6').length
+ assert.equal(h6Count,(src.match(/<h6\b/gi)||[]).length,file+' unclosed or misplaced H6')
  const page=new Set([key])
  let previous=1
  for(const [,tag,html] of subheads){
@@ -47,13 +50,14 @@ function checkHeading(src,file){
    previous=level
    const label=headingText(html),size=Array.from(label).length
    const normalized=label.normalize('NFKC').toLowerCase()
-   const registry={h2:sections,h3:subsections,h4:topics,h5:details}[tag]
+   const registry=labelsByTag.get(tag.toLowerCase())
    assert.ok(size>=15&&size<=65,file+' '+tag+' length: '+size+' for '+label)
    assert.ok(!page.has(normalized),file+' repeats a heading: '+label)
    assert.ok(!registry.has(normalized),file+' repeats '+tag+' on '+registry.get(normalized)+': '+label)
    page.add(normalized)
    registry.set(normalized,file)
  }
+ return h6Count
 }
 let answers=0
 for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index.html'))){
@@ -85,7 +89,7 @@ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index
  assert.ok(!titles.has(key),file+' duplicate title: '+page.name)
  titles.add(key)
  if(eligible){
-   checkHeading(src,file)
+   h6Counts.set(url,checkHeading(src,file))
    const titleLength=Array.from(page.name.trim()).length
    assert.ok(titleLength>=30&&titleLength<=60,file+' title length: '+titleLength)
    assert.ok(page.name.endsWith(' — Elevated')&&key.split('elevated').length===2,file+' brand suffix')
@@ -107,7 +111,10 @@ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index
  if(src.includes('guide answers'))answers+=src.split('guide answers')[1].split('</section>')[0].split('<summary>').length-1
 }
 for(const [url,links] of routes){
- for(const other of Object.values(links))assert.deepEqual(routes.get(other),links,url)
+ for(const other of Object.values(links)){
+   assert.deepEqual(routes.get(other),links,url)
+   assert.equal(h6Counts.get(url),h6Counts.get(other),url+' H6 count differs from '+other)
+ }
 }
 assert.equal(locs.size,routes.size-4)
 assert.equal(headings.size,locs.size)
