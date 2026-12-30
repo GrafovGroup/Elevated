@@ -1,0 +1,41 @@
+/* Each 1.08s rise highlights at 46% of its travel. Bake the 180ms steps
+   into the 5s cycle so the initial hold repeats on every pass. */
+.ev-play.ev-ascent .ev-row{animation:ev-rise 5s cubic-bezier(.24,.67,.27,1) infinite both}
+.ev-play.ev-ascent .ev-r1{animation-name:ev-rise-middle}
+.ev-play.ev-ascent .ev-r0{animation-name:ev-rise-top}
+@keyframes ev-rise{
+ 0%{opacity:.32;transform:translateY(3.7px)}
+ 9.936%{opacity:1;transform:translateY(0);fill:#fff1cf}
+ 21.6%,100%{opacity:1;transform:translateY(0);fill:currentColor}
+}
+@keyframes ev-rise-middle{
+ 0%,3.6%{opacity:.32;transform:translateY(3.7px)}
+ 13.536%{opacity:1;transform:translateY(0);fill:#fff1cf}
+ 25.2%,100%{opacity:1;transform:translateY(0);fill:currentColor}
+}
+@keyframes ev-rise-top{
+ 0%,7.2%{opacity:.32;transform:translateY(3.7px)}
+ 17.136%{opacity:1;transform:translateY(0);fill:#fff1cf}
+ 28.8%,100%{opacity:1;transform:translateY(0);fill:currentColor}
+}
+.ev-play.ev-doors .ev-split{animation:ev-split 1.75s step-end}
+.ev-play.ev-doors .ev-stack{animation:ev-hide 1.75s step-end}
+.ev-play.ev-doors .ev-panel{animation:ev-slide 1.75s cubic-bezier(.69,0,.21,1)}
+@keyframes ev-slide{
+ 0%,8%,92%,100%{transform:translateX(0)}
+ 43%,57%{transform:translateX(-8px)}
+}
+@keyframes ev-hide{0%,92%{visibility:visible}8%{visibility:hidden}}
+@keyframes ev-split{0%,92%{visibility:hidden}8%{visibility:visible}}
+.ev-play.ev-trace .ev-row{stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-dasharray:103;animation:ev-trace 1.65s cubic-bezier(.42,0,.2,1) both}
+.ev-play.ev-trace .ev-r1{animation-delay:.09s}
+.ev-play.ev-trace .ev-r2{animation-delay:.18s}
+@keyframes ev-trace{
+ 0%{stroke-dashoffset:103;fill-opacity:.14;stroke-opacity:1}
+ 62%{stroke-dashoffset:0;fill-opacity:.14;stroke-opacity:1}
+ 100%{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .ev-logo:not(.ev-manual) *{animation:none!important}
+ .ev-logo.ev-manual .ev-row{animation-iteration-count:1}
+}

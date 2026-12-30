@@ -1,0 +1,67 @@
+import {readFileSync,readdirSync,existsSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {cities,regions,briefs,displayCity} from './markets.mjs'
+const read=path=>readFileSync(path,'utf8')
+const {metro,agglomerations,municipal}=JSON.parse(read('geography.json'))
+const targets=Object.entries(cities).flatMap(([k,v])=>v.map(city=>[k,city]))
+for(const [group,count] of [[metro,41],[agglomerations,111],[municipal,198]])assert.equal(Object.keys(group).length,count)
+for(const pair of [...Object.values(metro).flat(),...Object.values(agglomerations).flat(),...Object.values(municipal)]){
+ const [code,city]=pair
+ assert.ok(cities[code].includes(city),code+' '+city)
+}
+for(const [code,city] of Object.values(metro).flat())assert.ok(briefs[code].some(([name])=>name.split(' / ').includes(city)),city)
+for(const [code,key] of Object.entries({BC:'Victoria',AB:'Edmonton',SK:'Regina',MB:'Winnipeg',ON:'Toronto',QC:'Québec',NB:'Fredericton',NS:'Halifax',PE:'Charlottetown',NL:"St. John's",YT:'Whitehorse',NT:'Yellowknife',NU:'Iqaluit'}))assert.ok(cities[code].includes(key))
+const live=process.argv.includes('--release')
+const root=live?'release':'dist'
+const sitemap=read(root+'/sitemap.xml')
+const locs=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))
+const titles=new Set(),descs=new Set(),routes=new Map()
+let answers=0
+for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index.html'))){
+ const src=read(root+'/'+file)
+ const url='https://elevated.ca/'+file.replace(/index.html$/,'')
+ const fr=file.startsWith('fr/')
+ assert.ok(src.includes('<link rel="canonical" href="'+url+'">'),file)
+ assert.ok(src.includes('name="robots" content="'+(live&&!/\/(jobs|request)\/$/.test(url)?'index,follow':'noindex,nofollow')+'"'))
+ assert.doesNotMatch(src,/AI[- ]generated|image[s]? for illustration|images? à titre illustratif|images? générées? par|Sample listings|Exemples pour cet aperçu|layout-finder|[?&](design|motion|logo)=/i)
+ if(!live)assert.ok(!src.includes('https://formspree.io/f/'),file)
+ if(live&&/\/(contact|request)\/$/.test(url))assert.ok(src.includes('action="https://formspree.io/f/mgaydgrp"'),file)
+ const name=src.match(/<title>(.*?)<\/title>/)[1],description=src.match(/<meta name="description" content="(.*?)"/)[1]
+ assert.ok(!titles.has(name)&&!descs.has(description)&&!src.includes('undefined'),file)
+ titles.add(name);descs.add(description)
+ const entries=[...src.matchAll(/<link rel="alternate" hreflang="(.*?)" href="(.*?)"/g)]
+ const links=Object.fromEntries(entries.map(([,lang,href])=>[lang,href]))
+ assert.equal(links[fr?'fr-CA':'en-CA'],url)
+ routes.set(url,links)
+ const eligible=!/\/(jobs|request)\/$/.test(url)
+ assert.equal(locs.has(url),eligible,url)
+ const graph=JSON.parse(src.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph']
+ const page=graph.find(o=>o['@id']===url+'#page')
+ assert.equal(page.inLanguage,fr?'fr-CA':'en-CA')
+ assert.equal(page.url,url)
+ if(eligible&&file.replace(/^fr\//,'')!=='index.html')assert.ok(graph.some(o=>o['@type']==='BreadcrumbList'&&o.itemListElement.at(-1).item===url))
+ assert.ok(!graph.some(o=>['LocalBusiness','JobPosting','Offer','AggregateRating'].includes(o['@type'])))
+ assert.ok(existsSync(root+new URL(src.match(/property="og:image" content="(.*?)"/)[1]).pathname))
+ if(src.includes('guide answers'))answers+=src.split('guide answers')[1].split('</section>')[0].split('<summary>').length-1
+}
+for(const [url,links] of routes){
+ for(const other of Object.values(links))assert.deepEqual(routes.get(other),links,url)
+}
+assert.equal(locs.size,routes.size-4)
+for(const lang of ['en','fr']){
+ const file=lang==='en'?'locations/':'fr/regions/'
+ const hub=read(root+'/'+file+'index.html')
+ const t=s=>s.split('|')[lang==='fr'?1:0]||s
+ for(const code of Object.keys(regions)){
+   const path=hub.split('data-region="'+code+'"')[1].match(/href="(.*?)"/)[1]
+   const src=read(root+path+'index.html')
+   if(regions[code][5])assert.ok(src.includes(regions[code][5]))
+   assert.ok(src.includes(t(regions[code][6])))
+   for(const name of cities[code]){
+     const token='data-place="'+code+'" data-city="'+displayCity(name,t)+'"'
+     assert.ok(hub.includes(token)&&src.includes(token),code+' '+name)
+   }
+ }
+}
+console.log('Verified',routes.size,'pages,',locs.size,'sitemap URLs,',answers,'localized answers,',targets.length,'locations per language, 41 metros, 111 agglomerations, 198 municipal records, 13 capitals')
+

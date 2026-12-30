@@ -1,0 +1,1740 @@
+{
+ "metro": {
+  "St. John's": [
+   [
+    "NL",
+    "St. John's"
+   ]
+  ],
+  "Halifax": [
+   [
+    "NS",
+    "Halifax"
+   ]
+  ],
+  "Moncton": [
+   [
+    "NB",
+    "Moncton"
+   ]
+  ],
+  "Saint John": [
+   [
+    "NB",
+    "Saint John"
+   ]
+  ],
+  "Fredericton": [
+   [
+    "NB",
+    "Fredericton"
+   ]
+  ],
+  "Saguenay": [
+   [
+    "QC",
+    "Saguenay"
+   ]
+  ],
+  "Québec": [
+   [
+    "QC",
+    "Québec"
+   ]
+  ],
+  "Sherbrooke": [
+   [
+    "QC",
+    "Sherbrooke"
+   ]
+  ],
+  "Trois-Rivières": [
+   [
+    "QC",
+    "Trois-Rivières"
+   ]
+  ],
+  "Drummondville": [
+   [
+    "QC",
+    "Drummondville"
+   ]
+  ],
+  "Montréal": [
+   [
+    "QC",
+    "Montréal"
+   ]
+  ],
+  "Ottawa - Gatineau": [
+   [
+    "ON",
+    "Ottawa"
+   ],
+   [
+    "QC",
+    "Gatineau"
+   ]
+  ],
+  "Kingston": [
+   [
+    "ON",
+    "Kingston"
+   ]
+  ],
+  "Belleville - Quinte West": [
+   [
+    "ON",
+    "Belleville"
+   ],
+   [
+    "ON",
+    "Quinte West"
+   ]
+  ],
+  "Peterborough": [
+   [
+    "ON",
+    "Peterborough"
+   ]
+  ],
+  "Oshawa": [
+   [
+    "ON",
+    "Oshawa"
+   ]
+  ],
+  "Toronto": [
+   [
+    "ON",
+    "Toronto"
+   ]
+  ],
+  "Hamilton": [
+   [
+    "ON",
+    "Hamilton"
+   ]
+  ],
+  "St. Catharines - Niagara": [
+   [
+    "ON",
+    "St. Catharines"
+   ],
+   [
+    "ON",
+    "Niagara Falls"
+   ]
+  ],
+  "Kitchener - Cambridge - Waterloo": [
+   [
+    "ON",
+    "Kitchener"
+   ],
+   [
+    "ON",
+    "Cambridge"
+   ],
+   [
+    "ON",
+    "Waterloo"
+   ]
+  ],
+  "Brantford": [
+   [
+    "ON",
+    "Brantford"
+   ]
+  ],
+  "Guelph": [
+   [
+    "ON",
+    "Guelph"
+   ]
+  ],
+  "London": [
+   [
+    "ON",
+    "London"
+   ]
+  ],
+  "Windsor": [
+   [
+    "ON",
+    "Windsor"
+   ]
+  ],
+  "Barrie": [
+   [
+    "ON",
+    "Barrie"
+   ]
+  ],
+  "Greater Sudbury": [
+   [
+    "ON",
+    "Greater Sudbury"
+   ]
+  ],
+  "Thunder Bay": [
+   [
+    "ON",
+    "Thunder Bay"
+   ]
+  ],
+  "Winnipeg": [
+   [
+    "MB",
+    "Winnipeg"
+   ]
+  ],
+  "Regina": [
+   [
+    "SK",
+    "Regina"
+   ]
+  ],
+  "Saskatoon": [
+   [
+    "SK",
+    "Saskatoon"
+   ]
+  ],
+  "Lethbridge": [
+   [
+    "AB",
+    "Lethbridge"
+   ]
+  ],
+  "Calgary": [
+   [
+    "AB",
+    "Calgary"
+   ]
+  ],
+  "Red Deer": [
+   [
+    "AB",
+    "Red Deer"
+   ]
+  ],
+  "Edmonton": [
+   [
+    "AB",
+    "Edmonton"
+   ]
+  ],
+  "Kelowna": [
+   [
+    "BC",
+    "Kelowna"
+   ]
+  ],
+  "Kamloops": [
+   [
+    "BC",
+    "Kamloops"
+   ]
+  ],
+  "Chilliwack": [
+   [
+    "BC",
+    "Chilliwack"
+   ]
+  ],
+  "Abbotsford - Mission": [
+   [
+    "BC",
+    "Abbotsford"
+   ],
+   [
+    "BC",
+    "Mission"
+   ]
+  ],
+  "Vancouver": [
+   [
+    "BC",
+    "Vancouver"
+   ]
+  ],
+  "Victoria": [
+   [
+    "BC",
+    "Victoria"
+   ]
+  ],
+  "Nanaimo": [
+   [
+    "BC",
+    "Nanaimo"
+   ]
+  ]
+ },
+ "agglomerations": {
+  "Salmon Arm": [
+   [
+    "BC",
+    "Salmon Arm"
+   ]
+  ],
+  "Squamish": [
+   [
+    "BC",
+    "Squamish"
+   ]
+  ],
+  "Ladysmith": [
+   [
+    "BC",
+    "Ladysmith"
+   ]
+  ],
+  "Duncan": [
+   [
+    "BC",
+    "Duncan"
+   ]
+  ],
+  "Parksville": [
+   [
+    "BC",
+    "Parksville"
+   ]
+  ],
+  "Port Alberni": [
+   [
+    "BC",
+    "Port Alberni"
+   ]
+  ],
+  "Courtenay": [
+   [
+    "BC",
+    "Courtenay"
+   ]
+  ],
+  "Campbell River": [
+   [
+    "BC",
+    "Campbell River"
+   ]
+  ],
+  "Powell River": [
+   [
+    "BC",
+    "Powell River"
+   ]
+  ],
+  "Williams Lake": [
+   [
+    "BC",
+    "Williams Lake"
+   ]
+  ],
+  "Quesnel": [
+   [
+    "BC",
+    "Quesnel"
+   ]
+  ],
+  "Prince Rupert": [
+   [
+    "BC",
+    "Prince Rupert"
+   ]
+  ],
+  "Terrace": [
+   [
+    "BC",
+    "Terrace"
+   ]
+  ],
+  "Prince George": [
+   [
+    "BC",
+    "Prince George"
+   ]
+  ],
+  "Dawson Creek": [
+   [
+    "BC",
+    "Dawson Creek"
+   ]
+  ],
+  "Fort St. John": [
+   [
+    "BC",
+    "Fort St. John"
+   ]
+  ],
+  "Whitehorse": [
+   [
+    "YT",
+    "Whitehorse"
+   ]
+  ],
+  "Yellowknife": [
+   [
+    "NT",
+    "Yellowknife"
+   ]
+  ],
+  "Grand Falls-Windsor": [
+   [
+    "NL",
+    "Grand Falls-Windsor"
+   ]
+  ],
+  "Gander": [
+   [
+    "NL",
+    "Gander"
+   ]
+  ],
+  "Corner Brook": [
+   [
+    "NL",
+    "Corner Brook"
+   ]
+  ],
+  "Charlottetown": [
+   [
+    "PE",
+    "Charlottetown"
+   ]
+  ],
+  "Summerside": [
+   [
+    "PE",
+    "Summerside"
+   ]
+  ],
+  "Kentville": [
+   [
+    "NS",
+    "Kentville"
+   ]
+  ],
+  "Truro": [
+   [
+    "NS",
+    "Truro"
+   ]
+  ],
+  "New Glasgow": [
+   [
+    "NS",
+    "New Glasgow"
+   ]
+  ],
+  "Cape Breton": [
+   [
+    "NS",
+    "Cape Breton"
+   ]
+  ],
+  "Bathurst": [
+   [
+    "NB",
+    "Bathurst"
+   ]
+  ],
+  "Miramichi": [
+   [
+    "NB",
+    "Miramichi"
+   ]
+  ],
+  "Edmundston": [
+   [
+    "NB",
+    "Edmundston"
+   ]
+  ],
+  "Campbellton": [
+   [
+    "NB",
+    "Campbellton"
+   ]
+  ],
+  "Matane": [
+   [
+    "QC",
+    "Matane"
+   ]
+  ],
+  "Rimouski": [
+   [
+    "QC",
+    "Rimouski"
+   ]
+  ],
+  "Rivière-du-Loup": [
+   [
+    "QC",
+    "Rivière-du-Loup"
+   ]
+  ],
+  "Baie-Comeau": [
+   [
+    "QC",
+    "Baie-Comeau"
+   ]
+  ],
+  "Alma": [
+   [
+    "QC",
+    "Alma"
+   ]
+  ],
+  "Dolbeau-Mistassini": [
+   [
+    "QC",
+    "Dolbeau-Mistassini"
+   ]
+  ],
+  "Sept-Îles": [
+   [
+    "QC",
+    "Sept-Îles"
+   ]
+  ],
+  "Sainte-Marie": [
+   [
+    "QC",
+    "Sainte-Marie"
+   ]
+  ],
+  "Saint-Georges": [
+   [
+    "QC",
+    "Saint-Georges"
+   ]
+  ],
+  "Thetford Mines": [
+   [
+    "QC",
+    "Thetford Mines"
+   ]
+  ],
+  "Cowansville": [
+   [
+    "QC",
+    "Cowansville"
+   ]
+  ],
+  "Victoriaville": [
+   [
+    "QC",
+    "Victoriaville"
+   ]
+  ],
+  "Shawinigan": [
+   [
+    "QC",
+    "Shawinigan"
+   ]
+  ],
+  "Granby": [
+   [
+    "QC",
+    "Granby"
+   ]
+  ],
+  "Saint-Hyacinthe": [
+   [
+    "QC",
+    "Saint-Hyacinthe"
+   ]
+  ],
+  "Sorel-Tracy": [
+   [
+    "QC",
+    "Sorel-Tracy"
+   ]
+  ],
+  "Joliette": [
+   [
+    "QC",
+    "Joliette"
+   ]
+  ],
+  "Salaberry-de-Valleyfield": [
+   [
+    "QC",
+    "Salaberry-de-Valleyfield"
+   ]
+  ],
+  "Sainte-Agathe-des-Monts": [
+   [
+    "QC",
+    "Sainte-Agathe-des-Monts"
+   ]
+  ],
+  "Lachute": [
+   [
+    "QC",
+    "Lachute"
+   ]
+  ],
+  "Val-d'Or": [
+   [
+    "QC",
+    "Val-d'Or"
+   ]
+  ],
+  "Amos": [
+   [
+    "QC",
+    "Amos"
+   ]
+  ],
+  "Rouyn-Noranda": [
+   [
+    "QC",
+    "Rouyn-Noranda"
+   ]
+  ],
+  "Hawkesbury": [
+   [
+    "ON",
+    "Hawkesbury"
+   ]
+  ],
+  "Cornwall": [
+   [
+    "ON",
+    "Cornwall"
+   ]
+  ],
+  "Brockville": [
+   [
+    "ON",
+    "Brockville"
+   ]
+  ],
+  "Pembroke": [
+   [
+    "ON",
+    "Pembroke"
+   ]
+  ],
+  "Petawawa": [
+   [
+    "ON",
+    "Petawawa"
+   ]
+  ],
+  "Cobourg": [
+   [
+    "ON",
+    "Cobourg"
+   ]
+  ],
+  "Port Hope": [
+   [
+    "ON",
+    "Port Hope"
+   ]
+  ],
+  "Kawartha Lakes": [
+   [
+    "ON",
+    "Kawartha Lakes"
+   ]
+  ],
+  "Centre Wellington": [
+   [
+    "ON",
+    "Centre Wellington"
+   ]
+  ],
+  "Ingersoll": [
+   [
+    "ON",
+    "Ingersoll"
+   ]
+  ],
+  "Woodstock": [
+   [
+    "ON",
+    "Woodstock"
+   ]
+  ],
+  "Tillsonburg": [
+   [
+    "ON",
+    "Tillsonburg"
+   ]
+  ],
+  "Norfolk": [
+   [
+    "ON",
+    "Norfolk County"
+   ]
+  ],
+  "Stratford": [
+   [
+    "ON",
+    "Stratford"
+   ]
+  ],
+  "Chatham-Kent": [
+   [
+    "ON",
+    "Chatham-Kent"
+   ]
+  ],
+  "Sarnia": [
+   [
+    "ON",
+    "Sarnia"
+   ]
+  ],
+  "Essa": [
+   [
+    "ON",
+    "Essa"
+   ]
+  ],
+  "Wasaga Beach": [
+   [
+    "ON",
+    "Wasaga Beach"
+   ]
+  ],
+  "Owen Sound": [
+   [
+    "ON",
+    "Owen Sound"
+   ]
+  ],
+  "Collingwood": [
+   [
+    "ON",
+    "Collingwood"
+   ]
+  ],
+  "Orillia": [
+   [
+    "ON",
+    "Orillia"
+   ]
+  ],
+  "Midland": [
+   [
+    "ON",
+    "Midland"
+   ]
+  ],
+  "North Bay": [
+   [
+    "ON",
+    "North Bay"
+   ]
+  ],
+  "Elliot Lake": [
+   [
+    "ON",
+    "Elliot Lake"
+   ]
+  ],
+  "Timmins": [
+   [
+    "ON",
+    "Timmins"
+   ]
+  ],
+  "Sault Ste. Marie": [
+   [
+    "ON",
+    "Sault Ste. Marie"
+   ]
+  ],
+  "Kenora": [
+   [
+    "ON",
+    "Kenora"
+   ]
+  ],
+  "Winkler": [
+   [
+    "MB",
+    "Winkler"
+   ]
+  ],
+  "Steinbach": [
+   [
+    "MB",
+    "Steinbach"
+   ]
+  ],
+  "Portage la Prairie": [
+   [
+    "MB",
+    "Portage la Prairie"
+   ]
+  ],
+  "Brandon": [
+   [
+    "MB",
+    "Brandon"
+   ]
+  ],
+  "Thompson": [
+   [
+    "MB",
+    "Thompson"
+   ]
+  ],
+  "Yorkton": [
+   [
+    "SK",
+    "Yorkton"
+   ]
+  ],
+  "Moose Jaw": [
+   [
+    "SK",
+    "Moose Jaw"
+   ]
+  ],
+  "Swift Current": [
+   [
+    "SK",
+    "Swift Current"
+   ]
+  ],
+  "North Battleford": [
+   [
+    "SK",
+    "North Battleford"
+   ]
+  ],
+  "Prince Albert": [
+   [
+    "SK",
+    "Prince Albert"
+   ]
+  ],
+  "Estevan": [
+   [
+    "SK",
+    "Estevan"
+   ]
+  ],
+  "Weyburn": [
+   [
+    "SK",
+    "Weyburn"
+   ]
+  ],
+  "Lloydminster": [
+   [
+    "AB",
+    "Lloydminster"
+   ],
+   [
+    "SK",
+    "Lloydminster"
+   ]
+  ],
+  "Medicine Hat": [
+   [
+    "AB",
+    "Medicine Hat"
+   ]
+  ],
+  "Brooks": [
+   [
+    "AB",
+    "Brooks"
+   ]
+  ],
+  "Okotoks": [
+   [
+    "AB",
+    "Okotoks"
+   ]
+  ],
+  "High River": [
+   [
+    "AB",
+    "High River"
+   ]
+  ],
+  "Strathmore": [
+   [
+    "AB",
+    "Strathmore"
+   ]
+  ],
+  "Canmore": [
+   [
+    "AB",
+    "Canmore"
+   ]
+  ],
+  "Sylvan Lake": [
+   [
+    "AB",
+    "Sylvan Lake"
+   ]
+  ],
+  "Lacombe": [
+   [
+    "AB",
+    "Lacombe"
+   ]
+  ],
+  "Camrose": [
+   [
+    "AB",
+    "Camrose"
+   ]
+  ],
+  "Grande Prairie": [
+   [
+    "AB",
+    "Grande Prairie"
+   ]
+  ],
+  "Wood Buffalo": [
+   [
+    "AB",
+    "Wood Buffalo"
+   ]
+  ],
+  "Wetaskiwin": [
+   [
+    "AB",
+    "Wetaskiwin"
+   ]
+  ],
+  "Cranbrook": [
+   [
+    "BC",
+    "Cranbrook"
+   ]
+  ],
+  "Nelson": [
+   [
+    "BC",
+    "Nelson"
+   ]
+  ],
+  "Trail": [
+   [
+    "BC",
+    "Trail"
+   ]
+  ],
+  "Penticton": [
+   [
+    "BC",
+    "Penticton"
+   ]
+  ],
+  "Vernon": [
+   [
+    "BC",
+    "Vernon"
+   ]
+  ]
+ },
+ "municipal": {
+  "2021A00051001519": [
+   "NL",
+   "St. John's"
+  ],
+  "2021A00051001485": [
+   "NL",
+   "Conception Bay South"
+  ],
+  "2021A00051001517": [
+   "NL",
+   "Paradise"
+  ],
+  "2021A00051102075": [
+   "PE",
+   "Charlottetown"
+  ],
+  "2021A00051209034": [
+   "NS",
+   "Halifax"
+  ],
+  "2021A00051217030": [
+   "NS",
+   "Cape Breton"
+  ],
+  "2021A00051206001": [
+   "NS",
+   "Lunenburg"
+  ],
+  "2021A00051208008": [
+   "NS",
+   "East Hants"
+  ],
+  "2021A00051307022": [
+   "NB",
+   "Moncton"
+  ],
+  "2021A00051301006": [
+   "NB",
+   "Saint John"
+  ],
+  "2021A00051310032": [
+   "NB",
+   "Fredericton"
+  ],
+  "2021A00051307045": [
+   "NB",
+   "Dieppe"
+  ],
+  "2021A00052466023": [
+   "QC",
+   "Montréal"
+  ],
+  "2021A00052423027": [
+   "QC",
+   "Québec"
+  ],
+  "2021A00052465005": [
+   "QC",
+   "Laval"
+  ],
+  "2021A00052481017": [
+   "QC",
+   "Gatineau"
+  ],
+  "2021A00052458227": [
+   "QC",
+   "Longueuil"
+  ],
+  "2021A00052443027": [
+   "QC",
+   "Sherbrooke"
+  ],
+  "2021A00052425213": [
+   "QC",
+   "Lévis"
+  ],
+  "2021A00052494068": [
+   "QC",
+   "Saguenay"
+  ],
+  "2021A00052437067": [
+   "QC",
+   "Trois-Rivières"
+  ],
+  "2021A00052464008": [
+   "QC",
+   "Terrebonne"
+  ],
+  "2021A00052456083": [
+   "QC",
+   "Saint-Jean-sur-Richelieu"
+  ],
+  "2021A00052458007": [
+   "QC",
+   "Brossard"
+  ],
+  "2021A00052460013": [
+   "QC",
+   "Repentigny"
+  ],
+  "2021A00052475017": [
+   "QC",
+   "Saint-Jérôme"
+  ],
+  "2021A00052449058": [
+   "QC",
+   "Drummondville"
+  ],
+  "2021A00052447017": [
+   "QC",
+   "Granby"
+  ],
+  "2021A00052474005": [
+   "QC",
+   "Mirabel"
+  ],
+  "2021A00052473015": [
+   "QC",
+   "Blainville"
+  ],
+  "2021A00052454048": [
+   "QC",
+   "Saint-Hyacinthe"
+  ],
+  "2021A00052464015": [
+   "QC",
+   "Mascouche"
+  ],
+  "2021A00052467050": [
+   "QC",
+   "Châteauguay"
+  ],
+  "2021A00052436033": [
+   "QC",
+   "Shawinigan"
+  ],
+  "2021A00052410043": [
+   "QC",
+   "Rimouski"
+  ],
+  "2021A00052466142": [
+   "QC",
+   "Dollard-Des Ormeaux"
+  ],
+  "2021A00052439062": [
+   "QC",
+   "Victoriaville"
+  ],
+  "2021A00052472005": [
+   "QC",
+   "Saint-Eustache"
+  ],
+  "2021A00052471083": [
+   "QC",
+   "Vaudreuil-Dorion"
+  ],
+  "2021A00052470052": [
+   "QC",
+   "Salaberry-de-Valleyfield"
+  ],
+  "2021A00052486042": [
+   "QC",
+   "Rouyn-Noranda"
+  ],
+  "2021A00052458033": [
+   "QC",
+   "Boucherville"
+  ],
+  "2021A00052453052": [
+   "QC",
+   "Sorel-Tracy"
+  ],
+  "2021A00052466058": [
+   "QC",
+   "Côte-Saint-Luc"
+  ],
+  "2021A00052466097": [
+   "QC",
+   "Pointe-Claire"
+  ],
+  "2021A00052429073": [
+   "QC",
+   "Saint-Georges"
+  ],
+  "2021A00052489008": [
+   "QC",
+   "Val-d'Or"
+  ],
+  "2021A00052457005": [
+   "QC",
+   "Chambly"
+  ],
+  "2021A00052493042": [
+   "QC",
+   "Alma"
+  ],
+  "2021A00052459010": [
+   "QC",
+   "Sainte-Julie"
+  ],
+  "2021A00052467035": [
+   "QC",
+   "Saint-Constant"
+  ],
+  "2021A00052473005": [
+   "QC",
+   "Boisbriand"
+  ],
+  "2021A00052445072": [
+   "QC",
+   "Magog"
+  ],
+  "2021A00052473010": [
+   "QC",
+   "Sainte-Thérèse"
+  ],
+  "2021A00052467015": [
+   "QC",
+   "La Prairie"
+  ],
+  "2021A00052458037": [
+   "QC",
+   "Saint-Bruno-de-Montarville"
+  ],
+  "2021A00052431084": [
+   "QC",
+   "Thetford Mines"
+  ],
+  "2021A00052463048": [
+   "QC",
+   "Saint-Lin–Laurentides"
+  ],
+  "2021A00052457040": [
+   "QC",
+   "Beloeil"
+  ],
+  "2021A00052460028": [
+   "QC",
+   "L'Assomption"
+  ],
+  "2021A00053520005": [
+   "ON",
+   "Toronto"
+  ],
+  "2021A00053506008": [
+   "ON",
+   "Ottawa"
+  ],
+  "2021A00053521005": [
+   "ON",
+   "Mississauga"
+  ],
+  "2021A00053521010": [
+   "ON",
+   "Brampton"
+  ],
+  "2021A00053525005": [
+   "ON",
+   "Hamilton"
+  ],
+  "2021A00053539036": [
+   "ON",
+   "London"
+  ],
+  "2021A00053519036": [
+   "ON",
+   "Markham"
+  ],
+  "2021A00053519028": [
+   "ON",
+   "Vaughan"
+  ],
+  "2021A00053530013": [
+   "ON",
+   "Kitchener"
+  ],
+  "2021A00053537039": [
+   "ON",
+   "Windsor"
+  ],
+  "2021A00053524001": [
+   "ON",
+   "Oakville"
+  ],
+  "2021A00053519038": [
+   "ON",
+   "Richmond Hill"
+  ],
+  "2021A00053524002": [
+   "ON",
+   "Burlington"
+  ],
+  "2021A00053518013": [
+   "ON",
+   "Oshawa"
+  ],
+  "2021A00053553005": [
+   "ON",
+   "Greater Sudbury"
+  ],
+  "2021A00053543042": [
+   "ON",
+   "Barrie"
+  ],
+  "2021A00053523008": [
+   "ON",
+   "Guelph"
+  ],
+  "2021A00053518009": [
+   "ON",
+   "Whitby"
+  ],
+  "2021A00053530010": [
+   "ON",
+   "Cambridge"
+  ],
+  "2021A00053526053": [
+   "ON",
+   "St. Catharines"
+  ],
+  "2021A00053524009": [
+   "ON",
+   "Milton"
+  ],
+  "2021A00053510010": [
+   "ON",
+   "Kingston"
+  ],
+  "2021A00053518005": [
+   "ON",
+   "Ajax"
+  ],
+  "2021A00053530016": [
+   "ON",
+   "Waterloo"
+  ],
+  "2021A00053558004": [
+   "ON",
+   "Thunder Bay"
+  ],
+  "2021A00053529006": [
+   "ON",
+   "Brantford"
+  ],
+  "2021A00053536020": [
+   "ON",
+   "Chatham-Kent"
+  ],
+  "2021A00053518017": [
+   "ON",
+   "Clarington"
+  ],
+  "2021A00053518001": [
+   "ON",
+   "Pickering"
+  ],
+  "2021A00053526043": [
+   "ON",
+   "Niagara Falls"
+  ],
+  "2021A00053519048": [
+   "ON",
+   "Newmarket"
+  ],
+  "2021A00053515014": [
+   "ON",
+   "Peterborough"
+  ],
+  "2021A00053516010": [
+   "ON",
+   "Kawartha Lakes"
+  ],
+  "2021A00053521024": [
+   "ON",
+   "Caledon"
+  ],
+  "2021A00053538030": [
+   "ON",
+   "Sarnia"
+  ],
+  "2021A00053557061": [
+   "ON",
+   "Sault Ste. Marie"
+  ],
+  "2021A00053528052": [
+   "ON",
+   "Norfolk County"
+  ],
+  "2021A00053524015": [
+   "ON",
+   "Halton Hills"
+  ],
+  "2021A00053519046": [
+   "ON",
+   "Aurora"
+  ],
+  "2021A00053526032": [
+   "ON",
+   "Welland"
+  ],
+  "2021A00053512005": [
+   "ON",
+   "Belleville"
+  ],
+  "2021A00053548044": [
+   "ON",
+   "North Bay"
+  ],
+  "2021A00053519044": [
+   "ON",
+   "Whitchurch-Stouffville"
+  ],
+  "2021A00053528018": [
+   "ON",
+   "Haldimand County"
+  ],
+  "2021A00053501012": [
+   "ON",
+   "Cornwall"
+  ],
+  "2021A00053519070": [
+   "ON",
+   "Georgina"
+  ],
+  "2021A00053532042": [
+   "ON",
+   "Woodstock"
+  ],
+  "2021A00053512015": [
+   "ON",
+   "Quinte West"
+  ],
+  "2021A00053543007": [
+   "ON",
+   "New Tecumseth"
+  ],
+  "2021A00053543017": [
+   "ON",
+   "Innisfil"
+  ],
+  "2021A00053543014": [
+   "ON",
+   "Bradford West Gwillimbury"
+  ],
+  "2021A00053534021": [
+   "ON",
+   "St. Thomas"
+  ],
+  "2021A00053556027": [
+   "ON",
+   "Timmins"
+  ],
+  "2021A00053537064": [
+   "ON",
+   "Lakeshore"
+  ],
+  "2021A00053529005": [
+   "ON",
+   "Brant"
+  ],
+  "2021A00053519054": [
+   "ON",
+   "East Gwillimbury"
+  ],
+  "2021A00053543052": [
+   "ON",
+   "Orillia"
+  ],
+  "2021A00053531011": [
+   "ON",
+   "Stratford"
+  ],
+  "2021A00053526003": [
+   "ON",
+   "Fort Erie"
+  ],
+  "2021A00053537034": [
+   "ON",
+   "LaSalle"
+  ],
+  "2021A00053523025": [
+   "ON",
+   "Centre Wellington"
+  ],
+  "2021A00053522014": [
+   "ON",
+   "Orangeville"
+  ],
+  "2021A00053537003": [
+   "ON",
+   "Leamington"
+  ],
+  "2021A00053526065": [
+   "ON",
+   "Grimsby"
+  ],
+  "2021A00053519049": [
+   "ON",
+   "King"
+  ],
+  "2021A00053530035": [
+   "ON",
+   "Woolwich"
+  ],
+  "2021A00053502036": [
+   "ON",
+   "Clarence-Rockland"
+  ],
+  "2021A00053526057": [
+   "ON",
+   "Lincoln"
+  ],
+  "2021A00053513020": [
+   "ON",
+   "Prince Edward County"
+  ],
+  "2021A00053543064": [
+   "ON",
+   "Wasaga Beach"
+  ],
+  "2021A00053543031": [
+   "ON",
+   "Collingwood"
+  ],
+  "2021A00053526037": [
+   "ON",
+   "Thorold"
+  ],
+  "2021A00053539015": [
+   "ON",
+   "Strathroy-Caradoc"
+  ],
+  "2021A00053537028": [
+   "ON",
+   "Amherstburg"
+  ],
+  "2021A00053537048": [
+   "ON",
+   "Tecumseh"
+  ],
+  "2021A00053543021": [
+   "ON",
+   "Essa"
+  ],
+  "2021A00053537013": [
+   "ON",
+   "Kingsville"
+  ],
+  "2021A00054611040": [
+   "MB",
+   "Winnipeg"
+  ],
+  "2021A00054607062": [
+   "MB",
+   "Brandon"
+  ],
+  "2021A00054711066": [
+   "SK",
+   "Saskatoon"
+  ],
+  "2021A00054706027": [
+   "SK",
+   "Regina"
+  ],
+  "2021A00054715066": [
+   "SK",
+   "Prince Albert"
+  ],
+  "2021A00054707039": [
+   "SK",
+   "Moose Jaw"
+  ],
+  "2021A00054806016": [
+   "AB",
+   "Calgary"
+  ],
+  "2021A00054811061": [
+   "AB",
+   "Edmonton"
+  ],
+  "2021A00054808011": [
+   "AB",
+   "Red Deer"
+  ],
+  "2021A00054811052": [
+   "AB",
+   "Strathcona County"
+  ],
+  "2021A00054802012": [
+   "AB",
+   "Lethbridge"
+  ],
+  "2021A00054806021": [
+   "AB",
+   "Airdrie"
+  ],
+  "2021A00054816037": [
+   "AB",
+   "Wood Buffalo"
+  ],
+  "2021A00054811062": [
+   "AB",
+   "St. Albert"
+  ],
+  "2021A00054819012": [
+   "AB",
+   "Grande Prairie"
+  ],
+  "2021A00054801006": [
+   "AB",
+   "Medicine Hat"
+  ],
+  "2021A00054806014": [
+   "AB",
+   "Rocky View County"
+  ],
+  "2021A00054811049": [
+   "AB",
+   "Spruce Grove"
+  ],
+  "2021A00054811016": [
+   "AB",
+   "Leduc"
+  ],
+  "2021A00054806019": [
+   "AB",
+   "Cochrane"
+  ],
+  "2021A00054811034": [
+   "AB",
+   "Parkland County"
+  ],
+  "2021A00054806012": [
+   "AB",
+   "Okotoks"
+  ],
+  "2021A00054811056": [
+   "AB",
+   "Fort Saskatchewan"
+  ],
+  "2021A00054819006": [
+   "AB",
+   "Grande Prairie County No. 1"
+  ],
+  "2021A00054806001": [
+   "AB",
+   "Foothills County"
+  ],
+  "2021A00054806017": [
+   "AB",
+   "Chestermere"
+  ],
+  "2021A00054811013": [
+   "AB",
+   "Beaumont"
+  ],
+  "2021A00055915022": [
+   "BC",
+   "Vancouver"
+  ],
+  "2021A00055915004": [
+   "BC",
+   "Surrey"
+  ],
+  "2021A00055915025": [
+   "BC",
+   "Burnaby"
+  ],
+  "2021A00055915015": [
+   "BC",
+   "Richmond"
+  ],
+  "2021A00055909052": [
+   "BC",
+   "Abbotsford"
+  ],
+  "2021A00055915034": [
+   "BC",
+   "Coquitlam"
+  ],
+  "2021A00055935010": [
+   "BC",
+   "Kelowna"
+  ],
+  "2021A00055915001": [
+   "BC",
+   "Township of Langley"
+  ],
+  "2021A00055917021": [
+   "BC",
+   "Saanich"
+  ],
+  "2021A00055915011": [
+   "BC",
+   "Delta"
+  ],
+  "2021A00055921007": [
+   "BC",
+   "Nanaimo"
+  ],
+  "2021A00055933042": [
+   "BC",
+   "Kamloops"
+  ],
+  "2021A00055909020": [
+   "BC",
+   "Chilliwack"
+  ],
+  "2021A00055917034": [
+   "BC",
+   "Victoria"
+  ],
+  "2021A00055915075": [
+   "BC",
+   "Maple Ridge"
+  ],
+  "2021A00055915046": [
+   "BC",
+   "District of North Vancouver"
+  ],
+  "2021A00055915029": [
+   "BC",
+   "New Westminster"
+  ],
+  "2021A00055953023": [
+   "BC",
+   "Prince George"
+  ],
+  "2021A00055915039": [
+   "BC",
+   "Port Coquitlam"
+  ],
+  "2021A00055915051": [
+   "BC",
+   "North Vancouver"
+  ],
+  "2021A00055917044": [
+   "BC",
+   "Langford"
+  ],
+  "2021A00055937014": [
+   "BC",
+   "Vernon"
+  ],
+  "2021A00055915055": [
+   "BC",
+   "West Vancouver"
+  ],
+  "2021A00055909056": [
+   "BC",
+   "Mission"
+  ],
+  "2021A00055907041": [
+   "BC",
+   "Penticton"
+  ],
+  "2021A00055935029": [
+   "BC",
+   "West Kelowna"
+  ],
+  "2021A00055924034": [
+   "BC",
+   "Campbell River"
+  ],
+  "2021A00055915043": [
+   "BC",
+   "Port Moody"
+  ],
+  "2021A00055919008": [
+   "BC",
+   "North Cowichan"
+  ],
+  "2021A00055915002": [
+   "BC",
+   "Langley"
+  ],
+  "2021A00055926010": [
+   "BC",
+   "Courtenay"
+  ],
+  "2021A00055931006": [
+   "BC",
+   "Squamish"
+  ],
+  "2021A00055915007": [
+   "BC",
+   "White Rock"
+  ],
+  "2021A00056001009": [
+   "YT",
+   "Whitehorse"
+  ]
+ }
+}

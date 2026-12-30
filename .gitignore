@@ -1,0 +1,18 @@
+node_modules/
+.DS_Store
+.elevated-*/
+dist/
+private/
+review/
+tmp/
+output/
+*.log
+.env*
+*.pem
+*.key
+*.zip
+capture.cjs
+concept-check.cjs
+layout-check.cjs
+motion-check.cjs
+Open Elevated.command

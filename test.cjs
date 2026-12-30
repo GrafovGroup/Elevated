@@ -1,0 +1,143 @@
+const {chromium,webkit}=require('playwright')
+const assert=require('node:assert/strict')
+const fs=require('fs')
+const origin=process.env.ORIGIN||'http://127.0.0.1:8974'
+const webkitTest=process.argv.includes('--webkit')
+const sizes=[320,390,581,640,768,1040,1041,1140,1191,1280,1366,1440,1920,2560,3440]
+const errors=[]
+async function setup(browser,width){
+ const mobile=width<=420
+ const p=await browser.newPage({viewport:{width,height:mobile?844:920},hasTouch:mobile,isMobile:mobile,locale:'en-CA',reducedMotion:'reduce',acceptDownloads:true})
+ p.setDefaultTimeout(4000)
+ p.on('pageerror',e=>errors.push([p.url(),e.message]))
+ p.on('request',r=>{if(r.method()!=='GET'||!(r.url().startsWith(origin)||r.url().startsWith('blob:')))errors.push(['external',r.url()])})
+ p.on('response',r=>{if(r.status()>=400)errors.push(['http',r.url()])})
+ return p
+}
+async function allRoutes(browser){
+ const paths=fs.readdirSync(process.env.OUTPUT||'dist',{recursive:true}).filter(f=>f.endsWith('index.html')).map(f=>'/'+f.replace('index.html',''))
+ const p=await setup(browser,1366)
+ let visited=new Set(),allLinks=new Set()
+ for(const path of paths){
+  await p.goto(origin+path)
+  const check=await p.evaluate(async()=>{
+    await document.fonts.ready
+    await Promise.all([...document.images].filter(o=>o.src).map(o=>{o.loading='eager';return o.decode()}))
+    return [document.querySelectorAll('h1').length,document.querySelector('link[rel=canonical]').href,document.querySelectorAll('link[rel=alternate]').length,[...document.links].filter(a=>a.origin===location.origin).map(a=>a.pathname+a.hash),[...document.querySelectorAll('[id]')].map(e=>e.id),document.documentElement.lang]
+  })
+  assert.equal(check[0],1)
+  assert.equal(check[1],'https://elevated.ca'+path)
+  assert.equal(check[2],2)
+  assert.equal(check[5],path.startsWith('/fr/')?'fr-CA':'en-CA')
+  for(const link of check[3])allLinks.add(link)
+  for(const id of check[4])visited.add(path+'#'+id)
+  visited.add(path)
+  for(const width of sizes){
+    await p.setViewportSize({width,height:width<581?844:Math.max(768,Math.round(width*.6))})
+    const issues=await p.evaluate(()=>{
+      const a=[]
+      if(document.documentElement.scrollWidth>innerWidth+1)a.push('width '+document.documentElement.scrollWidth)
+      for(const el of document.querySelectorAll('h1,h2,a,button,label,summary,p,nav,.heading,.controls,.pair,.items span,.tools')){
+        if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)a.push(el.className+' '+el.textContent.slice(0,30))
+      }
+      const box=q=>document.querySelector(q).getBoundingClientRect()
+      if(box('nav').height>box('header').height+1)a.push('nav height')
+      if(box('nav').width&&(box('nav').right>=box('.tools').left||box('.logo').right>=box('nav').left))a.push('nav overlap')
+      if(document.querySelector('.hero')&&box('.actions').bottom>box('.slidebar').top)a.push('hero overlap')
+      return a
+    })
+    if(issues.length)errors.push([path,width,...issues])
+  }
+ }
+ for(const l of allLinks)if(!visited.has(l))errors.push(['unresolved',l])
+ console.log(paths.length,'routes',allLinks.size,'link destinations',sizes.length,'widths')
+ await p.close()
+}
+async function journey(browser,width,fr){
+ const p=await setup(browser,width),base=origin+(fr?'/fr/':'/')
+ try{
+ const check=async(q,v)=>assert.equal(await p.inputValue(q),v)
+ const click=async q=>{await p.locator(q).first().click()}
+ await p.goto(base)
+ if(width<1041)await click('#burger')
+ await click('.menu summary')
+ await click('nav a[href$="/stairlifts/"]')
+ await p.waitForURL('**/stairlifts/')
+ await click('.scope [data-opt="1"]')
+ await p.waitForURL('**/request/')
+ await check('[name=service]','stairlifts')
+ await check('[name=stairlifts]','1')
+ await click('button[type=submit]')
+ assert.ok(await p.isVisible('#edit'))
+ await p.fill('[name=city]','Québec')
+ await p.selectOption('[name=province]','QC')
+ await p.fill('[name=details]','Private draft / <em>text</em>')
+ await p.fill('[name=person]','Preview Only')
+ await p.fill('[name=email]','test@example.invalid')
+ await click('button[type=submit]')
+ await p.waitForSelector('#review:visible')
+ assert.equal(await p.locator('dd em').count(),0)
+ await click('header .lang')
+ await p.waitForSelector('html[lang="'+(fr?'en':'fr')+'-CA"] #review:visible')
+ await click('#correct')
+ await check('[name=city]','Québec')
+ await check('[name=stairlifts]','1')
+ await p.selectOption('[name=service]','maintenance')
+ await p.selectOption('[name=maintenance]','2')
+ await click('button[type=submit]')
+ const dl=p.waitForEvent('download')
+ await click('#save')
+ assert.match(fs.readFileSync(await (await dl).path(),'utf8'),/Private draft/)
+ await click('#clear')
+ await p.waitForSelector('#edit:visible')
+ await check('[name=person]','')
+ await p.goto(base)
+ await click('[data-shift="1"]')
+ assert.equal(await p.innerText('.count'),'02')
+ await click('[data-filter=a]')
+ assert.deepEqual((await p.locator('a[data-group]:visible').evaluateAll(els=>els.map(e=>e.pathname.split('/').at(-2)))).sort(),
+ ['accessibility','automatic-doors','communications','lula-elevators','stairlifts','through-floor-lifts'])
+ await click('a[data-group][href$="/accessibility/"]')
+ await p.waitForURL('**/accessibility/')
+ await p.goBack()
+ await p.waitForSelector('[data-filter=a][aria-pressed=true]')
+ await click('[data-finish=pacific]')
+ await click('[data-design]')
+ await p.waitForURL('**/request/')
+ await check('[name=finish]','pacific')
+ await p.goto(base+'modernization/')
+ await click('.planner [name=plan-doors]')
+ await p.waitForSelector('[data-step=doors]:visible')
+ await click('.planner [data-service=modernization]')
+ await p.waitForURL('**/request/')
+ assert.equal(await p.isChecked('form [name=plan-doors]'),true)
+ await p.goto(base+'jobs/')
+ assert.equal(await p.locator('[data-role],[data-prov]').count(),0)
+ await click('#board [data-service=jobs]')
+ await p.waitForURL('**/request/')
+ await check('[name=jobs]','2')
+ await p.goto(base+'advertising/')
+ await p.setInputFiles('#art','assets/images/pacific.webp')
+ await p.waitForSelector('#poster:visible')
+ await click('#reset-ad')
+ assert.equal(await p.isVisible('#poster'),false)
+ await p.goto(base)
+ if(width<1041)await click('#burger')
+ await click('nav .menu summary')
+ await p.keyboard.press('Escape')
+ assert.equal(await p.locator('nav details[open]').count(),0)
+ if(width<1041)await p.keyboard.press('Escape')
+ await click('.intro [data-service="repairs"]')
+ await p.waitForURL('**/request/')
+ await check('[name=service]','repairs')
+ assert.ok(!p.url().includes('?'))
+ console.log('OK journey',width,fr?'French':'English')
+ }finally{await p.close()}
+}
+;(async()=>{
+ const browser=webkitTest?await webkit.launch():await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--disable-background-networking']})
+ try{
+ if(!process.argv.includes('--short'))await allRoutes(browser)
+ if(!process.argv.includes('--layout'))for(let width of [390,1366])for(let fr of [false,true])await journey(browser,width,fr)
+ }finally{await browser.close();if(errors.length){console.log(errors.slice(0,22),errors.length,'total issues');process.exitCode=1}}
+})().catch(e=>{console.error(e);process.exitCode=1})
