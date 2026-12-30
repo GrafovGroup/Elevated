@@ -198,7 +198,11 @@ ${!id?'<script src="/assets/atrium.js" defer></script>':''}
 }
 }
 writeFileSync(root+'/robots.txt',live?'User-agent: *\nAllow: /\nSitemap: https://elevated.ca/sitemap.xml\n':'User-agent: *\nDisallow: /\n')
-if(live)writeFileSync(root+'/.htaccess',readFileSync('whc.conf'))
+if(live){
+ writeFileSync(root+'/.htaccess',readFileSync('whc.conf'))
+ // WHC's web server resolves ErrorDocument by directory.
+ writeFileSync(root+'/fr/.htaccess','ErrorDocument 404 /fr/404.html\n')
+}
 for(const [prefix,lang] of [['','en'],['/fr','fr']]){
  const fr=lang==='fr',base=prefix+'/'
  writeFileSync(root+prefix+'/404.html',`<!doctype html><html lang="${lang}-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${fr?'Page introuvable':'Page not found'} — Elevated</title><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/launch.css"></head><body><main class="missing"><a class="logo" aria-label="Elevated" href="${base}">${allBrands}</a><div>404</div><h1>${fr?'Page introuvable':'Page not found'}</h1><p>${fr?'Retrouvez un service ou reprenez votre comparaison.':'Find a service or return to your comparison.'}</p><div class="actions"><a class="button gold" href="${base}">${fr?'Accueil':'Home'}</a><a class="button outline" href="${base}compare-contracts/">${fr?'Comparer les contrats':'Compare contracts'}</a><a class="under" href="${fr?'/':'/fr/'}">${fr?'English':'Français'}</a></div></main></body></html>`)
