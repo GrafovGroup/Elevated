@@ -11,9 +11,16 @@ export const additions={
 }
 export function decisionPage(id,ctx){
  const {t,link,crumb,photo,extraAlt,over,url}=ctx
- const [name,,desc,pic]=additions[id]
+ const [,,desc,pic]=additions[id]
  const compare=id==='compare-contracts',life=id==='repair-or-modernize',switching=id==='switch'
- const headline=compare?'Compare maintenance contracts.|Comparez les contrats d’entretien.':life?'Repair or modernize?|Réparer ou moderniser?':id==='property-managers'?'Property manager resources|Ressources des gestionnaires':name
+ const headline={
+   'compare-contracts':'Compare maintenance contracts.|Comparez les contrats d’entretien.',
+   'repair-or-modernize':'Repair or modernize your elevator?|Réparer ou moderniser votre ascenseur?',
+   switch:'Switch elevator maintenance providers|Changer de fournisseur d’entretien d’ascenseurs',
+   'property-managers':'Property manager resources|Ressources des gestionnaires',
+   'technical-library':'Elevator planning guides and drawings|Plans et fiches techniques d’ascenseurs',
+   learning:'Elevator training and accessibility funding|Métiers de l’ascenseur et aides à l’accessibilité'
+ }[id]
  const head=`<section class="decision-head"><div>${crumb}<h1>${t(headline)}</h1><p>${t(desc)}</p></div><div>${photo(pic,t(extraAlt[pic]),true)}</div></section>`
  if(!compare&&!life&&!switching)return head+library(id,ctx)
  const how=life?[

@@ -7,7 +7,11 @@ export const companyPages={
 export function info({id,t,url,over,photo,i,live}){
  const link=(path,title)=>`<a class="under" href="${url(path)}">${t(title)} ${i('ne')}</a>`
  const row=(n,title,copy,action='')=>`<section><span aria-hidden="true">0${n}</span><div><h2>${t(title)}</h2><p>${t(copy)}</p>${action}</div></section>`
- const title={about:'One building or a portfolio.|Un immeuble ou tout un parc.',privacy:'Your information.|Vos renseignements.',contact:'Contact Elevated.|Contacter Elevated.'}
+ const title={
+  about:'One building or a portfolio.|Un immeuble ou tout un parc.',
+  privacy:'How we use your information|Comment nous utilisons vos renseignements',
+  contact:'Contact the Elevated team|Joindre l’équipe Elevated'
+ }
  const intro={about:'Elevated brings elevator supply, maintenance planning and modernization together for Canadian building owners. Start with your current agreement or a recurring fault. Use one request to tell us what the building needs.|Elevated regroupe la fourniture, la planification de l’entretien et la modernisation des ascenseurs pour les propriétaires au Canada. Commencez par votre contrat ou une panne récurrente. Une seule demande suffit pour décrire vos besoins.',
  privacy:'A comparison is private until you choose to share it. Here is what happens when you use our planning tools or send us a request.|Votre comparaison reste privée tant que vous ne la partagez pas. Voici comment vos renseignements sont traités dans nos outils de planification et lors d’une demande.',
  contact:'For service planning, tender questions or a privacy request, send a short note. For an active outage, use the service contact in your agreement. This form cannot dispatch assistance.|Envoyez une question sur un projet, un appel d’offres ou la confidentialité. En cas de panne, utilisez les coordonnées de service de votre contrat. Ce formulaire ne déclenche aucune intervention.'}

@@ -26,6 +26,8 @@ async function allRoutes(browser){
     return [document.querySelectorAll('h1').length,document.querySelector('link[rel=canonical]').href,document.querySelectorAll('link[rel=alternate]').length,[...document.links].filter(a=>a.origin===location.origin).map(a=>a.pathname+a.hash),[...document.querySelectorAll('[id]')].map(e=>e.id),document.documentElement.lang]
   })
   assert.equal(check[0],1)
+  const mainHeading=p.getByRole('heading',{level:1})
+  assert.equal(await mainHeading.count(),1,path+' must have a single accessible H1')
   assert.equal(check[1],'https://elevated.ca'+path)
   assert.equal(check[2],2)
   assert.equal(check[5],path.startsWith('/fr/')?'fr-CA':'en-CA')
@@ -34,6 +36,7 @@ async function allRoutes(browser){
   visited.add(path)
   for(const width of sizes){
     await p.setViewportSize({width,height:width<581?844:Math.max(768,Math.round(width*.6))})
+    assert.ok(await mainHeading.isVisible(),path+' H1 hidden at '+width+'px')
     const issues=await p.evaluate(()=>{
       const a=[]
       if(document.documentElement.scrollWidth>innerWidth+1)a.push('width '+document.documentElement.scrollWidth)

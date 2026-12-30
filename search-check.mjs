@@ -17,6 +17,20 @@ const root=live?'release':'dist'
 const sitemap=read(root+'/sitemap.xml')
 const locs=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))
 const titles=new Set(),descs=new Set(),routes=new Map()
+const headings=new Map()
+function checkHeading(src,file){
+ const tags=[...src.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)]
+ assert.equal(tags.length,1,file+' must have one H1')
+ // The homepage uses a line break and inline emphasis in the heading.
+ const text=tags[0][1].replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'')
+   .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&amp;','&')
+   .normalize('NFC').trim().replace(/\s+/g,' ')
+ const length=Array.from(text).length
+ assert.ok(length>=25&&length<=60,file+' H1 length: '+length+' for '+text)
+ const key=text.normalize('NFKC').toLowerCase()
+ assert.ok(!headings.has(key),file+' repeats the H1 on '+headings.get(key))
+ headings.set(key,file)
+}
 let answers=0
 for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index.html'))){
  const src=read(root+'/'+file)
@@ -47,6 +61,7 @@ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index
  assert.ok(!titles.has(key),file+' duplicate title: '+page.name)
  titles.add(key)
  if(eligible){
+   checkHeading(src,file)
    const titleLength=Array.from(page.name.trim()).length
    assert.ok(titleLength>=30&&titleLength<=60,file+' title length: '+titleLength)
    assert.ok(page.name.endsWith(' — Elevated')&&key.split('elevated').length===2,file+' brand suffix')
@@ -71,6 +86,7 @@ for(const [url,links] of routes){
  for(const other of Object.values(links))assert.deepEqual(routes.get(other),links,url)
 }
 assert.equal(locs.size,routes.size-4)
+assert.equal(headings.size,locs.size)
 for(const lang of ['en','fr']){
  const file=lang==='en'?'locations/':'fr/regions/'
  const hub=read(root+'/'+file+'index.html')

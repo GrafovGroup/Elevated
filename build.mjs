@@ -5,6 +5,7 @@ import {locations,locationInfo,cityOptions,areaLinks} from './locations.mjs'
 import {regions,regionIds} from './markets.mjs'
 import {questions} from './answers.mjs'
 import {candidate,searchHead,sitemap,serviceName} from './search.mjs'
+import {serviceHeadings} from './headings.mjs'
 import {guide} from './guide.mjs'
 import {symbol,allBrands,fronts} from './concepts.mjs'
 import {networks,photos} from './extended.mjs'
@@ -128,7 +129,7 @@ const relatedAreas=networks.filter(set=>set.includes(id)).flat().filter(other=>o
 if(relatedAreas.length)related=[...new Set([...relatedAreas,...related])].slice(0,5)
 return `<section class="detail">
 <div class="story"><div class="crumb" role="navigation" aria-label="${t('Breadcrumb|Fil d’Ariane')}"><a href="${url()}">${t('Home|Accueil')}</a>${i('next')}<span>${label(id)}</span></div>
-<h1>${id==='interiors'?t('Elevator interior design & renovations|Design et rénovation de cabines'):id==='accessibility'?t('Accessibility & mobility lifts|Plateformes élévatrices et mobilité'):serviceName(s,t)}</h1><p>${t(desc)}</p>
+<h1>${serviceHeadings[id]?.[fr?'fr':'en']??serviceName(s,t)}</h1><p>${t(desc)}</p>
 ${id==='jobs'||id==='interiors'?`<a class="button gold" href="#${id==='jobs'?'board':'studio'}">${cta}${i('down')}</a>`:ask(id,cta)}${work.detailCta(id)}</div>
 ${id==='advertising'?adPreview:`<div class="visual ${pic}">${photo(pic,t(extraAlt[pic]??slides.find(([p])=>p===pic)?.[3]??finishes.find(([p])=>p===pic)[2]),true)}</div>`}</section>
 ${id==='jobs'?board:`${id==='interiors'?studio:id==='modernization'?planner(t,over,ask):''}
