@@ -13,7 +13,7 @@ const attachments={'quoted-repairs':'repair-or-modernize','elevator-replacement'
 const scopes=['Controls|Commandes','Doors|Portes','Full system|Système complet']
 const projectUse=['Passenger|Passagers','Freight|Marchandises','Mixed use|Usage mixte']
 const reporting=['Equipment alerts|Alertes des appareils','Condition-based service|Entretien selon l’état','Portfolio reporting|Rapports multi-immeubles']
-const deliverables=['Drawing coordination|Coordination des plans','CAD / BIM package|Dossier DAO et BIM','Tender specification|Devis d’appel d’offres','Traffic study|Étude de circulation']
+const deliverables=['Coordinated elevator drawings|Plans coordonnés de l’ascenseur','CAD / BIM package|Dossier DAO et BIM','Tender specification|Devis d’appel d’offres','Elevator traffic study|Étude de circulation des ascenseurs']
 const siteTotal=sites=>sites.reduce((sum,row)=>sum+Number(row.units),0)
 const keySite='national-contracts',keyEstimate='maintenance-cost'
 const count=(n,word)=>n+' '+t(word)+((fr?n>1:n!==1)?'s':'')
@@ -469,7 +469,7 @@ if(printButton)printButton.onclick=()=>{
    if(id==='design-resources'){
      append(paper,'h2',t('Coordination checklist|Liste de coordination'))
      for(const box of els('[data-item]:checked')){
-       append(paper,'h3',$('strong',box.parentElement).textContent)
+       append(paper,'h3',$('h4, strong',box.parentElement).textContent)
        append(paper,'p',$('small',box.parentElement).textContent)
      }
    }

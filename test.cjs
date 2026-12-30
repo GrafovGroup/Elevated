@@ -17,7 +17,7 @@ async function setup(browser,width){
 async function allRoutes(browser){
  const paths=fs.readdirSync(process.env.OUTPUT||'dist',{recursive:true}).filter(f=>f.endsWith('index.html')).map(f=>'/'+f.replace('index.html',''))
  const p=await setup(browser,1366)
- const sections=new Map(),subsections=new Map()
+ const sections=new Map(),subsections=new Map(),topics=new Map()
  let visited=new Set(),allLinks=new Set()
  for(const path of paths){
   await p.goto(origin+path)
@@ -30,14 +30,22 @@ async function allRoutes(browser){
   const mainHeading=p.getByRole('heading',{level:1})
   assert.equal(await mainHeading.count(),1,path+' must have a single accessible H1')
   if(!/\/(jobs|request)\/$/.test(path)){
-    for(const [level,registry] of [[2,sections],[3,subsections]]){
+    // Reveal all optional planner topics before measuring them at every width.
+    for(const box of await p.locator('.planner [data-issue]').all())await box.check()
+    const levels=await p.locator('main :is(h1,h2,h3,h4)').evaluateAll(nodes=>nodes.map(n=>Number(n.tagName[1])))
+    assert.ok(levels.every((n,i)=>n<=(levels[i-1]||0)+1),path+' skips a rendered heading level')
+    for(const [level,registry] of [[2,sections],[3,subsections],[4,topics]]){
       const labels=await p.locator('main h'+level).evaluateAll(nodes=>nodes.map(node=>{
         const copy=node.cloneNode(true)
         // Only calculator step numbers are decorative. Directory counts are meaningful.
         if(copy.tagName==='H2')copy.querySelector('small')?.remove()
         return copy.textContent.normalize('NFC').trim().replace(/\s+/g,' ')
       }))
-      assert.ok(labels.length,path+' missing H'+level)
+      if(level<4)assert.ok(labels.length,path+' missing H'+level)
+      if(level===4){
+        const count={'compare-contracts':3,'repair-or-modernize':2,switch:1}[path.split('/').at(-2)]
+        if(count)assert.equal(await p.locator('[data-live] h4').count(),count,path+' missing result headings')
+      }
       assert.equal(await p.getByRole('heading',{level}).count(),labels.length,path+' hidden or misplaced H'+level)
       for(const label of labels){
         const size=Array.from(label).length,key=label.normalize('NFKC').toLowerCase()
@@ -60,7 +68,7 @@ async function allRoutes(browser){
     const issues=await p.evaluate(()=>{
       const a=[]
       if(document.documentElement.scrollWidth>innerWidth+1)a.push('width '+document.documentElement.scrollWidth)
-      for(const el of document.querySelectorAll('h1,h2,h3,.ledger-value,a,button,label,summary,p,nav,.heading,.controls,.pair,.items span,.tools')){
+      for(const el of document.querySelectorAll('h1,h2,h3,h4,.ledger-value,a,button,label,summary,p,nav,.heading,.controls,.pair,.items span,.tools')){
         if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)a.push(el.className+' '+el.textContent.slice(0,30))
       }
       const box=q=>document.querySelector(q).getBoundingClientRect()
@@ -73,7 +81,7 @@ async function allRoutes(browser){
   }
  }
  for(const l of allLinks)if(!visited.has(l))errors.push(['unresolved',l])
- console.log(paths.length,'routes',allLinks.size,'link destinations',sizes.length,'widths',sections.size,'H2s and',subsections.size,'unique H3s on sitemap pages')
+ console.log(paths.length,'routes',allLinks.size,'link destinations',sizes.length,'widths',sections.size,'H2s',subsections.size,'H3s',topics.size,'H4s on sitemap pages')
  await p.close()
 }
 async function journey(browser,width,fr){
@@ -118,6 +126,8 @@ async function journey(browser,width,fr){
  await click('[data-shift="1"]')
  assert.equal(await p.innerText('.count'),'02')
  await click('[data-filter=a]')
+ assert.equal(await p.locator('.family-topic:visible').count(),2)
+ assert.ok(await p.locator('.family-topic:visible').evaluateAll(groups=>groups.every(g=>g.querySelector('h4')&&g.querySelector('a:not([hidden])'))))
  assert.deepEqual((await p.locator('a[data-group]:visible').evaluateAll(els=>els.map(e=>e.pathname.split('/').at(-2)))).sort(),
  ['accessibility','automatic-doors','communications','lula-elevators','stairlifts','through-floor-lifts'])
  await click('a[data-group][href$="/accessibility/"]')
@@ -129,8 +139,10 @@ async function journey(browser,width,fr){
  await p.waitForURL('**/request/')
  await check('[name=finish]','pacific')
  await p.goto(base+'modernization/')
+ assert.equal(await p.locator('.plan-output h4:visible').count(),1)
  await click('.planner [name=plan-doors]')
  await p.waitForSelector('[data-step=doors]:visible')
+ assert.equal(await p.locator('.plan-output h4:visible').count(),2)
  await click('.planner [data-service=modernization]')
  await p.waitForURL('**/request/')
  assert.equal(await p.isChecked('form [name=plan-doors]'),true)

@@ -170,8 +170,9 @@ function coverageResult(){
  const [a,b]=prices,diff=b.total-a.total
  const added=d.want.filter(([s],j)=>+s===1&&+d.now[j][0]!==1).length
  return `<h3 class="ledger-label">${t(d.example?'Illustrative example · CAD|Exemple indicatif · CAD':'Known annual subtotal · CAD|Sous-total annuel connu · CAD')}</h3>
- ${prices.map((p,j)=>`<div class="bill"><div>${j?request:current}<strong>${p.known?money(p.total):'—'}</strong></div>${band(p.total,max)}
+ ${prices.map((p,j)=>`<div class="bill"><div><h4>${t(j?'Requested coverage|Couverture demandée':'Current contract|Contrat en cours')}</h4><strong>${p.known?money(p.total):'—'}</strong></div>${band(p.total,max)}
  <small>${t('Base|Base')} ${d.rates[j]===''?'—':money(p.base)} · ${t('Extras|Suppléments')} ${money(p.extra)}<br>${t('Allowances excluded|Provisions exclues')} ${money(p.allow)} · ${t('To check|À vérifier')} ${p.open}</small></div>`).join('')}
+ <h4>${t('Comparison summary|Bilan de la comparaison')}</h4>
  <div class="ledger-value">${a.open+b.open?`${a.open+b.open} ${t('to verify|à vérifier')}`:(diff>0?'+':'')+money(diff)+t(' / year difference| d’écart par an')}</div>
  <p>${t('Items newly requested as included|Éléments à inclure en plus')} · ${added}<br>${t('Before tax. Missing amounts stay open.|Avant taxes. Les montants manquants restent à vérifier.')}</p>
  ${a.open+b.open?btn('unresolved','Review next open item|Voir le prochain point à vérifier'):''}
@@ -192,6 +193,7 @@ function handover(){
 function progress(){
  const count=d.ready.filter(Boolean).length
  return `<h3 class="ledger-label">${t('Handover documents|Documents de transfert')}</h3><div class="ledger-value">${count} / ${transfer.length}</div>${band(count,transfer.length)}
+ <h4>${t('Key contract dates|Dates clés du contrat')}</h4>
  ${dates.map((s,j)=>`<div class="handover-date">${t(s)} <strong>${esc(d.dates[j]||check)}</strong></div>`).join('')}
  ${d.dates[0]&&d.dates[1]>d.dates[0]?`<p>${t('Notice falls after renewal. Check both dates.|Le préavis suit le renouvellement. Vérifiez les dates.')}</p>`:''}
  <p>${d.compare?t(plans[d.compare.plan])+' · '+t('Comparison attached|Comparaison jointe'):t('No coverage comparison attached|Aucune comparaison jointe')}</p>
@@ -251,6 +253,7 @@ function chart(){
  <div class="phase-row grand"><strong>${money(f.total)}</strong><div>${f.yearly.map(v=>`<span>${money(v)}</span>`).join('')}</div></div>`
  return `<h3 class="ledger-label">${t('Cumulative costs · CAD|Coûts cumulés · CAD')}</h3>
  <div class="ledger-value">${money(m.cumulative[y])}</div><p>${esc(label(c,k))} · ${t(paths[j])} · ${year(y)}</p>
+ <h4>${t('Five-year cost trends|Évolution des coûts sur cinq ans')}</h4>
  <svg viewBox="-6 0 520 190" aria-hidden="true" class="curves">
  ${[20,72,124,175].map(h=>`<path d="M0 ${h}H500" stroke="#ffffff32"/>`).join('')}
  ${[0,1,2,3].filter(n=>n!==j).concat(j).map(n=>`<path class="${n===j?'picked':n===0?'repair':''}" d="${curve(models[n],peak)}"/>`).join('')}
@@ -258,6 +261,7 @@ function chart(){
  <div class="years">${five(n=>btn('year'+n,year(n),'',`aria-pressed="${n===y}"`)).join('')}</div>
  <div class="legend-key"><span>${t('Selected|Choix')}</span>${j?`<span>${t('Repairs|Réparations')}</span>`:''}<span>${t('Other options|Autres options')}</span></div>
  <p>${j?(delta>0?'+':'')+money(delta)+t(' vs. repairs| par rapport aux réparations')+'<br>'+(cross<0?t('No sustained break-even in five years.|Coûts supérieurs à la fin des cinq ans.'):t('At or below repairs from |Coût égal ou inférieur dès ')+year(cross)):t('Baseline includes the immediate repair and annual repair spend.|La référence comprend les réparations initiales et annuelles.')}</p>
+ <h4>${t('Equipment condition and support|État et entretien de l’appareil')}</h4>
  <p>${c.age} ${t('years|ans')} · ${c.days} ${t('days offline last year|jours d’arrêt l’an dernier')}<br>${t('Review|À vérifier')} · ${t(+c.support>=2?'Parts sourcing and controller access|Disponibilité des pièces et accès à la commande':+c.days>0?'Outage records and recurring faults|Historique des arrêts et pannes récurrentes':'Service history and support terms|Historique et conditions de soutien')}.</p>
  <a class="under" href="#decision-actions">${t('Use this plan|Utiliser ce plan')}</a>`
 }

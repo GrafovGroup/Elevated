@@ -119,8 +119,21 @@ async function check(b,fr,phone){
    await click('[data-reset]');await total(1460012)
    await p.goto(base+'design-resources/')
    await fill('load',2400)
-   await click('[data-item="3"]')
-   assert.match(await download('[data-brief]'),/2400 kg/)
+   await click('label[for="document-3"]')
+   assert.ok(await p.isChecked('[data-item="3"]'))
+   const brief=await download('[data-brief]')
+   assert.match(brief,/2400 kg/)
+   const selected=[]
+   for(const label of await p.locator('.brief-choice h4 label').all()){
+     const key=await label.getAttribute('for')
+     const title=await label.innerText(),checked=await p.isChecked('#'+key)
+     if(checked)selected.push(title)
+     assert.equal(brief.includes(title),checked)
+   }
+   await p.evaluate(()=>window.print=()=>{})
+   await click('[data-print]')
+   assert.deepEqual(await p.locator('.print-brief h3').allTextContents(),selected)
+   await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
    await send('consulting')
    await value('consulting',5);await value('stops',8)
    await click('[data-attachment=consulting] [data-unlink]')

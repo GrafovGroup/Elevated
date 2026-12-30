@@ -40,6 +40,27 @@ export const groups=[
 ]
 export function directory({t,over,url,label,pages,ask,tile}){
  const families=[[...groups[2],'diagnostics'],[...groups[3],'dispatch'],[...groups[0],'bank'],['Home lifts & accessibility|Maison et accessibilité',groups[1][1],'accessibility']]
+ // Each key starts a subgroup in the existing directory order. The header menu
+ // and the search index still use the original service links.
+ const topics={
+  maintenance:'Contracts and repairs|Contrats et réparations',
+  parts:'Parts and monitoring|Pièces et surveillance',
+  modernization:'Equipment and cab upgrades|Équipement et cabine',
+  'access-control':'Access and dispatch|Accès et répartition',
+  installation:'Installation and replacement|Installation et remplacement',
+  'freight-elevators':'Goods and vehicles|Charges et véhicules',
+  escalators:'Escalators and walkways|Escaliers et trottoirs roulants',
+  'home-elevators':'Residential lifts|Élévateurs résidentiels',
+  accessibility:'Accessible routes|Parcours accessibles'
+ }
+ const family=([name,ids,image])=>{
+   const sections=[]
+   for(const id of ids){
+     if(topics[id])sections.push({title:topics[id],links:[]})
+     sections.at(-1).links.push(`<a data-group="${pages[id].group||'cb'}" data-keywords="${keywords(pages[id])}" href="${url(id)}">${i(pages[id].icon)}<span>${label(id)}</span>${i('ne')}</a>`)
+   }
+   return `<div class="family">${tile(image)}<h3>${t(name)}</h3>${sections.map(({title,links})=>`<div class="family-topic"><h4>${t(title)}</h4>${links.join('')}</div>`).join('')}</div>`
+ }
  const filters=[['','All solutions|Tout'],['c','Commercial|Commercial'],['b','Residential|Résidentiel'],['a','Accessibility|Accessibilité']]
  return `<section id="solutions" class="block">
  <div class="heading"><div>${over(t('Products & services|Produits et services'))}<h2>${t('What do you need?|Que recherchez-vous?')}</h2></div>
@@ -47,7 +68,7 @@ export function directory({t,over,url,label,pages,ask,tile}){
  <div class="find-row js"><label>${i('search')}<input type="search" id="find-product" aria-label="${t('Search products and services|Rechercher des produits et services')}" placeholder="${t('Search by equipment, service or part|Chercher un appareil, un service ou une pièce')}" autocomplete="off" maxlength="64"></label><span role="status" data-results></span></div>
  <p data-outage hidden>${t('For an active outage, use the service contact in your agreement. Online requests cannot dispatch a technician.|Pour une panne en cours, utilisez les coordonnées de service de votre contrat. Une demande en ligne ne déclenche aucune intervention.')}</p>
  <div class="tool-results" hidden>${Object.entries(toolKeywords).map(([id,words])=>`<a class="under" href="${url(id)}" data-tool-search="elevator commercial ${words}">${t(tools[id][0])} ${i('ne')}</a>`).join('')}</div>
- <div class="directory">${families.map(([name,ids,image])=>`<div class="family">${tile(image)}<h3>${t(name)}</h3>${ids.map(id=>`<a data-group="${pages[id].group||'cb'}" data-keywords="${keywords(pages[id])}" href="${url(id)}">${i(pages[id].icon)}<span>${label(id)}</span>${i('ne')}</a>`).join('')}</div>`).join('')}</div>
+ <div class="directory">${families.map(family).join('')}</div>
  <div data-empty hidden>${t('No matching solutions. Try another term or describe your project.|Aucun résultat. Essayez un autre terme ou décrivez votre projet.')} <button type="button" class="under" data-show-all>${t('Clear filters|Effacer les filtres')}</button> <a class="under" href="${url('request')}">${t('Contact Elevated|Joindre Elevated')} ${i('ne')}</a></div>
  <div class="contracts">
  <div>${over(t('For facility managers|Gestionnaires d’immeubles'))}

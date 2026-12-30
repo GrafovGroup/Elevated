@@ -128,9 +128,11 @@ footer .footmain>div:last-child a:not(.lang) .ic{display:none}
 .brief-grid>div{min-width:0}
 .brief-grid .work-pair{row-gap:1.6em}
 .brief-grid h3{font-size:1.6em;letter-spacing:-.035em;margin-bottom:.8em}
-.brief-choice{display:flex;align-items:start;gap:.9em;padding:1em 0;border-top:1px solid #c5c1b9;cursor:pointer}
-.brief-choice input{flex:none;accent-color:#815d30;margin:.13em 0 0;width:1.25rem;height:1.25rem}
-.brief-choice strong{font-size:1.12em;font-weight:550}
+.brief-choice{position:relative;font-size:.92em;display:flex;align-items:start;gap:.9em;padding:1em 0;border-top:1px solid #c5c1b9;cursor:pointer}
+.brief-choice input{position:relative;z-index:1;cursor:pointer;flex:none;accent-color:#815d30;margin:.13em 0 0;width:1.25rem;height:1.25rem}
+.brief-choice h4{margin:0;font-size:1.12em;font-weight:550}
+.brief-choice label{font:inherit;cursor:pointer}
+.brief-choice label::after{content:"";position:absolute;inset:0}
 .brief-choice small{display:block;font-size:.98em;color:#55514a;margin-top:.3em;font-weight:410}
 #report .sw-select{max-width:31em}
 .report-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--coal);color:#e8e6df;padding:2.3em 0;margin:1.6em 0}

@@ -78,7 +78,7 @@ if($('#solutions')){
       a.hidden=!a.dataset.group.includes(k)||!words.every(word=>name.includes(word))
       if(!a.hidden)count++
     }
-    all('.family').forEach(g=>g.hidden=!$('a:not([hidden])',g))
+    all('.family,.family-topic').forEach(g=>g.hidden=!$('a:not([hidden])',g))
     const tools=$('.tool-results')
     for(const a of all('[data-tool-search]',tools)){
       const corpus=simplify(a.dataset.toolSearch+' '+a.textContent)

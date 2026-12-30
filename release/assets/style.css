@@ -361,9 +361,9 @@ form h2{font-size:1.8em}
 .planner p{max-width:54ch;margin:1.3rem 0 2rem;color:#5b5a56}
 .plan-output{background:#eeeae2;padding:2.5rem;align-self:start}
 .plan-output h3{font-size:1.65rem;letter-spacing:-.035em}
-.plan-output ul{padding-left:1.2rem;margin:1.6rem 0 2rem}
-.plan-output li{padding-left:.3rem;margin:1rem 0}
-.plan-output li::marker{color:#906126}
+.plan-output ul{padding:0;margin:1.6rem 0 2rem;list-style:none}
+.plan-output li{border-top:1px solid #cdc6b9;padding-top:1.05rem;margin:1.05rem 0;font-size:.97rem;line-height:1.55}
+.plan-output h4{font-size:1.06rem;letter-spacing:-.018em;font-weight:580;line-height:1.32;margin:0 0 .38rem}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0;padding:0;border:none;min-width:0}
 .checks label{display:flex;align-items:center;gap:.7em;cursor:pointer;border:1px solid var(--line);padding:1rem;border-radius:.3rem}
 .checks label:has(:checked){border-color:#957346;background:#efeae1}

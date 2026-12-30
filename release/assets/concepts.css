@@ -38,6 +38,8 @@ header,.front[data-page] header{background:var(--coal)}
 .find-row [role=status]{color:#655f56;font-size:.91em;font-variant-numeric:tabular-nums}
 .directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5vw}
 .family h3{padding:1.16em 0 1em;font-size:1.14em;letter-spacing:-.026em;line-height:1.35;font-weight:590}
+.family-topic h4{margin:0 0 .72rem;color:#775225;font-size:.84rem;font-weight:580;line-height:1.4;letter-spacing:.015em}
+.family-topic+.family-topic{margin-top:1.45rem}
 .family a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.74em;border-top:1px solid var(--line);padding:1em 0;min-height:4.5em;font-size:.97em;letter-spacing:-.012em;line-height:1.36}
 .family a:hover,[data-empty] .under:hover{color:var(--accent)}
 .family a .ic:first-child{width:1.48em;height:1.48em;stroke-width:1.4}
