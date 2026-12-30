@@ -3,7 +3,11 @@
 import {readFileSync,readdirSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
+import {photography} from './photography.mjs'
 const attr=(tag,name)=>tag.match(new RegExp('\\s'+name+'="([^"]*)"'))?.[1]
+const normalize=text=>text.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&lt;','<')
+ .normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+const locales=new Map(Object.entries(photography).map(([id,[file]])=>['/assets/images/'+file+'.webp',id.slice(0,2)]))
 export function checkPhotos(root){
  const sources=new Map(),digests=new Map(),descriptions=new Map()
  let count=0
@@ -11,16 +15,23 @@ export function checkPhotos(root){
  for(const path of pages){
    const html=readFileSync(root+'/'+path,'utf8')
    const tags=html.match(/<img\b[^>]*>/gi)||[]
+   const lang=path.startsWith('fr/')?'fr':'en'
    const photos=tags.filter(tag=>attr(tag,'id')!=='poster')
+   assert.equal(tags.length-photos.length,Number(/^(fr\/)?advertising\/index\.html$/.test(path)),path+' ad preview')
    assert.ok(photos.length,path+' missing photo')
-   for(const tag of photos){
-     const src=attr(tag,'src')||attr(tag,'data-slide-src')
+   for(const tag of tags){
      const alt=attr(tag,'alt')?.trim()
-     assert.match(src||'',/^\/assets\/images\/(?:pages\/)?[a-z0-9-]+\.webp$/,path+' invalid image')
      assert.ok(alt&&!alt.includes('undefined')&&!alt.includes('|'),path+' missing localized alt text')
-     const key=alt.normalize('NFKC').toLowerCase()
+     const key=normalize(alt)
+     assert.ok(key&&!/^(?:image|photo|picture|illustration|placeholder|test|visuel|ascenseur|elevator)$/.test(key),path+' generic alt text')
+     assert.doesNotMatch(alt,/\.(?:webp|png|jpe?g|svg)$|https?:\/\//i,path+' file or URL in alt text')
      assert.ok(!descriptions.has(key),path+' repeats a description from '+descriptions.get(key))
      descriptions.set(key,path)
+     // Visitors supply their own ad artwork locally. Only the preview label is in the build.
+     if(attr(tag,'id')==='poster')continue
+     const src=attr(tag,'src')||attr(tag,'data-slide-src')
+     assert.match(src||'',/^\/assets\/images\/(?:pages\/)?[a-z0-9-]+\.webp$/,path+' invalid image')
+     assert.equal(locales.get(src.replace(/-720\.webp$/,'.webp')),lang,path+' incorrect photo locale')
      const variants=new Set([src])
      for(const option of (attr(tag,'srcset')||'').split(',').filter(Boolean))variants.add(option.trim().split(' ')[0])
      for(const variant of variants){

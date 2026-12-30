@@ -107,7 +107,7 @@ const options=(pairs)=>pairs.map(([key,value])=>`<option value="${key}">${t(valu
 const board=`<section class="block board" id="board"><h2>${t('No current openings|Aucun poste à pourvoir')}</h2>
 <p>${t('Check back for confirmed opportunities. To explore training and apprenticeship routes, visit our learning centre.|Revenez pour consulter les postes confirmés. Pour en savoir plus sur les formations et l’apprentissage, consultez notre centre de ressources.')}</p>
 <div class="actions"><a class="button ink" href="${url('learning')}">${t('Explore training|Consulter les formations')} ${i('ne')}</a>${ask('jobs',t('Job board enquiries|Questions sur les offres'),'under','ne','data-opt="2"')}</div></section>`
-const adPreview=`<div class="ad-preview"><div>${photo('advertising')}<img alt="${t('Your artwork|Votre visuel')}" id="poster" hidden></div>
+const adPreview=`<div class="ad-preview"><div>${photo('advertising')}<img alt="${t('Preview of your ad on the elevator screen|Aperçu de votre publicité sur l’écran de l’ascenseur')}" id="poster" hidden></div>
 <div class="art-controls js"><label class="button outline">${i('plus')}${t('Try your artwork|Essayer mon visuel')}<input type="file" accept="image/png,image/jpeg,image/webp" id="art"></label><button id="reset-ad" hidden>${t('Remove|Retirer')}</button>
 <small>${t('Portrait JPG, PNG or WebP · 8 MB max. Your image stays on this device and clears when you leave this page.|JPG, PNG ou WebP vertical · 8 Mo max. Votre image reste sur cet appareil et s’efface à la sortie de la page.')}</small><span role="status"></span></div></div>`
 function detail(s){

@@ -36,7 +36,10 @@ function update(){
  const [w,h,door]=values.map(Number),s=275/Math.max(w,h),x=w*s/2,y=h*s/2,z=door*s/2
  save.disabled=inputs.some(x=>!x.validity.valid)||door>=w
  if(save.disabled){view.textContent=t('Enter positive dimensions with an opening narrower than the shaft.|Entrez des dimensions positives. L’ouverture doit être moins large que la gaine.');return}
- view.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 460" role="img" aria-label="${t('Target shaft dimensions in mm|Dimensions de gaine visées en mm')}"><rect width="480" height="460" fill="#1c1c1a"/><g stroke="#e2c293" fill="none" transform="translate(240 220)"><path stroke-width="7" d="M${-z} ${y}H${-x}V${-y}H${x}V${y}H${z}"/><path d="M${-z} ${y}h${door*s}M${-x} ${-y-24}H${x}M${x+23} ${-y}V${y}" stroke-dasharray="4 3"/><g text-anchor="middle" fill="#f1ddbd" stroke="none" font-size="16" font-family="sans-serif"><text y="${-y-34}">${w} mm</text><text transform="translate(${x+44} 0) rotate(90)">${h} mm</text><text y="${y+29}">${door} mm</text><text y="213" font-size="13">Elevated.ca   /   ${t('Planning targets only|Objectifs de planification')}</text></g></g></svg>`
+ const description=fr
+   ? `Gaine d’ascenseur de ${w} mm de largeur et de ${h} mm de profondeur avec une ouverture centrée de ${door} mm`
+   : `Elevator shaft ${w} mm wide and ${h} mm deep with a centred ${door} mm door opening`
+ view.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 460" role="img" aria-label="${description}"><rect width="480" height="460" fill="#1c1c1a"/><g stroke="#e2c293" fill="none" transform="translate(240 220)"><path stroke-width="7" d="M${-z} ${y}H${-x}V${-y}H${x}V${y}H${z}"/><path d="M${-z} ${y}h${door*s}M${-x} ${-y-24}H${x}M${x+23} ${-y}V${y}" stroke-dasharray="4 3"/><g text-anchor="middle" fill="#f1ddbd" stroke="none" font-size="16" font-family="sans-serif"><text y="${-y-34}">${w} mm</text><text transform="translate(${x+44} 0) rotate(90)">${h} mm</text><text y="${y+29}">${door} mm</text><text y="213" font-size="13">Elevated.ca   /   ${t('Planning targets only|Objectifs de planification')}</text></g></g></svg>`
 }
 const restore=()=>{
  const data=JSON.parse(read(key)||'[]')
