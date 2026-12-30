@@ -17,7 +17,7 @@ async function setup(browser,width){
 async function allRoutes(browser){
  const paths=fs.readdirSync(process.env.OUTPUT||'dist',{recursive:true}).filter(f=>f.endsWith('index.html')).map(f=>'/'+f.replace('index.html',''))
  const p=await setup(browser,1366)
- const sections=new Map()
+ const sections=new Map(),subsections=new Map()
  let visited=new Set(),allLinks=new Set()
  for(const path of paths){
   await p.goto(origin+path)
@@ -30,20 +30,23 @@ async function allRoutes(browser){
   const mainHeading=p.getByRole('heading',{level:1})
   assert.equal(await mainHeading.count(),1,path+' must have a single accessible H1')
   if(!/\/(jobs|request)\/$/.test(path)){
-    const labels=await p.locator('h2').evaluateAll(nodes=>nodes.map(node=>{
-      const copy=node.cloneNode(true)
-      // Numbered calculator steps have a decorative prefix.
-      copy.querySelector('small')?.remove()
-      return copy.textContent.normalize('NFC').trim().replace(/\s+/g,' ')
-    }))
-    assert.ok(labels.length,path+' missing H2')
-    assert.equal(await p.getByRole('heading',{level:2}).count(),labels.length,path+' hidden H2')
-    for(const label of labels){
-      const size=Array.from(label).length,key=label.normalize('NFKC').toLowerCase()
-      assert.ok(size>=15&&size<=65,path+' rendered H2 length '+size+': '+label)
-      assert.ok(!sections.has(key),path+' repeats an H2 on '+sections.get(key)+': '+label)
-      sections.set(key,path)
+    for(const [level,registry] of [[2,sections],[3,subsections]]){
+      const labels=await p.locator('main h'+level).evaluateAll(nodes=>nodes.map(node=>{
+        const copy=node.cloneNode(true)
+        // Only calculator step numbers are decorative. Directory counts are meaningful.
+        if(copy.tagName==='H2')copy.querySelector('small')?.remove()
+        return copy.textContent.normalize('NFC').trim().replace(/\s+/g,' ')
+      }))
+      assert.ok(labels.length,path+' missing H'+level)
+      assert.equal(await p.getByRole('heading',{level}).count(),labels.length,path+' hidden or misplaced H'+level)
+      for(const label of labels){
+        const size=Array.from(label).length,key=label.normalize('NFKC').toLowerCase()
+        assert.ok(size>=15&&size<=65,path+' rendered H'+level+' length '+size+': '+label)
+        assert.ok(!registry.has(key),path+' repeats H'+level+' on '+registry.get(key)+': '+label)
+        registry.set(key,path)
+      }
     }
+    assert.equal(await p.locator('footer').getByRole('navigation',{name:/\S/}).count(),3,path+' footer groups')
   }
   assert.equal(check[1],'https://elevated.ca'+path)
   assert.equal(check[2],2)
@@ -57,7 +60,7 @@ async function allRoutes(browser){
     const issues=await p.evaluate(()=>{
       const a=[]
       if(document.documentElement.scrollWidth>innerWidth+1)a.push('width '+document.documentElement.scrollWidth)
-      for(const el of document.querySelectorAll('h1,h2,a,button,label,summary,p,nav,.heading,.controls,.pair,.items span,.tools')){
+      for(const el of document.querySelectorAll('h1,h2,h3,.ledger-value,a,button,label,summary,p,nav,.heading,.controls,.pair,.items span,.tools')){
         if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)a.push(el.className+' '+el.textContent.slice(0,30))
       }
       const box=q=>document.querySelector(q).getBoundingClientRect()
@@ -70,7 +73,7 @@ async function allRoutes(browser){
   }
  }
  for(const l of allLinks)if(!visited.has(l))errors.push(['unresolved',l])
- console.log(paths.length,'routes',allLinks.size,'link destinations',sizes.length,'widths',sections.size,'unique rendered H2s on sitemap pages')
+ console.log(paths.length,'routes',allLinks.size,'link destinations',sizes.length,'widths',sections.size,'H2s and',subsections.size,'unique H3s on sitemap pages')
  await p.close()
 }
 async function journey(browser,width,fr){

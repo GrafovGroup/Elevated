@@ -20,6 +20,8 @@ body .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:.8em;font-size:.8
 .area-list .area-groups,.market-grid,.community-list,.national>div:last-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.7em 3.3vw}
 .area-group,.market-grid article{border-top:2px solid var(--coal);min-width:0}
 .area-group h3 a,.market-grid h3{font-size:1.28rem;letter-spacing:-.035em;line-height:1.25;font-weight:520;padding:1.14rem 0;min-height:3.2em}
+.area-group h3 small{font-size:.78em;font-weight:450;color:#625746;white-space:nowrap;letter-spacing:-.01em}
+.market-grid h3 span{color:#765326;font-weight:470}
 .area-group a,.area-group summary,.community-list a,.national>div:last-child a{display:flex;gap:.65em;align-items:center;justify-content:space-between}
 .area-group a .ic,.national .ic,.authority .ic,.community .ic,.market-grid .ic{color:var(--accent);width:1.05em;height:1.05em}
 .area-group summary,.area-group a:hover,.community a:hover,.national a:hover,.market-notes a:hover{color:var(--accent)}

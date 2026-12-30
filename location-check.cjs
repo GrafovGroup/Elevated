@@ -17,6 +17,11 @@ async function journey(b,phone,fr){
    for(const [query,expected] of [['Vancouver','BC'],['GTA','ON'],['saguenay','QC'],['St. John’s','NL'],['Saint John','NB'],['Iqaluit','NU'],['Regina','SK'],['Fredericton','NB'],['Whitehorse','YT'],['Calgary','AB'],['Yellowknife','NT'],['Charlottetown','PE'],['Halifax','NS'],['Winnipeg','MB']]){
      await p.fill('[data-find-city]',query)
      assert.equal(await p.locator('[data-suggestion]').first().getAttribute('data-suggestion'),expected,query)
+     const region=p.locator('[data-region="'+expected+'"]')
+     const count=await region.locator('[data-place]').count()
+     const hits=await region.locator('[data-place]:not([hidden])').count()
+     assert.ok(hits>0)
+     assert.equal(await region.locator('[data-region-count]').textContent(),hits===count?String(count):hits+' / '+count)
    }
    await p.fill('[data-find-city]','Lloydminster')
    assert.equal(await p.locator('[data-suggestion]').count(),2)

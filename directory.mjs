@@ -39,7 +39,7 @@ export const groups=[
  ['Modernization & controls|Modernisation et commandes',['modernization','door-modernization','hydraulic-modernization','traction-modernization','controllers','interiors','access-control','destination-dispatch','communications']]
 ]
 export function directory({t,over,url,label,pages,ask,tile}){
- const families=[[...groups[2],'diagnostics'],[...groups[3],'dispatch'],[...groups[0],'bank'],[...groups[1],'accessibility']]
+ const families=[[...groups[2],'diagnostics'],[...groups[3],'dispatch'],[...groups[0],'bank'],['Home lifts & accessibility|Maison et accessibilité',groups[1][1],'accessibility']]
  const filters=[['','All solutions|Tout'],['c','Commercial|Commercial'],['b','Residential|Résidentiel'],['a','Accessibility|Accessibilité']]
  return `<section id="solutions" class="block">
  <div class="heading"><div>${over(t('Products & services|Produits et services'))}<h2>${t('What do you need?|Que recherchez-vous?')}</h2></div>

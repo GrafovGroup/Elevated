@@ -154,6 +154,8 @@ if(finder){
         if(!a.hidden){hits++;if(details.contains(a))more++;matches.push(a)}
       }
       row.hidden=hits===0
+      const tally=$('[data-region-count]',row)
+      if(tally)tally.textContent=hits===names.length?String(hits):hits+' / '+names.length
       details.hidden=more===0
       details.open=!!q&&!!more&&!terms.includes(q)
       count+=hits

@@ -11,6 +11,8 @@
 .company .short-contact{padding:clamp(1.15em,3.8vw,6em);background:var(--paper);color:var(--ink)}
 .short-contact fieldset{border:0;padding:0;margin:0;min-width:0}
 .short-contact legend{position:absolute;clip-path:inset(100%)}
+.company-rows h3{font-size:1.09em;font-weight:550;line-height:1.35;letter-spacing:-.015em;margin:1.35em 0 .4em}
+.company .short-contact h3+p{margin-top:0}
 .company .short-contact p{color:#4c453e;font-size:.92em;margin:1.2em 0}
 .short-contact a,.notice a,#forget,.footbase a:hover{text-decoration:underline;text-underline-offset:3px}
 #forget{display:block;margin-top:1.5rem;font-size:.88rem}

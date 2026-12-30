@@ -17,7 +17,7 @@ const root=live?'release':'dist'
 const sitemap=read(root+'/sitemap.xml')
 const locs=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))
 const titles=new Set(),descs=new Set(),routes=new Map()
-const headings=new Map(),sections=new Map()
+const headings=new Map(),sections=new Map(),subsections=new Map()
 // Headings can include line breaks, inline emphasis and encoded punctuation.
 const headingText=html=>html.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'')
  .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&amp;','&')
@@ -31,15 +31,22 @@ function checkHeading(src,file){
  const key=text.normalize('NFKC').toLowerCase()
  assert.ok(!headings.has(key),file+' repeats the H1 on '+headings.get(key))
  headings.set(key,file)
- const subheads=[...src.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)]
- assert.ok(subheads.length,file+' missing H2')
- for(const [,html] of subheads){
+ const main=src.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)[1]
+ const subheads=[...main.matchAll(/<(h[23])\b[^>]*>([\s\S]*?)<\/\1>/gi)]
+ assert.ok(subheads.some(m=>m[1]==='h2'),file+' missing H2')
+ assert.ok(subheads.some(m=>m[1]==='h3'),file+' missing H3')
+ assert.equal(subheads[0][1],'h2',file+' H3 before H2')
+ assert.doesNotMatch(src.slice(src.indexOf('</main>')),/<h[23]\b/i,file+' heading outside main')
+ const page=new Set([key])
+ for(const [,tag,html] of subheads){
    const label=headingText(html),size=Array.from(label).length
    const normalized=label.normalize('NFKC').toLowerCase()
-   assert.ok(size>=15&&size<=65,file+' H2 length: '+size+' for '+label)
-   assert.notEqual(normalized,key,file+' H2 repeats its H1')
-   assert.ok(!sections.has(normalized),file+' repeats an H2 on '+sections.get(normalized)+': '+label)
-   sections.set(normalized,file)
+   const registry=tag==='h2'?sections:subsections
+   assert.ok(size>=15&&size<=65,file+' '+tag+' length: '+size+' for '+label)
+   assert.ok(!page.has(normalized),file+' repeats a heading: '+label)
+   assert.ok(!registry.has(normalized),file+' repeats '+tag+' on '+registry.get(normalized)+': '+label)
+   page.add(normalized)
+   registry.set(normalized,file)
  }
 }
 let answers=0

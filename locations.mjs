@@ -1,3 +1,4 @@
+import {cityTopics as exampleTopics} from './subheadings.mjs'
 import {coverageFields,localPlanning} from './coverage.mjs'
 import {cities,regions,localId,regionIds,briefs,displayCity,aliases} from './markets.mjs'
 import {icon as i} from './icons.mjs'
@@ -52,7 +53,7 @@ export function locations({id,t,url,label,ask,over,photo,extraAlt,services}){
  if(!code)return hero+`<section class="block area-list">
  <div class="area-title"><h2>${t('Provinces and territories|Provinces et territoires')}</h2><span data-city-results role="status"></span></div>
  <div class="area-groups">${codes.map(k=>`<section class="area-group" data-region="${k}" data-terms="${regions[k][1]} ${k}">
- <h3><a href="${url(localId(k))}">${here(k)} ${i('next')}</a></h3>
+ <h3><a href="${url(localId(k))}"><span>${here(k)} <small>· <span data-region-count>${cities[k].length}</span> ${t('communities|localités')}</small></span> ${i('next')}</a></h3>
  <div>${top(k).map(s=>place(k,s)).join('')}</div>
  <details><summary>${t('More communities|Autres localités')} ${i('plus')}</summary><div>${cities[k].filter(s=>!top(k).includes(s)).map(s=>place(k,s)).join('')}</div></details>
  </section>`).join('')}</div>
@@ -72,7 +73,7 @@ export function locations({id,t,url,label,ask,over,photo,extraAlt,services}){
  ${localPlanning(code,t,url,i)}
  <section class="block market-notes">
  ${over(here(code))}<h2>${t(cityTopics[code])}</h2>
- <div class="market-grid">${briefs[code].map(([cities,id,copy])=>`<article><h3>${cities.split(' / ').map(name=>displayCity(name,t)).join(' / ')}</h3><p>${t(copy)}</p>
+ <div class="market-grid">${briefs[code].map(([cities,id,copy])=>`<article><h3>${cities.split(' / ').map(name=>displayCity(name,t)).join(' / ')} <span>· ${t(exampleTopics[cities])}</span></h3><p>${t(copy)}</p>
  <a href="${url(id)}" class="under">${label(id)} ${i('next')}</a></article>`).join('')}</div>
  ${authorityUrl?`<div class="authority"><p>${t('Where can I find local elevator information?|Où trouver les renseignements officiels sur les ascenseurs?')}</p><a href="${authorityUrl}" class="under">${authority} ${i('next')}</a></div>`:''}
  </section>

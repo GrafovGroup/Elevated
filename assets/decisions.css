@@ -45,7 +45,8 @@
 .ledger{position:sticky;top:1rem;max-height:calc(100dvh - 2rem);overflow:auto;scrollbar-width:thin;scrollbar-color:#998975 #252421}
 .ledger-label,.legend-key{display:flex;align-items:center;gap:.7em;color:var(--gold);font-size:.8rem;font-weight:510;letter-spacing:.07em;text-transform:uppercase}
 .ledger-label:before{content:"";height:.58rem;width:.58rem;flex:none;border-radius:50%;background:var(--gold);box-shadow:0 0 14px #e2c29388}
-.ledger h3{letter-spacing:-.05em;font-size:clamp(1.7rem,2.65vw,5rem);margin:.6em 0 .18em;color:var(--gold)}
+.ledger .ledger-label{line-height:1.5}
+.ledger-value{font-weight:470;line-height:1.07;letter-spacing:-.05em;font-size:clamp(1.7rem,2.65vw,5rem);margin:.6em 0 .18em;color:var(--gold)}
 .ledger p,.ledger small{color:#dedad3;font-size:.9rem;line-height:1.55;margin:.6em 0}
 .bill,.handover-date{padding:1.25em 0;border-bottom:1px solid #ffffff3d}
 .bill strong,.handover-date strong{font-size:1.34rem;font-weight:470;letter-spacing:-.04em}
@@ -101,6 +102,9 @@
 .resources p{margin:0}
 .resources .under{width:fit-content}
 .resources .actions{grid-column:2/-1}
+.resources .career-links{align-items:start;gap:1.75rem 3rem}
+.career-links>div{display:grid;gap:.85rem}
+.resources .career-links h3{font-size:1.17rem;line-height:1.22;font-weight:540}
 .slice-4{background:#d6bba1}
 .plan-entry .under+.under{margin-top:.45rem}
 [data-attachment] p{max-height:22rem;overflow:auto}

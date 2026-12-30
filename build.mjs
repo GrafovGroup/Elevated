@@ -6,6 +6,7 @@ import {regions,regionIds} from './markets.mjs'
 import {questions} from './answers.mjs'
 import {candidate,searchHead,sitemap,serviceName} from './search.mjs'
 import {serviceHeadings} from './headings.mjs'
+import {relatedHeadings} from './subheadings.mjs'
 import {requestHeadings} from './section-headings.mjs'
 import {guide} from './guide.mjs'
 import {symbol,allBrands,fronts} from './concepts.mjs'
@@ -80,8 +81,9 @@ ${ask('repairs',t('Request service|Demander un service'),'button outline mobile-
 ${ask('',t('Get a quote|Demander une soumission'),'button gold mobile-action')}
 </nav>
 <div class="tools">${language(id,true)}${ask()}<button id="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu">${i('menu')}${i('close')}</button></div></header>`
+const footerGroup=(id,title,items)=>`<div role="navigation" aria-labelledby="foot-${id}"><div class="foot-label" id="foot-${id}">${t(title)}</div>${items}</div>`
 const footer=id=>`<footer><div class="footmain"><div>${logo}<p>${t('Tell us where your building is in Canada. We’ll check equipment eligibility, service availability and timing.|Indiquez l’emplacement de votre immeuble au Canada. Nous vérifierons les appareils admissibles, la disponibilité du service et les délais.')}</p>${ask('',t('Contact Elevated|Joindre Elevated'),'under')}</div>
-<div><h3>${t('Products|Produits')}</h3>${links(products.slice(0,5))}</div><div><h3>Services</h3>${links(support)}${areaLink}</div><div><h3>${t('Industry|Industrie')}</h3>${work.toolsMenu}${links(more)}${language(id)}</div></div>
+${footerGroup('products','Products|Produits',links(products.slice(0,5)))}${footerGroup('services','Services',links(support)+areaLink)}${footerGroup('industry','Industry|Industrie',work.toolsMenu+links(more)+language(id))}</div>
 <div class="footbase">© ${new Date().getFullYear()} Elevated.ca <a href="${url('about')}">${t('About Elevated|À propos')}</a><a href="${url('privacy')}">${t('Privacy|Confidentialité')}</a><a href="${url('contact')}">${t('Contact|Contact')}</a><a href="#top">${t('Back to top|Haut de page')} ${i('up')}</a></div></footer>`
 function hero(){
  const images=commercialSlides
@@ -140,7 +142,7 @@ ${guide(id,t,ask,label,over)}
 ${questions(id,t,ask,over)}
 <section class="block scope"><div>${over(t('Plan your request|Votre demande'))}<h2>${t(requestHeadings[id])}</h2><p>${t(note)}</p></div>
 <div>${opts.map((v,n)=>ask(id,t(v),'option','ne',`data-opt="${n}"`)).join('')}</div></section>`}
-<aside class="related"><strong>${t('Related solutions|À découvrir')}</strong>${links(related,true)}<a href="${url()}#${group?'solutions':'industry'}">${i('prev')}${t(group?'All solutions|Toutes les solutions':'Industry|Industrie')}</a>${areaLink}</aside>`}
+<aside class="related" aria-labelledby="related-title">${id==='jobs'?`<strong id="related-title">${t('Related solutions|À découvrir')}</strong>`:`<h3 id="related-title">${t(relatedHeadings[id])}</h3>`}${links(related,true)}<a href="${url()}#${group?'solutions':'industry'}">${i('prev')}${t(group?'All solutions|Toutes les solutions':'Industry|Industrie')}</a>${areaLink}</aside>`}
 const select=(key,title,values,required=false)=>`<label>${t(title)}<select name="${key}" ${required?'required':''}>${options(values)}</select></label>`
 const purpose=services.map(s=>`<div data-purpose="${s.id}" hidden>${select(s.id,t('Focus|Priorité'),[['','To discuss|À discuter'],...s.opts.map((o,j)=>[j,o])])}
 ${specs(s.id,t,select)}${work.attachment(s.id)}

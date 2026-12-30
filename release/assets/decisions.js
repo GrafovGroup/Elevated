@@ -169,10 +169,10 @@ function coverageResult(){
  const prices=[0,1].map(j=>price(d,j)),max=Math.max(...prices.map(p=>p.total))
  const [a,b]=prices,diff=b.total-a.total
  const added=d.want.filter(([s],j)=>+s===1&&+d.now[j][0]!==1).length
- return `<div class="ledger-label">${t(d.example?'Illustrative example · CAD|Exemple indicatif · CAD':'Known annual subtotal · CAD|Sous-total annuel connu · CAD')}</div>
+ return `<h3 class="ledger-label">${t(d.example?'Illustrative example · CAD|Exemple indicatif · CAD':'Known annual subtotal · CAD|Sous-total annuel connu · CAD')}</h3>
  ${prices.map((p,j)=>`<div class="bill"><div>${j?request:current}<strong>${p.known?money(p.total):'—'}</strong></div>${band(p.total,max)}
  <small>${t('Base|Base')} ${d.rates[j]===''?'—':money(p.base)} · ${t('Extras|Suppléments')} ${money(p.extra)}<br>${t('Allowances excluded|Provisions exclues')} ${money(p.allow)} · ${t('To check|À vérifier')} ${p.open}</small></div>`).join('')}
- <h3>${a.open+b.open?`${a.open+b.open} ${t('to verify|à vérifier')}`:(diff>0?'+':'')+money(diff)+t(' / year difference| d’écart par an')}</h3>
+ <div class="ledger-value">${a.open+b.open?`${a.open+b.open} ${t('to verify|à vérifier')}`:(diff>0?'+':'')+money(diff)+t(' / year difference| d’écart par an')}</div>
  <p>${t('Items newly requested as included|Éléments à inclure en plus')} · ${added}<br>${t('Before tax. Missing amounts stay open.|Avant taxes. Les montants manquants restent à vérifier.')}</p>
  ${a.open+b.open?btn('unresolved','Review next open item|Voir le prochain point à vérifier'):''}
  ${btn('switch','Plan a switch|Planifier la transition','button gold')}
@@ -191,7 +191,7 @@ function handover(){
 }
 function progress(){
  const count=d.ready.filter(Boolean).length
- return `<div class="ledger-label">${t('Handover · documents|Transfert · documents')}</div><h3>${count} / ${transfer.length}</h3>${band(count,transfer.length)}
+ return `<h3 class="ledger-label">${t('Handover documents|Documents de transfert')}</h3><div class="ledger-value">${count} / ${transfer.length}</div>${band(count,transfer.length)}
  ${dates.map((s,j)=>`<div class="handover-date">${t(s)} <strong>${esc(d.dates[j]||check)}</strong></div>`).join('')}
  ${d.dates[0]&&d.dates[1]>d.dates[0]?`<p>${t('Notice falls after renewal. Check both dates.|Le préavis suit le renouvellement. Vérifiez les dates.')}</p>`:''}
  <p>${d.compare?t(plans[d.compare.plan])+' · '+t('Comparison attached|Comparaison jointe'):t('No coverage comparison attached|Aucune comparaison jointe')}</p>
@@ -249,8 +249,8 @@ function chart(){
  el('[data-phases]').innerHTML=`<div class="phase-row"><strong>${t('Selected work|Travaux choisis')}</strong><div>${five(n=>`<span>${year(n)}</span>`).join('')}</div></div>
  ${d.cars.map((a,n)=>`<div class="phase-row"><div>${btn('focus'+n,esc(label(a,n)).replaceAll('|','&#124;'))}<small>${t(paths[a.pick])} · ${f.selected[n].weeks} ${t('weeks|sem.')}</small></div><div class="timeline"><b data-width="${Math.min(260-f.selected[n].first,f.selected[n].weeks)*100/260}" data-left="${f.selected[n].first*100/260}"></b></div></div>`).join('')}
  <div class="phase-row grand"><strong>${money(f.total)}</strong><div>${f.yearly.map(v=>`<span>${money(v)}</span>`).join('')}</div></div>`
- return `<div class="ledger-label">${esc(label(c,k))} · ${t('Cumulative CAD|Cumul en CAD')}</div>
- <h3>${money(m.cumulative[y])}</h3><p>${t(paths[j])} · ${year(y)}</p>
+ return `<h3 class="ledger-label">${t('Cumulative costs · CAD|Coûts cumulés · CAD')}</h3>
+ <div class="ledger-value">${money(m.cumulative[y])}</div><p>${esc(label(c,k))} · ${t(paths[j])} · ${year(y)}</p>
  <svg viewBox="-6 0 520 190" aria-hidden="true" class="curves">
  ${[20,72,124,175].map(h=>`<path d="M0 ${h}H500" stroke="#ffffff32"/>`).join('')}
  ${[0,1,2,3].filter(n=>n!==j).concat(j).map(n=>`<path class="${n===j?'picked':n===0?'repair':''}" d="${curve(models[n],peak)}"/>`).join('')}
@@ -288,7 +288,7 @@ function update(){
    if(b.dataset.left)b.style.left=b.dataset.left+'%'
  }
  const mobile=el('[data-mobile]')
- mobile.textContent=!ok?check:el('[data-live] h3')?.textContent||check
+ mobile.textContent=!ok?check:el('[data-live] .ledger-value')?.textContent||check
  if(ok&&id===compare){
    const p=price(d,1)
    if(p.known)mobile.textContent=d.rates[1]===''?t('Extras |Suppl. ')+money(p.extra)+t(' · Rate missing| · Tarif manquant'):request+' · '+money(p.total)+(p.open?' · '+p.open+' '+t('open|à vérifier'):'')
