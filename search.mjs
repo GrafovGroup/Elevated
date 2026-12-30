@@ -1,6 +1,7 @@
 import {writeFileSync} from 'node:fs'
 import {regionIds,regions} from './markets.mjs'
 import {descriptions} from './descriptions.mjs'
+import {titles} from './titles.mjs'
 const origin='https://elevated.ca'
 const absolute=path=>origin+path
 const provider=origin+'/#organization'
@@ -27,10 +28,11 @@ export const serviceName=(service,t)=>t(pageNames[service.id]||service.title)
 export const candidate=id=>!['jobs','request'].includes(id)
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 export function searchHead({live,id,fr,t,url,title,description:summary,image,service}){
- const description=descriptions[id]?.[fr?'fr':'en']??summary
+ const locale=fr?'fr':'en'
+ const description=descriptions[id]?.[locale]??summary
  const page=absolute(url(id))
  const lang=fr?'fr-CA':'en-CA'
- const name=title+' — Elevated'
+ const name=(titles[id]?.[locale]??title)+' — Elevated'
  const photo=absolute('/assets/images/'+image+'.webp')
  const nodes=[
   {'@type':'Organization','@id':provider,name:'Elevated',url:origin+'/',logo:origin+'/assets/mark-1.svg'},

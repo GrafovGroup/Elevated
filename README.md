@@ -20,6 +20,7 @@ The ready-to-host copy is in release. Deploy its contents, including .htaccess, 
 
 - build.mjs generates both languages. catalogue.mjs, extended.mjs, directory.mjs, company.mjs, markets.mjs and answers.mjs supply content. Preserve existing public paths and language pairs.
 - descriptions.mjs supplies shorter English and French search descriptions when needed. Each language falls back to its page introduction. The search check enforces 25–160 characters on sitemap pages and checks consistency with Open Graph and structured data.
+- titles.mjs provides localized search titles where the standard heading needs adjustment. Use 30–60 characters including the automatic “ — Elevated” suffix as the editorial target for sitemap pages. The search check compares decoded titles across languages and checks the Open Graph and structured data values.
 - assets/decisions.js and assets/commercial.js manage comparisons, capital planning and non-binding estimates in Canadian dollars. Keep all availability and schedule claims subject to confirmation.
 - assets/designer.js, room.js and ride.js in assets provide interactive cabin design and the ride. The site hosts its own Geist font, scripts and visual assets.
 - formspree.mjs holds the public submission endpoint. Match its address in whc.conf and the delivery checks if changing forms. Only the release build submits. The full request sends after review. The short contact form works without JavaScript. Incoming mail, access controls, retention and spam review are managed separately from this repository.

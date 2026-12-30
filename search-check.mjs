@@ -2,6 +2,7 @@ import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {cities,regions,briefs,displayCity} from './markets.mjs'
 const read=path=>readFileSync(path,'utf8')
+const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const {metro,agglomerations,municipal}=JSON.parse(read('geography.json'))
 const targets=Object.entries(cities).flatMap(([k,v])=>v.map(city=>[k,city]))
 for(const [group,count] of [[metro,41],[agglomerations,111],[municipal,198]])assert.equal(Object.keys(group).length,count)
@@ -26,9 +27,12 @@ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index
  assert.doesNotMatch(src,/AI[- ]generated|image[s]? for illustration|images? à titre illustratif|images? générées? par|Sample listings|Exemples pour cet aperçu|layout-finder|[?&](design|motion|logo)=/i)
  if(!live)assert.ok(!src.includes('https://formspree.io/f/'),file)
  if(live&&/\/(contact|request)\/$/.test(url))assert.ok(src.includes('action="https://formspree.io/f/mgaydgrp"'),file)
- const name=src.match(/<title>(.*?)<\/title>/)[1],description=src.match(/<meta name="description" content="(.*?)"/)[1]
- assert.ok(!titles.has(name)&&!descs.has(description)&&!src.includes('undefined'),file)
- titles.add(name);descs.add(description)
+ const head=src.split('</head>')[0]
+ const titleTags=[...head.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)]
+ assert.equal(titleTags.length,1,file+' must have exactly one title')
+ const name=titleTags[0][1],description=src.match(/<meta name="description" content="(.*?)"/)[1]
+ assert.ok(!descs.has(description)&&!src.includes('undefined'),file)
+ descs.add(description)
  const entries=[...src.matchAll(/<link rel="alternate" hreflang="(.*?)" href="(.*?)"/g)]
  const links=Object.fromEntries(entries.map(([,lang,href])=>[lang,href]))
  assert.equal(links[fr?'fr-CA':'en-CA'],url)
@@ -37,13 +41,21 @@ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index
  assert.equal(locs.has(url),eligible,url)
  const graph=JSON.parse(src.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph']
  const page=graph.find(o=>o['@id']===url+'#page')
+ assert.equal(name,escape(page.name),file+' title and structured data must agree')
+ assert.equal(src.match(/property="og:title" content="(.*?)"/)[1],name,file+' Open Graph title')
+ const key=page.name.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase()
+ assert.ok(!titles.has(key),file+' duplicate title: '+page.name)
+ titles.add(key)
  if(eligible){
+   const titleLength=Array.from(page.name.trim()).length
+   assert.ok(titleLength>=30&&titleLength<=60,file+' title length: '+titleLength)
+   assert.ok(page.name.endsWith(' — Elevated')&&key.split('elevated').length===2,file+' brand suffix')
    // Count the decoded text, so an HTML entity such as &amp; counts as one character.
    const text=page.description
    const length=Array.from(text.trim()).length
    assert.ok(length>=25&&length<=160,file+' description length: '+length)
    assert.equal(src.match(/<meta name="description"/g).length,1,file)
-   assert.equal(description,text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'),file)
+   assert.equal(description,escape(text),file)
    assert.equal(src.match(/property="og:description" content="(.*?)"/)[1],description,file)
    const service=graph.find(o=>o['@type']==='Service')
    if(service)assert.equal(service.description,text,file)
