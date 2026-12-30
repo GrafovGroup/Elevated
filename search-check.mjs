@@ -37,11 +37,16 @@ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index
  assert.equal(locs.has(url),eligible,url)
  const graph=JSON.parse(src.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph']
  const page=graph.find(o=>o['@id']===url+'#page')
- if(['maintenance/index.html','modernization/index.html'].includes(file)){
-   assert.ok(description.length>=25&&description.length<=160,file+' description length: '+description.length)
+ if(eligible){
+   // Count the decoded text, so an HTML entity such as &amp; counts as one character.
+   const text=page.description
+   const length=Array.from(text.trim()).length
+   assert.ok(length>=25&&length<=160,file+' description length: '+length)
+   assert.equal(src.match(/<meta name="description"/g).length,1,file)
+   assert.equal(description,text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'),file)
    assert.equal(src.match(/property="og:description" content="(.*?)"/)[1],description,file)
-   assert.equal(page.description,description,file)
-   assert.equal(graph.find(o=>o['@type']==='Service').description,description,file)
+   const service=graph.find(o=>o['@type']==='Service')
+   if(service)assert.equal(service.description,text,file)
  }
  assert.equal(page.inLanguage,fr?'fr-CA':'en-CA')
  assert.equal(page.url,url)
