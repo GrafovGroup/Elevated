@@ -1,4 +1,5 @@
 import {icon as i} from './icons.mjs'
+import {planningLinks} from './connections.mjs'
 import {regions} from './markets.mjs'
 import {cityOptions} from './locations.mjs'
 function shafts(){
@@ -22,7 +23,7 @@ export const tools={
  ...additions
 }
 export const ids=Object.keys(tools)
-export function commercial({t,url,over,ask,photo}){
+export function commercial({t,url,over,ask,photo,relatedLinks}){
  const link=(key,name=null,cls='under')=>`<a href="${url(key)}" class="${cls}">${t(name||tools[key][0])} ${i('ne')}</a>`
  const toolsMenu=ids.map(id=>`<a href="${url(id)}">${i(tools[id][4])}${t(tools[id][0])}</a>`).join('')+`<a href="${url('monitoring')}#report">${i('tool')}${t('Monitoring report|Rapport de suivi')}</a>`
  const shortcuts=`<section class="plan-entry" id="planning">
@@ -31,18 +32,18 @@ export function commercial({t,url,over,ask,photo}){
  </section>`
  const relatedTools={
   'maintenance-cost':'Tools for planning maintenance|Outils pour planifier l’entretien',
-  'capital-plan':'Tools for your capital plan|Outils pour votre plan d’investissement',
+  'capital-plan':'Upgrades to include in your budget|Travaux à prévoir au budget',
   'national-contracts':'Tools for managing multiple buildings|Outils de gestion multi-immeubles',
   'design-resources':'Tools for developing a project brief|Outils pour préparer le cahier des charges',
   'case-studies':'Apply these lessons to your building|Appliquer ces exemples à votre immeuble',
-  'compare-contracts':'Tools for evaluating service offers|Outils pour évaluer les offres de service',
+  'compare-contracts':'What to check in a service offer|Points à vérifier dans une offre',
   'repair-or-modernize':'Plan your next elevator upgrade|Préparer la mise à niveau de votre ascenseur',
   switch:'Tools for a service transition|Outils pour changer de fournisseur',
   'property-managers':'Planning tools for property managers|Outils pour gestionnaires immobiliers',
   'technical-library':'From drawings to project costs|Des plans au budget des travaux',
-  learning:'Explore elevator planning tools|Découvrir les outils de planification'
+  learning:'Lift options and design references|Appareils et ressources de conception'
  }
- const cross=id=>`<section class="planning-index"><h2>${t(relatedTools[id])}</h2><div>${toolsMenu}</div></section>`
+ const cross=id=>`<section class="planning-index"><h2>${t(relatedTools[id])}</h2><div>${relatedLinks(planningLinks[id])}</div></section>`
  const crumb=`<a class="work-back" href="${url()}#planning">${i('prev')}${t('Commercial planning|Planification commerciale')}</a>`
  const lead=(id,headline,anchor,action,service)=>`<section class="detail work-head"><div class="story">${crumb}<h1>${t(headline)}</h1><p>${t(tools[id][2])}</p><div class="actions"><a class="button gold" href="#${anchor}">${t(action)} ${i('down')}</a>${service?ask(service,t('Get a quote|Obtenir un prix'),'under'):''}</div></div><div class="visual">${photo(id)}</div></section>`
  const choice=(key,label,values)=>`<label>${t(label)}<select data-key="${key}">${values.map(([id,v])=>`<option value="${id}">${t(v)}</option>`).join('')}</select></label>`
@@ -56,12 +57,15 @@ export function commercial({t,url,over,ask,photo}){
  const printBtn=`<button type="button" data-print class="under">${t('Print / PDF|Imprimer / PDF')}</button>`
  const reset=`<button type="button" class="plan-reset" data-reset>${i('modern')}${t('Reset|Réinitialiser')}</button>`
  const alert=`<p class="work-error" role="alert" hidden data-error></p>`
- const explanation=`<p class="work-local">${t('Your entries stay in this tab until you send your request. Review or remove the attached plan first.|Vos données restent dans cet onglet jusqu’à l’envoi. Vérifiez ou retirez le plan joint avant d’envoyer la demande.')}</p>`
+ const explanation=`<p class="work-local">${t('Your entries stay in this tab until you send your request. Review or remove the attached plan first.|Vos données restent dans cet onglet jusqu’à l’envoi. Vérifiez ou retirez le plan joint avant d’envoyer la demande.')} <a href="${url('privacy')}">${t('How we use your information|Utilisation de vos renseignements')}</a></p>`
  function calc(cap){
  const id=cap?'capital-plan':'maintenance-cost',service=cap?'modernization':'maintenance'
  const cost=cap?'Budget per car · CAD|Budget par appareil · CAD':'Monthly rate per car · CAD|Tarif mensuel par ascenseur · CAD'
  return `<section class="budget" data-work="${id}">
- <div class="budget-head"><div>${crumb}<h1>${t(cap?'Elevator modernization budget|Budget de modernisation des ascenseurs':'Elevator maintenance estimate|Coût d’entretien des ascenseurs')}</h1></div><div class="tool-switch">${ids.slice(0,2).map((k,j)=>`<a href="${url(k)}" ${k===id?'aria-current="page"':''}>${t(j?'Modernization|Modernisation':'Maintenance|Entretien')}</a>`).join('')}</div></div>
+ <div class="budget-head"><div>${crumb}<h1>${t(cap?'Elevator modernization budget|Budget de modernisation des ascenseurs':'Elevator maintenance estimate|Coût d’entretien des ascenseurs')}</h1></div><div class="tool-switch">${ids.slice(0,2).map((k,j)=>{
+   const name=t(j?'Modernization|Modernisation':'Maintenance|Entretien')
+   return k===id?`<span aria-current="page">${name}</span>`:`<a href="${url(k)}">${name}</a>`
+ }).join('')}</div></div>
  <div class="budget-panels js">
  <div class="assumptions" id="settings"><div class="work-title"><h2>${t(cap?'Scope and budget|Travaux et budget':'Service contract|Contrat d’entretien')}</h2>${reset}</div>
  <a class="mobile-budget" href="#projection"><span data-short-label></span><strong data-short></strong>${i('down')}</a>

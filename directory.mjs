@@ -69,10 +69,11 @@ export function directory({t,over,url,label,pages,ask,tile}){
  <p data-outage hidden>${t('For an active outage, use the service contact in your agreement. Online requests cannot dispatch a technician.|Pour une panne en cours, utilisez les coordonnées de service de votre contrat. Une demande en ligne ne déclenche aucune intervention.')}</p>
  <div class="tool-results" hidden>${Object.entries(toolKeywords).map(([id,words])=>`<a class="under" href="${url(id)}" data-tool-search="elevator commercial ${words}">${t(tools[id][0])} ${i('ne')}</a>`).join('')}</div>
  <div class="directory">${families.map(family).join('')}</div>
- <div data-empty hidden>${t('No matching solutions. Try another term or describe your project.|Aucun résultat. Essayez un autre terme ou décrivez votre projet.')} <button type="button" class="under" data-show-all>${t('Clear filters|Effacer les filtres')}</button> <a class="under" href="${url('request')}">${t('Contact Elevated|Joindre Elevated')} ${i('ne')}</a></div>
+ <div data-empty hidden>${t('No matching solutions. Try another term or describe your project.|Aucun résultat. Essayez un autre terme ou décrivez votre projet.')} <button type="button" class="under" data-show-all>${t('Clear filters|Effacer les filtres')}</button> <a class="under" href="${url('contact')}">${t('Contact Elevated|Joindre Elevated')} ${i('ne')}</a></div>
  <div class="contracts">
  <div>${over(t('For facility managers|Gestionnaires d’immeubles'))}
- <h3>${t('Plan your next maintenance contract|Planifiez votre prochain contrat d’entretien')}</h3></div>
+ <h3>${t('Plan your next maintenance contract|Planifiez votre prochain contrat d’entretien')}</h3>
+ <a class="under" href="${url('about')}">${t('How Elevated approaches tenders|La démarche d’Elevated pour les appels d’offres')} ${i('ne')}</a></div>
  <div class="actions">${ask('maintenance',t('Renew a contract|Renouveler un contrat'),'under','ne','data-opt="2"')}
  ${ask('maintenance',t('Cover multiple buildings|Couvrir plusieurs immeubles'),'button ink','ne','data-opt="1"')}</div>
  </div></section>`

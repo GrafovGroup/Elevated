@@ -10,7 +10,7 @@ import {relatedHeadings} from './subheadings.mjs'
 import {requestHeadings} from './section-headings.mjs'
 import {guide} from './guide.mjs'
 import {symbol,allBrands,fronts} from './concepts.mjs'
-import {networks} from './extended.mjs'
+import {makeLinks,serviceLinks,planningPrompt} from './connections.mjs'
 import {picture,photoTag} from './pictures.mjs'
 import {imageRedirects} from './image-redirects.mjs'
 import {directory,groups,intake,specs} from './directory.mjs'
@@ -59,7 +59,8 @@ const dropdown=(name,ids)=>`<details class="menu"><summary>${name} ${i('chev')}<
 const language=(id,compact=false)=>`<a class="lang" data-language href="${url(id,true)}" hreflang="${fr?'en':'fr'}" lang="${fr?'en':'fr'}" aria-label="${fr?'EN — English':'FR — Français'}">${i('globe')}${compact?t('FR|EN'):t('Français|English')}</a>`
 const photo=(id,mode)=>photoTag(id,fr,mode)
 const over=txt=>`<div class="over">${txt}</div>`
-const work=commercial({t,url,over,ask,photo})
+const relatedLinks=makeLinks({pages,tools:workPages,url,t,i})
+const work=commercial({t,url,over,ask,photo,relatedLinks})
 const header=id=>`<a class="skip" href="#main">${t('Skip to content|Aller au contenu')}</a>
 <header>${logo}
 <nav id="nav" aria-label="${t('Main|Principal')}">
@@ -116,9 +117,6 @@ const adPreview=`<div class="ad-preview"><div>${photo('advertising')}<img alt="$
 function detail(s){
 let {id,group,desc,opts,note}=s
 let cta=id==='jobs'?t('Check openings|Consulter les postes'):id==='interiors'?t('Design your cab in 3D|Créer votre cabine en 3D'):id==='repairs'?t('Request service|Demander un service'):quote
-let related=({stairlifts:['accessibility','home-elevators'],accessibility:['stairlifts','home-elevators'],installation:['home-elevators','accessibility'],modernization:['interiors','consulting'],interiors:['modernization','advertising'],maintenance:['repairs','modernization'],repairs:['maintenance','parts']})[id]||['maintenance','installation']
-const relatedAreas=networks.filter(set=>set.includes(id)).flat().filter(other=>other!==id)
-if(relatedAreas.length)related=[...new Set([...relatedAreas,...related])].slice(0,5)
 return `<section class="detail">
 <div class="story"><div class="crumb" role="navigation" aria-label="${t('Breadcrumb|Fil d’Ariane')}"><a href="${url()}">${t('Home|Accueil')}</a>${i('next')}<span>${label(id)}</span></div>
 <h1>${serviceHeadings[id]?.[fr?'fr':'en']??serviceName(s,t)}</h1><p>${t(desc)}</p>
@@ -129,9 +127,9 @@ ${id==='monitoring'?work.report():''}
 ${id==='interiors'?`<div class="cab-compare"><a class="under" href="${url('repair-or-modernize')}">${t('Include these finishes in a modernization plan|Inclure ces finitions dans un plan de modernisation')} ${i('ne')}</a></div>`:''}
 ${guide(id,t,ask,label,over)}
 ${questions(id,t,ask,over)}
-<section class="block scope"><div>${over(t('Plan your request|Votre demande'))}<h2>${t(requestHeadings[id])}</h2><p>${t(note)}</p></div>
+<section class="block scope"><div>${over(t('Plan your request|Votre demande'))}<h2>${t(requestHeadings[id])}</h2><p>${t(note)}</p>${planningPrompt(id,url,t,i)}</div>
 <div>${opts.map((v,n)=>ask(id,t(v),'option','ne',`data-opt="${n}"`)).join('')}</div></section>`}
-<aside class="related" aria-labelledby="related-title">${id==='jobs'?`<strong id="related-title">${t('Related solutions|À découvrir')}</strong>`:`<h3 id="related-title">${t(relatedHeadings[id])}</h3>`}${links(related,true)}<a href="${url()}#${group?'solutions':'industry'}">${i('prev')}${t(group?'All solutions|Toutes les solutions':'Industry|Industrie')}</a>${areaLink}</aside>`}
+<aside class="related" aria-labelledby="related-title">${id==='jobs'?`<strong id="related-title">${t('Related solutions|À découvrir')}</strong>`:`<h3 id="related-title">${t(relatedHeadings[id])}</h3>`}${relatedLinks(serviceLinks[id])}<a href="${url()}#${group?'solutions':'industry'}">${i('prev')}${t(group?'All solutions|Toutes les solutions':'Industry|Industrie')}</a>${areaLink}</aside>`}
 const select=(key,title,values,required=false)=>`<label>${t(title)}<select name="${key}" ${required?'required':''}>${options(values)}</select></label>`
 const purpose=services.map(s=>`<div data-purpose="${s.id}" hidden>${select(s.id,t('Focus|Priorité'),[['','To discuss|À discuter'],...s.opts.map((o,j)=>[j,o])])}
 ${specs(s.id,t,select)}${work.attachment(s.id)}

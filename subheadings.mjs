@@ -1,9 +1,9 @@
 // Topics describe the adjacent links. Keep shared navigation labels in the footer.
 export const relatedHeadings={
- maintenance:'Monitoring and repairs|Surveillance et réparations',
+ maintenance:'Maintenance costs and service options|Coûts et options d’entretien',
  repairs:'Repair quotes and upgrade options|Devis de réparation et modernisation',
- installation:'Equipment for special loads|Équipement pour charges particulières',
- modernization:'Repairs, testing and controls|Réparations, essais et commandes',
+ installation:'Equipment and installation planning|Appareils et planification de la pose',
+ modernization:'Upgrades by elevator component|Modernisation par composant',
  'home-elevators':'Other ways to move between floors|Autres solutions pour changer d’étage',
  accessibility:'Lifts and accessible entrances|Plateformes et entrées accessibles',
  stairlifts:'Alternatives to a stairlift|Solutions de rechange au monte-escalier',
@@ -33,7 +33,7 @@ export const relatedHeadings={
  'destination-dispatch':'Floor access and trip monitoring|Accès aux étages et suivi des trajets',
  monitoring:'Emergency calls and building access|Appels d’urgence et accès à l’immeuble',
  communications:'Emergency phones and remote monitoring|Téléphones d’urgence et surveillance à distance',
- testing:'Repairs after an inspection|Réparations après une inspection',
+ testing:'Follow-up after an inspection|Suivi après une inspection',
  'hydraulic-modernization':'Beyond the hydraulic system|Au-delà du système hydraulique',
  'traction-modernization':'Cab upgrades and other drive systems|Rénovation de cabine et autres entraînements'
 }

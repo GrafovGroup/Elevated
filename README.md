@@ -38,6 +38,10 @@ The ready-to-host copy is in release. Deploy its contents, including .htaccess, 
 
 ## Verification
 
+Edit the related service lists, service planning prompts and tool recommendations in connections.mjs. The full catalogue stays in the main navigation. Use route IDs and a section ID only when the link should take the visitor directly to a specific tool or example. Both languages share the route choices.
+
+The search check runs link-check.mjs against the generated anchors. It checks page and section destinations, language switches and matching content paths in both languages. Every indexable page must be reachable from its language homepage through the main content without using a shared menu or footer. Also check visible links with filters, saved plans and JavaScript disabled when updating the directory or calculators.
+
 The build groups local styles and scripts in performance.mjs. Filenames include the first twelve hexadecimal characters of the content's SHA-256 digest. Only those versioned CSS and JavaScript files receive a one-year immutable cache policy. Publish new assets before the HTML and keep previous versions accessible for visitors with open tabs. Preserve release/assets/.htaccess when deploying.
 
 The search check runs performance-check.mjs on the sitemap. It checks deferred scripts, the font preload, asset fingerprints and the compressed initial CSS and JavaScript sizes. Keep the renderer out of the initial load. Test the studio by scrolling to it, focusing its controls and opening a saved design in the request form.

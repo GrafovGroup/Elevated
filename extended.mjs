@@ -121,22 +121,6 @@ export const extended=[
  'Gearless conversion|Conversion sans réducteur','Drive and controller|Entraînement et contrôleur','Phased bank renewal|Travaux par étapes',
  'Describe the existing machine, number of cars sharing controls and acceptable downtime.|Décrivez la machine, le nombre de cabines partageant les commandes et la durée d’arrêt acceptable.']
 ]
-export const networks=[
- ['quoted-repairs','repairs','testing','legacy-equipment','modernization'],
- ['emergency-phone-monitoring','communications','monitoring','maintenance'],
- ['legacy-equipment','controllers','parts','modernization'],
- ['automobile-elevators','pallet-lifts','freight-elevators','material-lifts','installation'],
- ['elevator-replacement','modernization','installation','consulting'],
- ['door-modernization','repairs','modernization','maintenance'],
- ['installation','passenger-elevators','freight-elevators','glass-elevators','consulting'],
- ['freight-elevators','material-lifts','dumbwaiters','parts'],
- ['home-elevators','through-floor-lifts','glass-elevators','stairlifts'],
- ['accessibility','lula-elevators','through-floor-lifts','automatic-doors','stairlifts'],
- ['escalators','moving-walks','automatic-doors'],
- ['modernization','hydraulic-modernization','traction-modernization','interiors'],
- ['access-control','destination-dispatch','monitoring','communications','advertising'],
- ['maintenance','testing','repairs','monitoring','parts']
-]
 export const photos={
  bank:'Three bronze elevators in a stone office lobby with the centre cab open|Batterie de trois ascenseurs en bronze dans un hall de bureaux, cabine centrale ouverte',
  machine:'Steel suspension ropes running over a grooved elevator traction sheave|Câbles de suspension en acier sur la poulie de traction d’un ascenseur',
