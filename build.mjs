@@ -26,7 +26,7 @@ const live=process.argv.includes('--release')
 const dest=live?'release':'dist'
 const root=mkdtempSync('.elevated-')
 cpSync('assets',root+'/assets',{recursive:true,filter:file=>!file.split('/').some(part=>part.startsWith('.'))})
-writeFileSync(root+'/assets/elevated-logo.svg',symbol().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#dcbc8f'))
+writeFileSync(root+'/assets/elevated-logo.svg',symbol().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="380" height="400" ').replace('currentColor','#dcbc8f'))
 writeFileSync(root+'/assets/expand.svg',i('chev').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#805a28'))
 const assets=pageAssets(root)
 const pages = Object.fromEntries(services.map(s=>[s.id,s]))
@@ -178,15 +178,16 @@ const geo=companyPages[id]?{title:t(companyPages[id][0]),description:t(companyPa
 const title=geo?.title??(id==='request'?t('Elevator service and quote requests|Demandes de service et de prix'):id?serviceName(pages[id],t):t('Commercial Elevator Supply & Service in Canada|Ascenseurs commerciaux et entretien au Canada'))
 const description=geo?.description??(pages[id]?t(pages[id].desc):id==='request'?t('Prepare an elevator service or project request. Review your equipment, location and contact details, then send your request or save a copy.|Préparez votre demande de service ou de projet. Vérifiez votre équipement, votre localité et vos coordonnées avant d’envoyer la demande ou d’en conserver une copie.'):t('Plan commercial elevator maintenance, repairs, modernization and installation in Canada. Compare passenger and freight elevators, escalators and accessibility lifts.|Planifiez l’entretien, la réparation, la modernisation et l’installation d’ascenseurs au Canada. Comparez monte-charges, escaliers mécaniques et plateformes.'))
 const content=!id?home:companyPages[id]?info({id,t,url,over,photo,i,live}):tool?work.render(id):local?locations({id,t,url,label,ask,over,photo,services}):id==='request'?request:detail(pages[id])
+const main=content+reference(id,t)
 let path=root+url(id)
 mkdirSync(path,{recursive:true})
 writeFileSync(path+'index.html',`<!doctype html>
 <html lang="${fr?'fr':'en'}-CA" class="nojs" data-layout="commercial" data-logo="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 ${assets(id,content,fr)}
-${searchHead({live,id,fr,t,url,title,description,image:picture(id,fr),service:pages[id]})}
+${searchHead({live,id,fr,t,url,title,description,main,image:picture(id,fr),service:pages[id]})}
 </head>
 <body id="top" class="${id?'inner':'front'}">${header(id)}
-<main id="main">${content}${reference(id,t)}</main>${footer(id)}</body></html>`)
+<main id="main">${main}</main>${footer(id)}</body></html>`)
 }
 }
 writeFileSync(root+'/robots.txt',live?'User-agent: *\nAllow: /\nSitemap: https://elevated.ca/sitemap.xml\n':'User-agent: *\nDisallow: /\n')

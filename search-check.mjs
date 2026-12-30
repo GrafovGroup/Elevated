@@ -1,5 +1,6 @@
 import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
+import {checkSchema} from './schema-check.mjs'
 import {checkPhotos} from './photo-check.mjs'
 import {checkDelivery} from './performance-check.mjs'
 import {checkLinks} from './link-check.mjs'
@@ -84,7 +85,7 @@ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index
  routes.set(url,links)
  const eligible=!/\/(jobs|request)\/$/.test(url)
  assert.equal(locs.has(url),eligible,url)
- const graph=JSON.parse(src.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph']
+ const graph=checkSchema(src,url,locs)
  const page=graph.find(o=>o['@id']===url+'#page')
  assert.equal(name,escape(page.name),file+' title and structured data must agree')
  assert.equal(src.match(/property="og:title" content="(.*?)"/)[1],name,file+' Open Graph title')
@@ -109,7 +110,6 @@ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index
  assert.equal(page.inLanguage,fr?'fr-CA':'en-CA')
  assert.equal(page.url,url)
  if(eligible&&file.replace(/^fr\//,'')!=='index.html')assert.ok(graph.some(o=>o['@type']==='BreadcrumbList'&&o.itemListElement.at(-1).item===url))
- assert.ok(!graph.some(o=>['LocalBusiness','JobPosting','Offer','AggregateRating'].includes(o['@type'])))
  assert.ok(existsSync(root+new URL(src.match(/property="og:image" content="(.*?)"/)[1]).pathname))
  if(src.includes('guide answers'))answers+=src.split('guide answers')[1].split('</section>')[0].split('<summary>').length-1
 }

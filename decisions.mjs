@@ -9,21 +9,10 @@ export const additions={
  'technical-library':['Technical library|Bibliothèque technique','Elevator planning library for architects and engineers|Bibliothèque de planification des ascenseurs pour architectes et ingénieurs','Sketch the shaft, record design constraints and download coordination sheets for an elevator tender or modernization project.|Tracez la gaine, précisez les contraintes et téléchargez des fiches de coordination pour un appel d’offres ou une modernisation.','planning','lift'],
  'learning':['Training & funding|Formation et financement','Elevator careers, training and accessibility funding|Carrières en ascenseurs, formation et financement de l’accessibilité','Find apprenticeship and continuing education contacts, explore elevator jobs and check official accessibility funding information.|Explorez les emplois en ascenseurs, trouvez les ressources de formation et consultez les programmes publics d’accessibilité.','crew','case']
 }
-export function decisionPage(id,ctx){
- const {t,link,crumb,photo,over,url}=ctx
- const [,,desc]=additions[id]
- const compare=id==='compare-contracts',life=id==='repair-or-modernize',switching=id==='switch'
- const headline={
-   'compare-contracts':'Compare maintenance contracts.|Comparez les contrats d’entretien.',
-   'repair-or-modernize':'Repair or modernize your elevator?|Réparer ou moderniser votre ascenseur?',
-   switch:'Switch elevator maintenance providers|Changer de fournisseur d’entretien d’ascenseurs',
-   'property-managers':'Property manager resources|Ressources des gestionnaires',
-   'technical-library':'Elevator planning guides and drawings|Plans et fiches techniques d’ascenseurs',
-   learning:'Elevator training and accessibility funding|Métiers de l’ascenseur et aides à l’accessibilité'
- }[id]
- const head=`<section class="decision-head"><div>${crumb}<h1>${t(headline)}</h1><p>${t(desc)}</p></div><div>${photo(id)}</div></section>`
- if(!compare&&!life&&!switching)return head+library(id,ctx)
- const how=life?[
+export function decisionNotes(id){
+ const compare=id==='compare-contracts',life=id==='repair-or-modernize'
+ if(!compare&&!life&&id!=='switch')return []
+ return life?[
  ['How are the costs compared?|Comment comparer les coûts?',
  'Each year before work uses today’s annual repair spend. In the project year we add the project cost and start the new annual allowance. Continued repairs include the immediate fix in year one. The same escalation applies to all amounts from year two.|Chaque année avant les travaux reprend les frais de réparation actuels. Dès l’année des travaux, le modèle ajoute leur coût et applique la nouvelle provision annuelle. La réparation immédiate est comptée la première année du scénario de réparation. La même hausse s’applique dès la deuxième année.',
  'Costs outside the comparison|Coûts exclus de la comparaison',
@@ -45,6 +34,22 @@ export function decisionPage(id,ctx){
  'Who handles the handover?|Qui coordonne le transfert?',
  'Building access, emergency call routing, the last service visit and the first new visit each need an agreed owner. Saving this checklist sends no cancellation or notice.|Attribuez la responsabilité des accès, des appels d’urgence et des dernières et premières visites. Aucun avis de résiliation n’est envoyé.']
  ]
+}
+export function decisionPage(id,ctx){
+ const {t,link,crumb,photo,over,url}=ctx
+ const [,,desc]=additions[id]
+ const compare=id==='compare-contracts',life=id==='repair-or-modernize',switching=id==='switch'
+ const headline={
+   'compare-contracts':'Compare maintenance contracts.|Comparez les contrats d’entretien.',
+   'repair-or-modernize':'Repair or modernize your elevator?|Réparer ou moderniser votre ascenseur?',
+   switch:'Switch elevator maintenance providers|Changer de fournisseur d’entretien d’ascenseurs',
+   'property-managers':'Property manager resources|Ressources des gestionnaires',
+   'technical-library':'Elevator planning guides and drawings|Plans et fiches techniques d’ascenseurs',
+   learning:'Elevator training and accessibility funding|Métiers de l’ascenseur et aides à l’accessibilité'
+ }[id]
+ const head=`<section class="decision-head"><div>${crumb}<h1>${t(headline)}</h1><p>${t(desc)}</p></div><div>${photo(id)}</div></section>`
+ if(!compare&&!life&&!switching)return head+library(id,ctx)
+ const how=decisionNotes(id)
  return head+`<section class="decision" data-decision="${id}" id="compare">
  <div class="decision-top">${over(t(life?'Five-year outlook · CAD|Prévisions sur cinq ans · CAD':compare?'Annual coverage · CAD|Couverture annuelle · CAD':'Contract handover|Transfert du contrat'))}
  <div>${compare?`<button class="under" data-example>${t('Try a four-car example|Exemple de quatre appareils')}</button>`:''}<button class="plan-reset" data-fresh>${i('modern')}${t('Reset|Réinitialiser')}</button></div></div>

@@ -2,7 +2,7 @@ import {icon} from './icons.mjs'
 import {answerHeadings} from './section-headings.mjs'
 
 // Plain-language decisions tied to specific services. The full answers are in the HTML.
-const answers={
+export const answers={
  'quoted-repairs':[
  ['How can I tell if a repair is already covered?|Comment savoir si une réparation est déjà couverte?',
  'Match the quote to the equipment schedule and exclusions in your agreement. Ask for separate lines for parts, labour, travel and any outside-hours premium. Identify which lines would still be invoiced under your existing terms.|Comparez le devis à la liste des appareils et aux exclusions. Demandez des lignes distinctes pour les pièces, la main-d’œuvre, les déplacements et les primes hors heures. Identifiez les frais qui restent facturables selon le contrat.',1]],

@@ -1,11 +1,9 @@
 import {writeFileSync} from 'node:fs'
-import {regionIds,regions} from './markets.mjs'
+import {structuredData} from './structured-data.mjs'
 import {descriptions} from './descriptions.mjs'
 import {titles} from './titles.mjs'
 const origin='https://elevated.ca'
 const absolute=path=>origin+path
-const provider=origin+'/#organization'
-const site=origin+'/#website'
 const pageNames={
  maintenance:'Elevator maintenance plans in Canada|Contrats d’entretien d’ascenseurs au Canada',
  repairs:'Elevator repair & troubleshooting|Réparation et dépannage d’ascenseurs',
@@ -27,31 +25,15 @@ const pageNames={
 export const serviceName=(service,t)=>t(pageNames[service.id]||service.title)
 export const candidate=id=>!['jobs','request'].includes(id)
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-export function searchHead({live,id,fr,t,url,title,description:summary,image,service}){
+export function searchHead({live,id,fr,t,url,title,description:summary,image,service,main}){
  const locale=fr?'fr':'en'
  const description=descriptions[id]?.[locale]??summary
  const page=absolute(url(id))
  const lang=fr?'fr-CA':'en-CA'
  const name=(titles[id]?.[locale]??title)+' — Elevated'
  const photo=absolute('/assets/images/'+image.file+'.webp')
- const nodes=[
-  {'@type':'Organization','@id':provider,name:'Elevated',url:origin+'/',logo:origin+'/assets/elevated-logo.svg'},
-  {'@type':'WebSite','@id':site,url:origin+'/',name:'Elevated',inLanguage:['en-CA','fr-CA'],publisher:{'@id':provider}}
- ]
- const web={'@type':id==='request'?'ContactPage':id==='locations'?'CollectionPage':'WebPage','@id':page+'#page',url:page,name,inLanguage:lang,description,image:photo,isPartOf:{'@id':site}}
- nodes.push(web)
- if(id&&candidate(id)){
-   const trail=[[t('Home|Accueil'),url()]]
-   if(regionIds[id])trail.push([t('Service areas|Régions'),url('locations')])
-   trail.push([regionIds[id]?t(regions[regionIds[id]][1]):id==='locations'?t('Service areas|Régions'):service?t(service.title):title,url(id)])
-   web.breadcrumb={'@id':page+'#breadcrumb'}
-   nodes.push({'@type':'BreadcrumbList','@id':web.breadcrumb['@id'],itemListElement:trail.map(([label,path],j)=>({'@type':'ListItem',position:j+1,name:label,item:absolute(path)}))})
- }
- if(service&&id!=='jobs'){
-   web.mainEntity={'@id':page+'#service'}
-   nodes.push({'@type':'Service','@id':web.mainEntity['@id'],url:page,provider:{'@id':provider},name:title,serviceType:title,description,image:photo})
- }
- const graph=JSON.stringify({'@context':'https://schema.org','@graph':nodes}).replaceAll('<','\\u003c')
+ const data=structuredData({id,t,url,absolute,page,lang,name,title,description,photo,image,service,main,indexable:candidate(id)})
+ const graph=JSON.stringify(data).replaceAll('<','\\u003c')
  return `<title>${escape(name)}</title><meta name="description" content="${escape(description)}">
  <meta name="robots" content="${live&&candidate(id)?'index,follow':'noindex,nofollow'}"><meta name="theme-color" content="#10100f">
  <link rel="icon" type="image/svg+xml" href="/assets/elevated-logo.svg"><link rel="canonical" href="${page}">

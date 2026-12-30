@@ -85,7 +85,18 @@ export function checkPhotos(root){
    const icon=attr(html.match(/<link rel="icon"[^>]*>/)?.[0]||'','href')
    assert.equal(icon,'/assets/elevated-logo.svg',path+' incorrect icon')
    assert.equal(graph.find(n=>n['@type']==='Organization')?.logo,'https://elevated.ca'+icon,path+' mismatched logo')
-   for(const node of graph.filter(n=>n['@id'].endsWith('#page')||n['@type']==='Service'))assert.equal(node.image,primary,path+' mismatched structured image')
+   const image=graph.find(n=>n['@type']==='ImageObject')
+   if(indexed.has(path)){
+     assert.equal(image?.contentUrl,primary,path+' mismatched main photo')
+     assert.equal(image.url,primary,path)
+     assert.equal(image.representativeOfPage,true,path)
+     assert.equal(image.description.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'),attr(photos[0],'alt'),path)
+     for(const key of ['width','height'])assert.deepEqual(image[key],{'@type':'QuantitativeValue',value:Number(attr(photos[0],key)),unitText:'px'},path)
+     assert.deepEqual(graph.find(n=>n['@id'].endsWith('#page')).primaryImageOfPage,{'@id':image['@id']},path)
+   }
+   for(const node of graph.filter(n=>n['@id'].endsWith('#page')||n['@type']==='Service')){
+     assert.deepEqual(node.image,indexed.has(path)?{'@id':image['@id']}:primary,path+' mismatched structured image')
+   }
  }
  const responsive=readdirSync(root+'/assets/images',{recursive:true}).filter(p=>p.endsWith('.avif'))
  for(const file of responsive)assert.ok(sources.has('/assets/images/'+file),'Unused AVIF '+file)
