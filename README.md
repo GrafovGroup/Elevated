@@ -38,6 +38,10 @@ The ready-to-host copy is in release. Deploy its contents, including .htaccess, 
 
 ## Verification
 
+The English and French versions of each indexable page use their own HTTPS canonical URL, including the trailing slash. search.mjs builds the same en-CA, fr-CA and x-default links for the HTML and sitemap. Unmatched locales fall back to the corresponding unprefixed English page. This is a search hint and does not redirect visitors. The jobs and request pages stay out of the sitemap and alternate annotations. The header and footer language links still work there.
+
+Run `node search-check.mjs --release` after building. canonical-check.mjs compares each pair with its URLs, language controls, Open Graph metadata and XML entries. It matches translated region paths using province and territory codes from the directories. Keep both language versions synchronized when editing a route. For a public release, also check HTTP status, Link and X-Robots-Tag headers, aliases, and both language switches on the live site.
+
 The build generates one JSON-LD graph per page in structured-data.mjs. Keep stable identifiers for the organization, website, page, breadcrumb and service. Page images come from the same files and descriptions as the visible photographs. Update answers.mjs and decisions.mjs to edit both the visible answers and their markup. A province or territory describes the subject of a guide. Availability still needs confirmation for each building.
 
 The search check runs schema-check.mjs and photo-check.mjs on generated HTML. They verify entity references, page types, language, breadcrumb routes, service providers, image dimensions, visible answers, interactive sections, source links and the two regional directories. For new entity types, also inspect representative public pages in the [Schema.org validator](https://validator.schema.org/) and [Google Rich Results Test](https://search.google.com/test/rich-results). Search features depend on the engine and the page content.

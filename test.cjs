@@ -25,7 +25,7 @@ async function allRoutes(browser){
   const check=await p.evaluate(async()=>{
     await document.fonts.ready
     await Promise.all([...document.images].filter(o=>o.src).map(o=>{o.loading='eager';return o.decode()}))
-    return [document.querySelectorAll('h1').length,document.querySelector('link[rel=canonical]').href,[...document.querySelectorAll('link[rel=alternate]')].map(a=>a.href),[...document.links].filter(a=>a.origin===location.origin).map(a=>a.pathname+a.hash),[...document.querySelectorAll('[id]')].map(e=>e.id),document.documentElement.lang]
+    return [document.querySelectorAll('h1').length,document.querySelector('link[rel=canonical]').href,[...document.querySelectorAll('link[rel=alternate]')].map(a=>[a.hreflang,a.href]),[...document.links].filter(a=>a.origin===location.origin).map(a=>a.pathname+a.hash),[...document.querySelectorAll('[id]')].map(e=>e.id),document.documentElement.lang]
   })
   assert.equal(check[0],1)
   const mainHeading=p.getByRole('heading',{level:1})
@@ -44,7 +44,7 @@ async function allRoutes(browser){
       }))
       if(level<4)assert.ok(labels.length,path+' missing H'+level)
       if(level===6){
-        const pair=check[2].slice().sort().join(' ')
+        const pair=check[2].map(([,href])=>href).sort().join(' ')
         if(h6Counts.has(pair))assert.equal(labels.length,h6Counts.get(pair),path+' H6 count differs from its translation')
         h6Counts.set(pair,labels.length)
       }
@@ -63,7 +63,15 @@ async function allRoutes(browser){
     assert.equal(await p.locator('footer').getByRole('navigation',{name:/\S/}).count(),3,path+' footer groups')
   }
   assert.equal(check[1],'https://elevated.ca'+path)
-  assert.equal(check[2].length,2)
+  assert.equal(await p.locator('head link[rel=canonical]').count(),1,path)
+  const other=check[5]==='fr-CA'?'en-CA':'fr-CA'
+  const switches=await p.locator('a[data-language]').evaluateAll(links=>links.map(a=>[a.hreflang,a.pathname]))
+  assert.equal(switches.length,2,path)
+  assert.deepEqual(switches[0],switches[1],path)
+  assert.equal(switches[0][0],other,path)
+  const peer='https://elevated.ca'+switches[0][1]
+  const [en,fr]=other==='en-CA'?[peer,check[1]]:[check[1],peer]
+  assert.deepEqual(check[2],/\/(jobs|request)\/$/.test(path)?[]:[['en-CA',en],['fr-CA',fr],['x-default',en]],path)
   assert.equal(check[5],path.startsWith('/fr/')?'fr-CA':'en-CA')
   for(const link of check[3])allLinks.add(link)
   for(const id of check[4])visited.add(path+'#'+id)

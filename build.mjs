@@ -57,7 +57,7 @@ const more=['jobs','advertising','parts']
 const areaLink=`<a href="${url('locations')}">${t('Service areas|Régions')}</a>`
 const mega=(name,sections)=>`<details class="menu mega"><summary>${name} ${i('chev')}</summary><div>${sections.map(([heading,items])=>`<section><strong>${t(heading)}</strong>${links(items,true)}</section>`).join('')}</div></details>`
 const dropdown=(name,ids)=>`<details class="menu"><summary>${name} ${i('chev')}</summary><div>${links(ids,true)}</div></details>`
-const language=(id,compact=false)=>`<a class="lang" data-language href="${url(id,true)}" hreflang="${fr?'en':'fr'}" lang="${fr?'en':'fr'}" aria-label="${fr?'EN — English':'FR — Français'}">${i('globe')}${compact?t('FR|EN'):t('Français|English')}</a>`
+const language=(id,compact=false)=>`<a class="lang" data-language href="${url(id,true)}" hreflang="${fr?'en-CA':'fr-CA'}" lang="${fr?'en-CA':'fr-CA'}" aria-label="${fr?'EN — English':'FR — Français'}">${i('globe')}${compact?t('FR|EN'):t('Français|English')}</a>`
 const photo=(id,mode)=>photoTag(id,fr,mode)
 const over=txt=>`<div class="over">${txt}</div>`
 const relatedLinks=makeLinks({pages,tools:workPages,url,t,i})

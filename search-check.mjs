@@ -1,6 +1,7 @@
 import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {checkSchema} from './schema-check.mjs'
+import {checkCanonicals} from './canonical-check.mjs'
 import {checkPhotos} from './photo-check.mjs'
 import {checkDelivery} from './performance-check.mjs'
 import {checkLinks} from './link-check.mjs'
@@ -20,6 +21,7 @@ const live=process.argv.includes('--release')
 const root=live?'release':'dist'
 const sitemap=read(root+'/sitemap.xml')
 const locs=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))
+const canonicalPair=checkCanonicals(root,sitemap,locs)
 const titles=new Set(),descs=new Set(),routes=new Map()
 const headings=new Map(),h6Counts=new Map()
 const labelsByTag=new Map(['h2','h3','h4','h5','h6'].map(tag=>[tag,new Map()]))
@@ -68,7 +70,7 @@ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index
  const src=read(root+'/'+file)
  const url='https://elevated.ca/'+file.replace(/index.html$/,'')
  const fr=file.startsWith('fr/')
- assert.ok(src.includes('<link rel="canonical" href="'+url+'">'),file)
+ routes.set(url,canonicalPair(src,url))
  assert.ok(src.includes('name="robots" content="'+(live&&!/\/(jobs|request)\/$/.test(url)?'index,follow':'noindex,nofollow')+'"'))
  assert.doesNotMatch(src,/AI[- ]generated|image[s]? for illustration|images? à titre illustratif|images? générées? par|Sample listings|Exemples pour cet aperçu|layout-finder|[?&](design|motion|logo)=/i)
  if(!live)assert.ok(!src.includes('https://formspree.io/f/'),file)
@@ -79,10 +81,6 @@ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index
  const name=titleTags[0][1],description=src.match(/<meta name="description" content="(.*?)"/)[1]
  assert.ok(!descs.has(description)&&!src.includes('undefined'),file)
  descs.add(description)
- const entries=[...src.matchAll(/<link rel="alternate" hreflang="(.*?)" href="(.*?)"/g)]
- const links=Object.fromEntries(entries.map(([,lang,href])=>[lang,href]))
- assert.equal(links[fr?'fr-CA':'en-CA'],url)
- routes.set(url,links)
  const eligible=!/\/(jobs|request)\/$/.test(url)
  assert.equal(locs.has(url),eligible,url)
  const graph=checkSchema(src,url,locs)
@@ -120,6 +118,7 @@ for(const [url,links] of routes){
  }
 }
 assert.equal(locs.size,routes.size-4)
+console.log('Verified canonical URLs, language switchers and reciprocal HTML and sitemap hreflang for',locs.size/2,'language pairs')
 assert.equal(headings.size,locs.size)
 checkPhotos(root)
 checkDelivery(root)

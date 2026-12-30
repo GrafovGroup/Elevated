@@ -24,11 +24,19 @@ const pageNames={
 }
 export const serviceName=(service,t)=>t(pageNames[service.id]||service.title)
 export const candidate=id=>!['jobs','request'].includes(id)
+// The unprefixed English page is also the fallback for unmatched locales.
+// Use the same pair for both HTML pages and both sitemap entries.
+function alternates(en,fr){
+ return [['en-CA',absolute(en)],['fr-CA',absolute(fr)],['x-default',absolute(en)]]
+}
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 export function searchHead({live,id,fr,t,url,title,description:summary,image,service,main}){
  const locale=fr?'fr':'en'
  const description=descriptions[id]?.[locale]??summary
- const page=absolute(url(id))
+ const current=url(id),translation=url(id,true)
+ const page=absolute(current)
+ const links=!candidate(id)?[]:fr?alternates(translation,current):alternates(current,translation)
+ const alternateTags=links.map(([code,href])=>`<link rel="alternate" hreflang="${code}" href="${href}">`).join('')
  const lang=fr?'fr-CA':'en-CA'
  const name=(titles[id]?.[locale]??title)+' — Elevated'
  const photo=absolute('/assets/images/'+image.file+'.webp')
@@ -36,8 +44,7 @@ export function searchHead({live,id,fr,t,url,title,description:summary,image,ser
  const graph=JSON.stringify(data).replaceAll('<','\\u003c')
  return `<title>${escape(name)}</title><meta name="description" content="${escape(description)}">
  <meta name="robots" content="${live&&candidate(id)?'index,follow':'noindex,nofollow'}"><meta name="theme-color" content="#10100f">
- <link rel="icon" type="image/svg+xml" href="/assets/elevated-logo.svg"><link rel="canonical" href="${page}">
- ${['en','fr'].map(l=>`<link rel="alternate" hreflang="${l}-CA" href="${absolute(url(id,(l==='fr')!==fr))}">`).join('')}
+ <link rel="icon" type="image/svg+xml" href="/assets/elevated-logo.svg"><link rel="canonical" href="${page}">${alternateTags?'\n '+alternateTags:''}
  <meta property="og:type" content="website"><meta property="og:site_name" content="Elevated">
  <meta property="og:locale" content="${fr?'fr_CA':'en_CA'}"><meta property="og:locale:alternate" content="${fr?'en_CA':'fr_CA'}">
  <meta property="og:title" content="${escape(name)}"><meta property="og:description" content="${escape(description)}">
@@ -48,6 +55,9 @@ export function searchHead({live,id,fr,t,url,title,description:summary,image,ser
 }
 // The preview and public build share the intended canonical inventory.
 export function sitemap(pairs,root){
- const result=pairs.flatMap(([en,fr])=>[en,fr].map(path=>`<url><loc>${absolute(path)}</loc><xhtml:link rel="alternate" hreflang="en-CA" href="${absolute(en)}"/><xhtml:link rel="alternate" hreflang="fr-CA" href="${absolute(fr)}"/></url>`))
+ const result=pairs.flatMap(([en,fr])=>{
+   const links=alternates(en,fr).map(([code,href])=>`<xhtml:link rel="alternate" hreflang="${code}" href="${href}"/>`).join('')
+   return [en,fr].map(path=>`<url><loc>${absolute(path)}</loc>${links}</url>`)
+ })
  writeFileSync(root+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+result.join('\n')+'\n</urlset>\n')
 }
