@@ -37,6 +37,12 @@ for(const file of readdirSync(root,{recursive:true}).filter(f=>f.endsWith('index
  assert.equal(locs.has(url),eligible,url)
  const graph=JSON.parse(src.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph']
  const page=graph.find(o=>o['@id']===url+'#page')
+ if(['maintenance/index.html','modernization/index.html'].includes(file)){
+   assert.ok(description.length>=25&&description.length<=160,file+' description length: '+description.length)
+   assert.equal(src.match(/property="og:description" content="(.*?)"/)[1],description,file)
+   assert.equal(page.description,description,file)
+   assert.equal(graph.find(o=>o['@type']==='Service').description,description,file)
+ }
  assert.equal(page.inLanguage,fr?'fr-CA':'en-CA')
  assert.equal(page.url,url)
  if(eligible&&file.replace(/^fr\//,'')!=='index.html')assert.ok(graph.some(o=>o['@type']==='BreadcrumbList'&&o.itemListElement.at(-1).item===url))

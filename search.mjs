@@ -24,8 +24,13 @@ const pageNames={
 }
 export const serviceName=(service,t)=>t(pageNames[service.id]||service.title)
 export const candidate=id=>!['jobs','request'].includes(id)
+const englishDescriptions={
+ maintenance:'Compare commercial elevator maintenance contracts in Canada. Check what each plan covers for scheduled visits, parts, labour and after-hours calls.',
+ modernization:'Plan your elevator modernization. Compare targeted upgrades with phased replacement and build a five-year budget for your commercial building.'
+}
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-export function searchHead({live,id,fr,t,url,title,description,image,service}){
+export function searchHead({live,id,fr,t,url,title,description:summary,image,service}){
+ const description=fr?summary:englishDescriptions[id]??summary
  const page=absolute(url(id))
  const lang=fr?'fr-CA':'en-CA'
  const name=title+' — Elevated'
