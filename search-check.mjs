@@ -17,7 +17,7 @@ const root=live?'release':'dist'
 const sitemap=read(root+'/sitemap.xml')
 const locs=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))
 const titles=new Set(),descs=new Set(),routes=new Map()
-const headings=new Map(),sections=new Map(),subsections=new Map(),topics=new Map()
+const headings=new Map(),sections=new Map(),subsections=new Map(),topics=new Map(),details=new Map()
 // Headings can include line breaks, inline emphasis and encoded punctuation.
 const headingText=html=>html.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'')
  .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&amp;','&')
@@ -32,10 +32,10 @@ function checkHeading(src,file){
  assert.ok(!headings.has(key),file+' repeats the H1 on '+headings.get(key))
  headings.set(key,file)
  const main=src.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)[1]
- const subheads=[...main.matchAll(/<(h[234])\b[^>]*>([\s\S]*?)<\/\1>/gi)]
+ const subheads=[...main.matchAll(/<(h[2345])\b[^>]*>([\s\S]*?)<\/\1>/gi)]
  assert.ok(subheads.some(m=>m[1]==='h2'),file+' missing H2')
  assert.ok(subheads.some(m=>m[1]==='h3'),file+' missing H3')
- assert.doesNotMatch(src.slice(src.indexOf('</main>')),/<h[234]\b/i,file+' heading outside main')
+ assert.doesNotMatch(src.slice(src.indexOf('</main>')),/<h[2345]\b/i,file+' heading outside main')
  // Only templates with nested groups need an H4. Short sections can end at H3.
  const expected={'index.html':9,'modernization/index.html':5,'design-resources/index.html':4}[file.replace(/^fr\//,'')]
  if(expected)assert.equal(subheads.filter(m=>m[1]==='h4').length,expected,file+' missing subsection labels')
@@ -47,7 +47,7 @@ function checkHeading(src,file){
    previous=level
    const label=headingText(html),size=Array.from(label).length
    const normalized=label.normalize('NFKC').toLowerCase()
-   const registry=tag==='h2'?sections:tag==='h3'?subsections:topics
+   const registry={h2:sections,h3:subsections,h4:topics,h5:details}[tag]
    assert.ok(size>=15&&size<=65,file+' '+tag+' length: '+size+' for '+label)
    assert.ok(!page.has(normalized),file+' repeats a heading: '+label)
    assert.ok(!registry.has(normalized),file+' repeats '+tag+' on '+registry.get(normalized)+': '+label)

@@ -168,13 +168,15 @@ function coverageResult(){
  selected.querySelector('small').textContent=changed.length?t('Edited coverage · |Couverture modifiée · ')+changed.length+t(' changes| changements'):selected.dataset.standard
  const prices=[0,1].map(j=>price(d,j)),max=Math.max(...prices.map(p=>p.total))
  const [a,b]=prices,diff=b.total-a.total
- const added=d.want.filter(([s],j)=>+s===1&&+d.now[j][0]!==1).length
+ const added=benefits.filter((_,j)=>+d.want[j][0]===1&&+d.now[j][0]!==1).map(t)
  return `<h3 class="ledger-label">${t(d.example?'Illustrative example · CAD|Exemple indicatif · CAD':'Known annual subtotal · CAD|Sous-total annuel connu · CAD')}</h3>
  ${prices.map((p,j)=>`<div class="bill"><div><h4>${t(j?'Requested coverage|Couverture demandée':'Current contract|Contrat en cours')}</h4><strong>${p.known?money(p.total):'—'}</strong></div>${band(p.total,max)}
  <small>${t('Base|Base')} ${d.rates[j]===''?'—':money(p.base)} · ${t('Extras|Suppléments')} ${money(p.extra)}<br>${t('Allowances excluded|Provisions exclues')} ${money(p.allow)} · ${t('To check|À vérifier')} ${p.open}</small></div>`).join('')}
  <h4>${t('Comparison summary|Bilan de la comparaison')}</h4>
  <div class="ledger-value">${a.open+b.open?`${a.open+b.open} ${t('to verify|à vérifier')}`:(diff>0?'+':'')+money(diff)+t(' / year difference| d’écart par an')}</div>
- <p>${t('Items newly requested as included|Éléments à inclure en plus')} · ${added}<br>${t('Before tax. Missing amounts stay open.|Avant taxes. Les montants manquants restent à vérifier.')}</p>
+ <p>${t('Before tax. Missing amounts stay open.|Avant taxes. Les montants manquants restent à vérifier.')}</p>
+ <h5>${t('Requested additions|Ajouts demandés au contrat')}</h5>
+ <p>${added.length?added.length+t(added.length===1?' item| élément':' items| éléments')+' · '+esc(added.join(' · ')):t('No additional coverage requested.|Aucun ajout demandé.')}</p>
  ${a.open+b.open?btn('unresolved','Review next open item|Voir le prochain point à vérifier'):''}
  ${btn('switch','Plan a switch|Planifier la transition','button gold')}
  ${+d.rates[1]>=1&&+d.rates[1]<=100000?btn('estimate','Use requested costs in estimator|Estimer avec ces coûts'):''}
@@ -260,9 +262,12 @@ function chart(){
  <path stroke="#e2c293" stroke-dasharray="4 6" d="M${100*(y+1)} 12V175"/><circle cx="${100*(y+1)}" cy="${175-155*m.cumulative[y]/peak}" r="7" fill="#e2c293"/></svg>
  <div class="years">${five(n=>btn('year'+n,year(n),'',`aria-pressed="${n===y}"`)).join('')}</div>
  <div class="legend-key"><span>${t('Selected|Choix')}</span>${j?`<span>${t('Repairs|Réparations')}</span>`:''}<span>${t('Other options|Autres options')}</span></div>
+ <h5>${t('Repair cost comparison|Comparaison avec les réparations')}</h5>
  <p>${j?(delta>0?'+':'')+money(delta)+t(' vs. repairs| par rapport aux réparations')+'<br>'+(cross<0?t('No sustained break-even in five years.|Coûts supérieurs à la fin des cinq ans.'):t('At or below repairs from |Coût égal ou inférieur dès ')+year(cross)):t('Baseline includes the immediate repair and annual repair spend.|La référence comprend les réparations initiales et annuelles.')}</p>
  <h4>${t('Equipment condition and support|État et entretien de l’appareil')}</h4>
- <p>${c.age} ${t('years|ans')} · ${c.days} ${t('days offline last year|jours d’arrêt l’an dernier')}<br>${t('Review|À vérifier')} · ${t(+c.support>=2?'Parts sourcing and controller access|Disponibilité des pièces et accès à la commande':+c.days>0?'Outage records and recurring faults|Historique des arrêts et pannes récurrentes':'Service history and support terms|Historique et conditions de soutien')}.</p>
+ <p>${c.age} ${t('years|ans')} · ${c.days} ${t('days offline last year|jours d’arrêt l’an dernier')}</p>
+ <h5>${t('What to check next|Points à vérifier')}</h5>
+ <p>${t(+c.support>=2?'Parts sourcing and controller access|Disponibilité des pièces et accès à la commande':+c.days>0?'Outage records and recurring faults|Historique des arrêts et pannes récurrentes':'Service history and support terms|Historique et conditions de soutien')}.</p>
  <a class="under" href="#decision-actions">${t('Use this plan|Utiliser ce plan')}</a>`
 }
 

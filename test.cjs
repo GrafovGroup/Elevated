@@ -17,7 +17,7 @@ async function setup(browser,width){
 async function allRoutes(browser){
  const paths=fs.readdirSync(process.env.OUTPUT||'dist',{recursive:true}).filter(f=>f.endsWith('index.html')).map(f=>'/'+f.replace('index.html',''))
  const p=await setup(browser,1366)
- const sections=new Map(),subsections=new Map(),topics=new Map()
+ const sections=new Map(),subsections=new Map(),topics=new Map(),details=new Map()
  let visited=new Set(),allLinks=new Set()
  for(const path of paths){
   await p.goto(origin+path)
@@ -32,9 +32,9 @@ async function allRoutes(browser){
   if(!/\/(jobs|request)\/$/.test(path)){
     // Reveal all optional planner topics before measuring them at every width.
     for(const box of await p.locator('.planner [data-issue]').all())await box.check()
-    const levels=await p.locator('main :is(h1,h2,h3,h4)').evaluateAll(nodes=>nodes.map(n=>Number(n.tagName[1])))
+    const levels=await p.locator('main :is(h1,h2,h3,h4,h5)').evaluateAll(nodes=>nodes.map(n=>Number(n.tagName[1])))
     assert.ok(levels.every((n,i)=>n<=(levels[i-1]||0)+1),path+' skips a rendered heading level')
-    for(const [level,registry] of [[2,sections],[3,subsections],[4,topics]]){
+    for(const [level,registry] of [[2,sections],[3,subsections],[4,topics],[5,details]]){
       const labels=await p.locator('main h'+level).evaluateAll(nodes=>nodes.map(node=>{
         const copy=node.cloneNode(true)
         // Only calculator step numbers are decorative. Directory counts are meaningful.
@@ -42,9 +42,9 @@ async function allRoutes(browser){
         return copy.textContent.normalize('NFC').trim().replace(/\s+/g,' ')
       }))
       if(level<4)assert.ok(labels.length,path+' missing H'+level)
-      if(level===4){
-        const count={'compare-contracts':3,'repair-or-modernize':2,switch:1}[path.split('/').at(-2)]
-        if(count)assert.equal(await p.locator('[data-live] h4').count(),count,path+' missing result headings')
+      if(level>=4){
+        const counts={'compare-contracts':{4:3,5:1},'repair-or-modernize':{4:2,5:2},switch:{4:1,5:0}}[path.split('/').at(-2)]
+        if(counts)assert.equal(await p.locator('[data-live] h'+level).count(),counts[level],path+' missing result H'+level)
       }
       assert.equal(await p.getByRole('heading',{level}).count(),labels.length,path+' hidden or misplaced H'+level)
       for(const label of labels){
@@ -68,7 +68,7 @@ async function allRoutes(browser){
     const issues=await p.evaluate(()=>{
       const a=[]
       if(document.documentElement.scrollWidth>innerWidth+1)a.push('width '+document.documentElement.scrollWidth)
-      for(const el of document.querySelectorAll('h1,h2,h3,h4,.ledger-value,a,button,label,summary,p,nav,.heading,.controls,.pair,.items span,.tools')){
+      for(const el of document.querySelectorAll('h1,h2,h3,h4,h5,.ledger-value,a,button,label,summary,p,nav,.heading,.controls,.pair,.items span,.tools')){
         if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)a.push(el.className+' '+el.textContent.slice(0,30))
       }
       const box=q=>document.querySelector(q).getBoundingClientRect()
@@ -81,7 +81,7 @@ async function allRoutes(browser){
   }
  }
  for(const l of allLinks)if(!visited.has(l))errors.push(['unresolved',l])
- console.log(paths.length,'routes',allLinks.size,'link destinations',sizes.length,'widths',sections.size,'H2s',subsections.size,'H3s',topics.size,'H4s on sitemap pages')
+ console.log(paths.length,'routes',allLinks.size,'link destinations',sizes.length,'widths',sections.size,'H2s',subsections.size,'H3s',topics.size,'H4s',details.size,'H5s on sitemap pages')
  await p.close()
 }
 async function journey(browser,width,fr){

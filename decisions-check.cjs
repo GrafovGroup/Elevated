@@ -33,6 +33,15 @@ async function check(browser,fr,mobile){
    await val('service',key)
    await p.waitForSelector('[data-attachment="'+key+'"]:visible')
  }
+ const resultGroups=async()=>p.locator('[data-live] :is(h4,h5)').evaluateAll(nodes=>{
+   let parent
+   const groups=[]
+   for(const n of nodes){
+     if(n.tagName==='H4')parent=n.textContent
+     else groups.push([parent,n.textContent,n.nextElementSibling?.textContent.trim().length>0])
+   }
+   return groups
+ })
  const checkWidth=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
  try{
    await go('national-contracts')
@@ -90,6 +99,8 @@ async function check(browser,fr,mobile){
    await digits('.bill + .bill strong',31200)
    await digits('[data-live] .ledger-value',1800)
    assert.equal(await p.textContent('[data-live] h3'),fr?'Exemple indicatif · CAD':'Illustrative example · CAD')
+   assert.deepEqual(await resultGroups(),[fr?['Bilan de la comparaison','Ajouts demandés au contrat',true]:['Comparison summary','Requested additions',true]])
+   assert.equal(await p.textContent('[data-live] h5 + p'),fr?'1 élément · Appels réguliers':'1 item · Regular callouts')
    await act('estimate')
    await p.waitForURL(base+'maintenance-cost/')
    await digits('[data-total]',31200)
@@ -116,7 +127,12 @@ async function check(browser,fr,mobile){
    await digits('[data-total="1"]',134500)
    await p.press('[data-act=year4]','Home');await digits('[data-live] .ledger-value',22000)
    assert.equal(await p.textContent('[data-live] h3'),fr?'Coûts cumulés · CAD':'Cumulative costs · CAD')
+   const costGroups=fr?
+     [['Évolution des coûts sur cinq ans','Comparaison avec les réparations',true],['État et entretien de l’appareil','Points à vérifier',true]]:
+     [['Five-year cost trends','Repair cost comparison',true],['Equipment condition and support','What to check next',true]]
+   assert.deepEqual(await resultGroups(),costGroups)
    await act('add');await act('pick2')
+   assert.deepEqual(await resultGroups(),costGroups)
    await fill('cars.1.start',3)
    await fill('min',1)
    assert.ok(await p.isVisible('[data-conflict].warn'))

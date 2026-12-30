@@ -48,6 +48,8 @@
 .ledger .ledger-label{line-height:1.5}
 .ledger h4{font-size:1rem;font-weight:530;line-height:1.35;letter-spacing:-.01em;margin:0}
 .ledger>h4{margin-top:1.3rem}
+.ledger h5{font-size:.9rem;font-weight:560;line-height:1.4;color:var(--gold);margin:1rem 0 .25rem}
+.ledger h5+p{margin-top:0}
 .ledger>h4+.ledger-value{margin-top:.2em}
 .ledger-value{font-weight:470;line-height:1.07;letter-spacing:-.05em;font-size:clamp(1.7rem,2.65vw,5rem);margin:.6em 0 .18em;color:var(--gold)}
 .ledger p,.ledger small{color:#dedad3;font-size:.9rem;line-height:1.55;margin:.6em 0}
