@@ -1,0 +1,31 @@
+# Elevated.ca
+
+Static English and French website for commercial elevator maintenance, modernization, equipment and planning.
+
+## Recover the site
+
+Use Node.js 22 or newer. Run these commands in the repository root. No package installation is needed to build or preview.
+
+```sh
+node build.mjs --release
+node search-check.mjs --release
+node preview.mjs
+```
+
+Open [English](http://127.0.0.1:8974/) or [French](http://127.0.0.1:8974/fr/). The private preview writes to dist, blocks search indexing and disables submission. Stop the preview before running the browser suite.
+
+The ready-to-host copy is in release. Deploy its contents, including .htaccess, to the dedicated Elevated.ca document root on an Apache-compatible web host. Keep source, diagnostics, repository metadata and backups outside the public directory. Preserve the prior deployment and the mail records. Check the certificate for the apex and www, HTTPS redirects, translated error pages, robots.txt, sitemap.xml and both request forms before accepting a deployment. Restore a previous release from its Git commit if needed.
+
+## Editing
+
+- build.mjs generates both languages. catalogue.mjs, extended.mjs, directory.mjs, company.mjs, markets.mjs and answers.mjs supply content. Preserve existing public paths and language pairs.
+- assets/decisions.js and assets/commercial.js manage comparisons, capital planning and non-binding estimates in Canadian dollars. Keep all availability and schedule claims subject to confirmation.
+- assets/designer.js, room.js and ride.js in assets provide interactive cabin design and the ride. The site hosts its own Geist font, scripts and visual assets.
+- formspree.mjs holds the public submission endpoint. Match its address in whc.conf and the delivery checks if changing forms. Only the release build submits. The full request sends after review. The short contact form works without JavaScript. Incoming mail, access controls, retention and spam review are managed separately from this repository.
+
+## Verification
+
+For full regression checks install the pinned development dependencies with npm install, install Playwright WebKit and use Google Chrome on macOS. Run npm test with local ports 8974 and 8984 free. Form tests intercept submissions with synthetic responses. The second local server is for automated tests only. The scripts also check route coverage, metadata, both languages, accessibility, motion, estimates, request isolation and the 3D studio.
+
+The repository includes source and static output. It contains no hosting credentials, inbox history or account settings. Use the same Node version and calendar year to reproduce the copyright line exactly.
+
