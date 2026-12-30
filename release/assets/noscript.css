@@ -1,0 +1,11 @@
+/* Fallback navigation for browsers with scripting disabled. */
+.nojs .js{display:none!important}
+.nojs .facilities{grid-template-columns:1fr}
+@media(max-width:1040px){
+.nojs #burger{display:none}
+.nojs nav{display:flex;flex-wrap:wrap;gap:.5em;font-size:.85rem}
+.nojs nav .mobile-action{display:none}
+.nojs header{position:relative;flex-wrap:wrap;height:auto;padding-block:1rem;background:var(--coal)}
+.nojs nav{width:100%;order:2}
+.nojs .menu[open]{width:100%}
+}

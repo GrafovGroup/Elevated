@@ -1,6 +1,7 @@
 import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {checkPhotos} from './photo-check.mjs'
+import {checkDelivery} from './performance-check.mjs'
 import {cities,regions,briefs,displayCity} from './markets.mjs'
 const read=path=>readFileSync(path,'utf8')
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
@@ -120,6 +121,7 @@ for(const [url,links] of routes){
 assert.equal(locs.size,routes.size-4)
 assert.equal(headings.size,locs.size)
 checkPhotos(root)
+checkDelivery(root)
 for(const lang of ['en','fr']){
  const file=lang==='en'?'locations/':'fr/regions/'
  const hub=read(root+'/'+file+'index.html')

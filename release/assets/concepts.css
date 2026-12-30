@@ -125,7 +125,6 @@ header,.front[data-page] header{background:var(--coal)}
 .facilities [data-matches] a:hover{color:var(--gold)}
 .facilities [data-matches] a:hover .ic:first-child{transform:none}
 .facilities~#solutions{padding-top:clamp(3rem,4.2vw,8rem)}
-.nojs .facilities{grid-template-columns:1fr}
 .contracts{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.45rem 3vw;padding-top:2.35rem;border-top:1px solid #bcafa0;margin-top:3.25rem}
 .contracts h3{font-size:clamp(1.55rem,2.05vw,4rem);letter-spacing:-.032em;text-wrap:balance;line-height:1.17}
 .contracts .actions{gap:1.5rem 2.3vw}

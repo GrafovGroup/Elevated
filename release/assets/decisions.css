@@ -1,3 +1,6 @@
+/* Keep the notes below the fold while the editor restores the saved plan. */
+[data-editor]:empty{min-height:100vh;min-height:100svh}
+@media(scripting:none){[data-editor]:empty{min-height:0}}
 /* Commercial comparisons and owner resources */
 .decision-head{display:grid;grid-template-columns:1.28fr 1fr;position:relative;background:#161614;color:white;isolation:isolate}
 .decision-head>div:first-child{padding:3vw 0 3.4vw var(--pad)}
@@ -110,14 +113,6 @@
 .resources .career-links{align-items:start;gap:1.75rem 3rem}
 .career-links>div{display:grid;gap:.85rem}
 .resources .career-links h3{font-size:1.17rem;line-height:1.22;font-weight:540}
-.slice-4{background:#d6bba1}
-.plan-entry .under+.under{margin-top:.45rem}
-[data-attachment] p{max-height:22rem;overflow:auto}
-@media(min-width:1041px){
- .menu.work-menu>div{left:auto;right:-2em;min-width:21em}
- .menu.mega>div{max-width:61vw}
- .menu.mega>div a{white-space:normal}
-}
 @media(max-width:1120px){
  .d-split{gap:3vw;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
  .ledger,.kit-preview{padding:1.5rem}
@@ -201,7 +196,6 @@
 .decision input.decision-range{accent-color:#896334;border:0;padding:0;min-height:1.5rem;cursor:pointer;margin-top:0;background:none;width:100%}
 .cab-choices{display:flex;gap:.6em 1.25em;flex-wrap:wrap}
 .cab-choices p{width:100%;margin:0}
-.cab-compare{padding:1.5rem var(--pad)}
 @media(max-width:690px){
  .all-scopes thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  .all-scopes table,.all-scopes tbody{display:block}

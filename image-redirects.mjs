@@ -24,6 +24,9 @@ export function imageRedirects(root){
  <FilesMatch "\\.avif$">
   Header set Cache-Control "public, max-age=86400"
  </FilesMatch>
+ <FilesMatch "-[0-9a-f]{12}\\.(css|js)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+ </FilesMatch>
 </IfModule>
 `
 }

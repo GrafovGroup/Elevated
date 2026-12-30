@@ -49,3 +49,16 @@ footer .footbase{flex-wrap:wrap;gap:1.1em}
 
 picture.responsive{display:contents}
 picture.responsive>source{display:none}
+
+/* Navigation and service links shared with the commercial tools. */
+.work-menu>div a:nth-child(7){border-top:1px solid #ffffff36}
+footer .footmain>div:last-child a:not(.lang) .ic{display:none}
+.work-cta{margin:.7em 0 .7em 1.35em;color:var(--gold);vertical-align:middle}
+@media(max-width:1260px){.work-cta{display:flex;width:fit-content;margin:1em 0 0}}
+@media(max-width:1040px){.work-menu>div a{white-space:normal}}
+@media(max-width:620px){.work-cta{font-size:.95em}}
+@media(min-width:1041px){
+ .menu.work-menu>div{left:auto;right:-2em;min-width:21em}
+ .menu.mega>div{max-width:61vw}
+ .menu.mega>div a{white-space:normal}
+}

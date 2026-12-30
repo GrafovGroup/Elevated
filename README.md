@@ -38,6 +38,12 @@ The ready-to-host copy is in release. Deploy its contents, including .htaccess, 
 
 ## Verification
 
+The build groups local styles and scripts in performance.mjs. Filenames include the first twelve hexadecimal characters of the content's SHA-256 digest. Only those versioned CSS and JavaScript files receive a one-year immutable cache policy. Publish new assets before the HTML and keep previous versions accessible for visitors with open tabs. Preserve release/assets/.htaccess when deploying.
+
+The search check runs performance-check.mjs on the sitemap. It checks deferred scripts, the font preload, asset fingerprints and the compressed initial CSS and JavaScript sizes. Keep the renderer out of the initial load. Test the studio by scrolling to it, focusing its controls and opening a saved design in the request form.
+
+When measuring a release, compare cold visits with the same viewport, network profile, CPU settings and interaction. Use the mobile menu or the desktop products menu on each page, then check the commercial tools separately. Record lab results separately from real-visitor Core Web Vitals.
+
 For full regression checks install the pinned development dependencies with npm install, install Playwright WebKit and use Google Chrome on macOS. Run npm test with local ports 8974 and 8984 free. Form tests intercept submissions with synthetic responses. The second local server is for automated tests only. The scripts also check route coverage, metadata, both languages, accessibility, motion, estimates, request isolation and the 3D studio.
 
 The repository includes source and static output. It contains no hosting credentials, inbox history or account settings. Use the same Node version and calendar year to reproduce the copyright line exactly.

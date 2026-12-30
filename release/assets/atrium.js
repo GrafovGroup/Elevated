@@ -137,6 +137,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
  try{manualPause=sessionStorage.getItem('elevated.liftMotion')==='paused'}catch{}
  let paused=reduce.matches||manualPause
  function tick(now){
+   // The cars travel slowly. Avoid repainting the glass at high display refresh rates.
+   if(last&&now-last<32){frame=requestAnimationFrame(tick);return}
    if(last)time+=Math.min(80,now-last)/1000
    last=now
    render(time)

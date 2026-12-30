@@ -57,7 +57,7 @@ export function photoTag(id,fr,mode='hero'){
  const base='/assets/images/'+file
  const src=mode==='tile'?base+'-720.webp':base+'.webp'
  const attr=mode==='tile'?` srcset="${src} 720w, ${base}.webp ${width}w" sizes="(max-width:760px) min(92.3vw, 100vw - 32px), (max-width:1190px) 46vw, 31vw"`:''
- const loading=mode==='hero'?'fetchpriority="high"':'loading="lazy" decoding="async"'
+ const loading=mode==='hero'?'fetchpriority="high"':'loading="lazy" decoding="async" fetchpriority="low"'
  const intrinsic=mode==='tile'?size(file+'-720'):{width,height}
  const cls=mode==='fallback'?' class="cab-fallback"':''
  const img=`<img${cls} ${mode==='slide'?'data-slide-src':'src'}="${src}"${attr} width="${intrinsic.width}" height="${intrinsic.height}" alt="${escape(alt)}" ${loading}>`

@@ -343,3 +343,5 @@ body:has(#cab-large[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .ride-track span,.ride-panel button{transition:none}
 }
+
+.cab-compare{padding:1.5rem var(--pad)}

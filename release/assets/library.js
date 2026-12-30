@@ -47,7 +47,8 @@ const restore=()=>{
  update()
 }
 kit.addEventListener('input',update)
-addEventListener('pageshow',restore)
+restore()
+addEventListener('pageshow',e=>{if(e.persisted)restore()})
 save.onclick=()=>window.elevatedFile(tech?'shaft':'notice',tech?'svg':'txt',tech?view.innerHTML:view.textContent)
 })()
 

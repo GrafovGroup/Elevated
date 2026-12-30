@@ -14,7 +14,8 @@ import {networks} from './extended.mjs'
 import {picture,photoTag} from './pictures.mjs'
 import {imageRedirects} from './image-redirects.mjs'
 import {directory,groups,intake,specs} from './directory.mjs'
-import {config,makeStudio,designFields} from './studio.mjs'
+import {pageAssets} from './performance.mjs'
+import {makeStudio,designFields} from './studio.mjs'
 import {planner,checks} from './planner.mjs'
 import {mkdirSync,writeFileSync,cpSync} from 'node:fs'
 import {services} from './catalogue.mjs'
@@ -26,6 +27,7 @@ const root=mkdtempSync('.elevated-')
 cpSync('assets',root+'/assets',{recursive:true,filter:file=>!file.split('/').some(part=>part.startsWith('.'))})
 writeFileSync(root+'/assets/elevated-logo.svg',symbol().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#dcbc8f'))
 writeFileSync(root+'/assets/expand.svg',i('chev').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#805a28'))
+const assets=pageAssets(root)
 const pages = Object.fromEntries(services.map(s=>[s.id,s]))
 const commercialSlides=[
  ['atrium','passenger-elevators','Passenger elevators|Ascenseurs de passagers'],
@@ -176,17 +178,16 @@ const tool=workPages[id]
 const geo=companyPages[id]?{title:t(companyPages[id][0]),description:t(companyPages[id][1])}:local?locationInfo(id,t):tool?{title:t(tool[1]),description:t(tool[2])}:null
 const title=geo?.title??(id==='request'?t('Elevator service and quote requests|Demandes de service et de prix'):id?serviceName(pages[id],t):t('Commercial Elevator Supply & Service in Canada|Ascenseurs commerciaux et entretien au Canada'))
 const description=geo?.description??(pages[id]?t(pages[id].desc):id==='request'?t('Prepare an elevator service or project request. Review your equipment, location and contact details, then send your request or save a copy.|Préparez votre demande de service ou de projet. Vérifiez votre équipement, votre localité et vos coordonnées avant d’envoyer la demande ou d’en conserver une copie.'):t('Plan commercial elevator maintenance, repairs, modernization and installation in Canada. Compare passenger and freight elevators, escalators and accessibility lifts.|Planifiez l’entretien, la réparation, la modernisation et l’installation d’ascenseurs au Canada. Comparez monte-charges, escaliers mécaniques et plateformes.'))
+const content=!id?home:companyPages[id]?info({id,t,url,over,photo,i,live}):tool?work.render(id):local?locations({id,t,url,label,ask,over,photo,services}):id==='request'?request:detail(pages[id])
 let path=root+url(id)
 mkdirSync(path,{recursive:true})
 writeFileSync(path+'index.html',`<!doctype html>
 <html lang="${fr?'fr':'en'}-CA" class="nojs" data-layout="commercial" data-logo="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+${assets(id,content,fr)}
 ${searchHead({live,id,fr,t,url,title,description,image:picture(id,fr),service:pages[id]})}
-<link rel="stylesheet" href="/assets/areas.css">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/geist.woff2">
-${!id?'<script src="/assets/atrium.js" defer></script>':''}
-<script src="/assets/identity.js"></script><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/launch.css"><link rel="stylesheet" href="/assets/concepts.css"><link rel="stylesheet" href="/assets/emblem.css">${['','interiors','request'].includes(id)?`<link rel="stylesheet" href="/assets/studio.css"><script src="/assets/cabin.js" defer></script><script src="/assets/room.js" defer></script><script src="/assets/ride.js" defer></script><script src="/assets/look.js" defer></script><script src="/assets/designer.js" data-config="${config}" defer></script>`:''}<link rel="stylesheet" href="/assets/commercial.css"><link rel="stylesheet" href="/assets/decisions.css">${id==='request'?'<script src="/assets/vendor/formspree-ajax-1.1.5.js" defer></script><script src="/assets/delivery.js" defer></script>':''}<script src="/assets/site.js" defer></script>${tool||id==='request'||id==='monitoring'?'<script src="/assets/library.js" defer></script><script src="/assets/decisions.js" defer></script><script src="/assets/commercial.js" defer></script>':''}</head>
+</head>
 <body id="top" class="${id?'inner':'front'}">${header(id)}
-<main id="main">${!id?home:companyPages[id]?info({id,t,url,over,photo,i,live}):tool?work.render(id):local?locations({id,t,url,label,ask,over,photo,services}):id==='request'?request:detail(pages[id])}</main>${footer(id)}</body></html>`)
+<main id="main">${content}</main>${footer(id)}</body></html>`)
 }
 }
 writeFileSync(root+'/robots.txt',live?'User-agent: *\nAllow: /\nSitemap: https://elevated.ca/sitemap.xml\n':'User-agent: *\nDisallow: /\n')

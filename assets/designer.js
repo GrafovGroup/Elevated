@@ -1,6 +1,19 @@
 'use strict'
 const cabDesigner=(()=>{
  const {keys,presets}=JSON.parse(document.currentScript.dataset.config)
+ const rendererURL=document.currentScript.dataset.renderer
+ let renderer
+ function loadRenderer(){
+   if(typeof cabScene==='function')return Promise.resolve()
+   if(!renderer)renderer=new Promise((resolve,reject)=>{
+     const script=document.createElement('script')
+     script.src=rendererURL
+     script.onload=resolve
+     script.onerror=()=>{renderer=null;reject(Error('Renderer unavailable'))}
+     document.head.append(script)
+   })
+   return renderer
+ }
  const names=[...keys,'level']
  function preset(id){
    const values=presets[id]
@@ -44,6 +57,7 @@ const cabDesigner=(()=>{
        return
      }
      try{
+       await loadRenderer()
        if(!render)render=cabScene(canvas,()=>loadMaterials().then(imgs=>cabinRenderer(canvas,imgs)),stored)
        const paint=await render
        if(latest!==seq)return
@@ -200,6 +214,7 @@ const cabDesigner=(()=>{
    addEventListener('pageshow',restore)
    async function load(){
      try{
+       await loadRenderer()
        const flat=async()=>cabinRenderer(canvas,await loadMaterials())
        const scene=typeof cabScene==='function'?await cabScene(canvas,flat,read):{draw:await flat()}
        draw=scene.is3D?roomControls(root,canvas,scene,read,write,fr,render):scene.draw
@@ -211,10 +226,21 @@ const cabDesigner=(()=>{
      }
    }
    if('IntersectionObserver' in window){
+     // Keep the renderer and material atlas off the critical loading path.
+     // Keyboard navigation can reach the controls before the canvas is visible.
+     let started=false
+     const start=()=>{
+       if(started)return
+       started=true
+       observer.disconnect()
+       root.removeEventListener('focusin',start)
+       load()
+     }
      const observer=new IntersectionObserver(entries=>{
-       if(entries.some(e=>e.isIntersecting)){observer.disconnect();load()}
-     },{rootMargin:'350px'})
-     observer.observe(root)
+       if(entries.some(e=>e.isIntersecting))start()
+     })
+     observer.observe(canvas)
+     root.addEventListener('focusin',start)
      // Wait for the finish controls before fetching the three full texture sheets.
      const samples=new IntersectionObserver(entries=>{
        if(entries.some(e=>e.isIntersecting)){
