@@ -199,7 +199,6 @@ const cabDesigner=(()=>{
    restore()
    addEventListener('pageshow',restore)
    async function load(){
-     root.classList.add('in-view')
      try{
        const flat=async()=>cabinRenderer(canvas,await loadMaterials())
        const scene=typeof cabScene==='function'?await cabScene(canvas,flat,read):{draw:await flat()}
@@ -216,7 +215,18 @@ const cabDesigner=(()=>{
        if(entries.some(e=>e.isIntersecting)){observer.disconnect();load()}
      },{rootMargin:'350px'})
      observer.observe(root)
-   }else load()
+     // Wait for the finish controls before fetching the three full texture sheets.
+     const samples=new IntersectionObserver(entries=>{
+       if(entries.some(e=>e.isIntersecting)){
+         samples.disconnect()
+         root.classList.add('samples-near')
+       }
+     },{rootMargin:'160px'})
+     samples.observe(one('.cab-tabs'))
+   }else{
+     root.classList.add('samples-near')
+     load()
+   }
    return d=>toDraft(d,state)
  }
  return {registerForm,init}

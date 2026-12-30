@@ -33,16 +33,19 @@ footer .footbase{flex-wrap:wrap;gap:1.1em}
 
 .short-contact :is(select,input,textarea,label){min-width:0;max-width:100%;width:100%}
 .short-contact fieldset{min-inline-size:0}
-.front #studio:not(.in-view) .chip{background-image:none}
+#studio:not(.samples-near):not(:focus-within) .chip{background-image:none}
 /* Editorial images sit beside the relevant content without moving form fields. */
-.company-head>img,.request .story>img,.method img,.case-intro img,.missing-content img{height:auto;object-fit:cover;border-radius:.25rem}
-.company-head>img,.request .story>img,.method img{aspect-ratio:1.65;margin-top:1.5rem}
+.company-head img,.request .story>img,.method img,.case-intro img,.missing-content img{height:auto;object-fit:cover;border-radius:.25rem}
+.company-head img,.request .story>img,.method img{aspect-ratio:1.65;margin-top:1.5rem}
 .case-intro,.missing-content{display:grid;align-items:center;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5vw}
 .case-intro img,.missing-content img{aspect-ratio:1.68}
 .missing-content .actions{flex-wrap:wrap}
 @media(max-width:850px){
  .case-intro,.missing-content{grid-template-columns:minmax(0,1fr);gap:1.6rem}
- .company-head>img,.request .story>img,.method img,.case-intro img,.missing-content img{aspect-ratio:2.25;max-height:34vh}
+ .company-head img,.request .story>img,.method img,.case-intro img,.missing-content img{aspect-ratio:2.25;max-height:34vh}
  .request .story>img{max-height:10rem}
 }
 @media print{.method img,.request .story>img{display:none}}
+
+picture.responsive{display:contents}
+picture.responsive>source{display:none}

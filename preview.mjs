@@ -4,7 +4,7 @@ import {requestEndpoint} from './formspree.mjs'
 import {imageMoves} from './image-redirects.mjs'
 import http from 'node:http'
 import {readFile} from 'node:fs/promises'
-const types={txt:'text/plain; charset=utf-8',html:'text/html; charset=utf-8',xml:'application/xml; charset=utf-8',woff2:'font/woff2',css:'text/css',js:'text/javascript',webp:'image/webp',svg:'image/svg+xml'}
+const types={txt:'text/plain; charset=utf-8',html:'text/html; charset=utf-8',xml:'application/xml; charset=utf-8',woff2:'font/woff2',css:'text/css',js:'text/javascript',webp:'image/webp',avif:'image/avif',svg:'image/svg+xml'}
 const port=Number(process.env.PORT||8974)
 const host='127.0.0.1'
 http.createServer(async(req,res)=>{

@@ -19,12 +19,13 @@ export function checkPhotos(root){
  const pages=readdirSync(root,{recursive:true}).filter(p=>/(^|\/)(index|404)\.html$/.test(p))
  for(const path of pages){
    const html=readFileSync(root+'/'+path,'utf8')
-   const tags=html.match(/<img\b[^>]*>/gi)||[]
+   const tags=[...html.matchAll(/((?:<source\b[^>]*>)*)<img\b[^>]*>/gi)]
    const lang=path.startsWith('fr/')?'fr':'en'
-   const photos=tags.filter(tag=>attr(tag,'id')!=='poster')
+   const photos=tags.map(([element,sourcesHTML])=>element.slice(sourcesHTML.length)).filter(tag=>attr(tag,'id')!=='poster')
    assert.equal(tags.length-photos.length,Number(/^(fr\/)?advertising\/index\.html$/.test(path)),path+' ad preview')
    assert.ok(photos.length,path+' missing photo')
-   for(const tag of tags){
+   for(const [element,sourcesHTML] of tags){
+     const tag=element.slice(sourcesHTML.length)
      const alt=attr(tag,'alt')?.trim()
      assert.ok(alt&&!alt.includes('undefined')&&!alt.includes('|'),path+' missing localized alt text')
      const key=normalize(alt)
@@ -45,13 +46,27 @@ export function checkPhotos(root){
      }
      assert.equal(locales.get(src.replace(/-720\.webp$/,'.webp')),lang,path+' incorrect photo locale')
      const variants=new Set([src])
+     for(const source of sourcesHTML.match(/<source\b[^>]*>/gi)||[]){
+       const variant=attr(source,'srcset')
+       assert.equal(attr(source,'type'),'image/avif')
+       assert.match(variant,/^\/assets\/images\/(?:pages\/)?[a-z0-9-]+-\d+\.avif$/)
+       if(!attr(source,'media'))assert.ok(variant.endsWith('-'+attr(tag,'width')+'.avif'),path+' default resolution')
+       else assert.match(attr(source,'media'),/max-resolution/)
+       assert.ok(!variants.has(variant),path+' repeated source')
+       variants.add(variant)
+     }
      for(const option of (attr(tag,'srcset')||'').split(',').filter(Boolean))variants.add(option.trim().split(' ')[0])
      for(const variant of variants){
        assert.ok(!imageMoves.has(variant),path+' links to a retired image '+variant)
-       assert.equal(variant.replace(/-720\.webp$/,'.webp'),src.replace(/-720\.webp$/,'.webp'),path+' inconsistent responsive photograph')
+       assert.equal(variant.replace(/(?:-720\.webp|-\d+\.avif)$/,'.webp'),src.replace(/-720\.webp$/,'.webp'),path+' inconsistent responsive photograph')
        assert.ok(!sources.has(variant),path+' repeats '+variant+' on '+sources.get(variant))
        const data=readFileSync(root+variant)
-       assert.equal(data.toString('ascii',8,12),'WEBP',variant)
+       if(variant.endsWith('.avif')){
+         assert.equal(data.toString('ascii',4,12),'ftypavif',variant)
+         const header=data.indexOf('ispe')
+         assert.ok(header>0&&data.readUInt32BE(header+8)===Number(variant.match(/-(\d+)\.avif$/)[1]),variant+' width')
+         assert.ok(data.length<readFileSync(root+src).length,variant+' exceeds fallback size')
+       }else assert.equal(data.toString('ascii',8,12),'WEBP',variant)
        const digest=createHash('sha256').update(data).digest('hex')
        assert.ok(!digests.has(digest),path+' duplicates the contents of '+digests.get(digest))
        sources.set(variant,path)
@@ -72,5 +87,7 @@ export function checkPhotos(root){
    assert.equal(graph.find(n=>n['@type']==='Organization')?.logo,'https://elevated.ca'+icon,path+' mismatched logo')
    for(const node of graph.filter(n=>n['@id'].endsWith('#page')||n['@type']==='Service'))assert.equal(node.image,primary,path+' mismatched structured image')
  }
- console.log('Verified',count,'distinct photographs on',pages.length,'pages including error pages')
+ const responsive=readdirSync(root+'/assets/images',{recursive:true}).filter(p=>p.endsWith('.avif'))
+ for(const file of responsive)assert.ok(sources.has('/assets/images/'+file),'Unused AVIF '+file)
+ console.log('Verified',count,'distinct photographs and',responsive.length,'responsive AVIFs on',pages.length,'pages including error pages')
 }

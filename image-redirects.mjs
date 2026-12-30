@@ -16,5 +16,14 @@ export function imageRedirects(root){
    if(existsSync(root+from)||!existsSync(root+to))throw Error('Invalid image move '+from+' to '+to)
    rules+='Redirect 301 '+from+' https://elevated.ca'+to+'\n'
  }
- return rules
+ return rules+`
+<IfModule mod_mime.c>
+ AddType image/avif .avif
+</IfModule>
+<IfModule mod_headers.c>
+ <FilesMatch "\\.avif$">
+  Header set Cache-Control "public, max-age=86400"
+ </FilesMatch>
+</IfModule>
+`
 }

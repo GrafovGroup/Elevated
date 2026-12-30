@@ -171,3 +171,12 @@ Redirect 301 /assets/images/upper.webp https://elevated.ca/assets/images/elevato
 Redirect 301 /assets/images/walkway.webp https://elevated.ca/assets/images/pages/airport-moving-walkway.webp
 Redirect 301 /assets/images/yorkville.webp https://elevated.ca/assets/images/elevator-cab-yorkville.webp
 Redirect 301 /assets/mark-1.svg https://elevated.ca/assets/elevated-logo.svg
+
+<IfModule mod_mime.c>
+ AddType image/avif .avif
+</IfModule>
+<IfModule mod_headers.c>
+ <FilesMatch "\.avif$">
+  Header set Cache-Control "public, max-age=86400"
+ </FilesMatch>
+</IfModule>
