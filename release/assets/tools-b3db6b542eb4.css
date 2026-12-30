@@ -115,7 +115,7 @@
 .facility-work .work-local{margin-top:1.05em}
 .site-row{border:0;border-top:1px solid #b8b3a9;margin:0;padding:1.1rem 0 1.6rem;min-width:0}
 .site-row legend{padding:0 .85rem 0 0;color:var(--accent);font-weight:550}
-.site-fields{display:grid;grid-template-columns:1.2fr 1.4fr .7fr 2fr 1fr auto;align-items:end;gap:.95rem}
+.site-fields{display:grid;grid-template-columns:1.2fr minmax(17rem,1.4fr) .7fr 2fr minmax(10rem,1fr) auto;align-items:end;gap:.95rem}
 .site-fields label,.site-fields input{min-width:0;max-width:100%}
 .site-fields button{display:grid;place-items:center;height:3.1rem;width:2.6rem}
 .site-fields button:disabled{opacity:.2;cursor:default}
@@ -202,8 +202,7 @@
  .report-stats strong{font-size:1.44rem}
  [data-log] table{font-size:.84rem}
  .work-pair{grid-template-columns:minmax(0,1fr)}
- .site-fields{gap:.85rem}
- .site-fields label:nth-child(1),.site-fields label:nth-child(4),.site-fields label:nth-child(5){grid-column:1/-1}
+ .site-fields{grid-template-columns:minmax(0,1fr);gap:.85rem}
  .site-fields button{width:2em;height:2em;position:absolute;right:0;top:-2.1rem;background:var(--paper)}
  .site-row{position:relative}
  .work-foot .actions{gap:1.25em}
@@ -227,7 +226,6 @@
  .sw-select>div{gap:.13rem}
 }
 @media(max-width:370px){
- .site-fields{grid-template-columns:minmax(0,1fr)}
  .dial>div>label{flex-basis:100%}
  .budget-panels>div{padding:1rem}
  .sw-select span{font-size:.77rem}

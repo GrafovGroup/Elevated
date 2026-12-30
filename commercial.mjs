@@ -25,7 +25,12 @@ export const tools={
 export const ids=Object.keys(tools)
 export function commercial({t,url,over,ask,photo,relatedLinks}){
  const link=(key,name=null,cls='under')=>`<a href="${url(key)}" class="${cls}">${t(name||tools[key][0])} ${i('ne')}</a>`
- const toolsMenu=ids.map(id=>`<a href="${url(id)}">${i(tools[id][4])}${t(tools[id][0])}</a>`).join('')+`<a href="${url('monitoring')}#report">${i('tool')}${t('Monitoring report|Rapport de suivi')}</a>`
+ const toolLinks=(keys,icons=false)=>keys.map(id=>`<a href="${url(id)}">${icons?i(tools[id][4]):''}${t(tools[id][0])}</a>`).join('')
+ const monitoringLink=icons=>`<a href="${url('monitoring')}#report">${icons?i('tool'):''}${t('Monitoring report|Rapport de suivi')}</a>`
+ const toolsMenu=toolLinks(ids,true)+monitoringLink(true)
+ const planning=['compare-contracts','maintenance-cost','switch','national-contracts','repair-or-modernize','capital-plan','property-managers','design-resources']
+ const planningLinksMenu=toolLinks(planning)
+ const industryLinksMenu=toolLinks(ids.filter(id=>!planning.includes(id)))+monitoringLink(false)
  const shortcuts=`<section class="plan-entry" id="planning">
  <div>${over(t('Commercial planning|Planification commerciale'))}<h2>${t('Plan your next move.|Planifiez la suite.')}</h2></div>
  ${[['compare-contracts','maintenance-cost','national-contracts','Maintenance contracts|Contrats d’entretien','Compare coverage & costs|Comparer les contrats et les coûts','Plan a national contract|Planifier un contrat national'],['repair-or-modernize','capital-plan','modernization','Modernization|Modernisation','Repair or modernize?|Réparer ou moderniser?','Explore upgrades|Voir les travaux']].map(([key,service,more,label,cta,secondary])=>`<div><a class="plan-lead" href="${url(key)}"><span>${t(label)}</span><strong>${t(cta)} ${i('ne')}</strong></a>${link(service)}${link(more,secondary)}</div>`).join('')}
@@ -148,5 +153,5 @@ export function commercial({t,url,over,ask,photo,relatedLinks}){
  const detailCta=id=>id==='monitoring'?`<a class="under work-cta" href="#report">${t('View a sample report|Voir un exemple de rapport')} ${i('down')}</a>`:(detailLinks[id]||[]).map(([k,s])=>link(k,s,'under work-cta')).join('')
  const render=id=>(additions[id]?decisionPage(id,{t,url,over,ask,photo,link,crumb}):id==='national-contracts'?contract():id==='design-resources'?resources():id==='case-studies'?studies():calc(id==='capital-plan'))+cross(id)
  const attachment=id=>['maintenance','modernization','consulting','monitoring','elevator-replacement','quoted-repairs'].includes(id)?`<div hidden data-attachment="${id}"><h3>${t('Planning brief|Fiche de planification')}</h3><p tabindex="0"></p><div class="actions"><a class="under" data-edit-brief>${t('Edit plan|Modifier le plan')} ${i('ne')}</a><a class="under" hidden href="${url('national-contracts')}#buildings" data-edit-sites>${t('Edit buildings|Modifier les immeubles')}</a><button type="button" data-unlink>${t('Remove|Retirer')}</button></div></div>`:''
- return {render,toolsMenu,shortcuts,cross,report,detailCta,attachment}
+ return {render,toolsMenu,planningLinksMenu,industryLinksMenu,shortcuts,cross,report,detailCta,attachment}
 }

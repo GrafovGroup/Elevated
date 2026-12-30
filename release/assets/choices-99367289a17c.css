@@ -35,6 +35,7 @@
 .d-fields,.match{align-items:end}
 .d-edit label,.library-kit label,.fleet label{font-size:.86rem;min-width:0}
 .decision :is(select,input),.library-kit input{background-color:#fff;font-variant-numeric:tabular-nums;min-height:2.8rem;padding-block:.66rem;border-color:#aca89e}
+.decision .d-fields:has([type=date]) input{min-height:3.25rem}
 .decision input:invalid{border-color:#ab3016}
 .portfolio-tools>div{display:flex;align-items:start;flex-direction:column;justify-content:end;gap:.5em}
 .portfolio-tools .under{padding:.2em 0}
@@ -104,7 +105,10 @@
 .kit-preview{white-space:pre-wrap;overflow-wrap:anywhere}
 .kit-preview svg{width:100%}
 .resources{background:#ede9e1}
-.resources article,.resource-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:4vw;border-top:1px solid #bdb5a6;padding:2em 0;align-items:start}
+.resources article,.resource-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.8fr);gap:4vw;border-top:1px solid #bdb5a6;padding:2em 0;align-items:start}
+@media(min-width:901px){
+ .resource-title,.resource-title~article{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 4rem}
+}
 .resource-title,.resources article:first-child{border:none;padding-top:0}
 .resources h3{font-size:1.46rem}
 .resources p{margin:0}
@@ -164,8 +168,10 @@
  .decision-finish .actions{gap:.8em 1.5em}
  .portfolio-tools,.d-fields:has([type=date]){grid-template-columns:1fr}
 }
-@media(max-width:385px){
+@media(max-width:440px){
  .d-fields{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:385px){
  .match{gap:.7rem .55rem}
  .match select{font-size:1rem}
 }

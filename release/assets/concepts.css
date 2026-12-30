@@ -37,18 +37,24 @@ header,.front[data-page] header{background:var(--coal)}
 .find-row :focus-within{border-color:var(--accent)}
 .find-row [role=status]{color:#655f56;font-size:.91em;font-variant-numeric:tabular-nums}
 .directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5vw}
+/* Share heading and content rows without imposing a fixed line count on translations. */
+@supports(grid-template-rows:subgrid){
+ @media(min-width:631px){
+  .area-group,.market-grid article,.family,.industry a{display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0;align-items:start}
+  .market-grid article{justify-items:start}
+  .market-grid .under{margin-top:0}
+ }
+}
 .family h3{padding:1.16em 0 1em;font-size:1.14em;letter-spacing:-.026em;line-height:1.35;font-weight:590}
 .family-topic h4{margin:0 0 .72rem;color:#775225;font-size:.84rem;font-weight:580;line-height:1.4;letter-spacing:.015em}
 .family-topic+.family-topic{margin-top:1.45rem}
-.family a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.74em;border-top:1px solid var(--line);padding:1em 0;min-height:4.5em;font-size:.97em;letter-spacing:-.012em;line-height:1.36}
+.family a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.74em;border-top:1px solid var(--line);padding:.8em 0;min-height:4.5em;font-size:.97em;letter-spacing:-.012em;line-height:1.36}
 .family a:hover,[data-empty] .under:hover{color:var(--accent)}
 .family a .ic:first-child{width:1.48em;height:1.48em;stroke-width:1.4}
 .family a .ne{width:1em;height:1em;color:#84643e}
 .family a:hover .ne,.shortcuts a:hover .ne,[data-matches] a:hover .ic,.portal-links a:hover .ic{transform:translateX(2px)}
 [data-empty]>*{margin-left:.8em}
 [data-project]{display:grid;gap:1.25em;padding:1.25em 0;border-block:1px solid var(--line)}
-.related{flex-wrap:wrap}
-.related a{max-width:23em}
 .building-finder{display:grid;grid-template-columns:minmax(215px,1fr) 3fr;gap:3.2vw;padding:2.1em var(--pad);align-items:center;background:#eeebe5}
 .building-finder label{font-size:.9em}
 .building-finder select{margin-top:.42em;padding:.65em}
@@ -111,7 +117,7 @@ header,.front[data-page] header{background:var(--coal)}
 .commercial .intro .actions{margin-top:1.8rem}
 .commercial .outline{gap:1.15em}
 .commercial .slidebar{bottom:1.85rem}
-.facilities{display:grid;grid-template-columns:minmax(14rem,1fr) 3fr;gap:2.6vw;align-items:center;padding:1.65rem var(--pad);background:#181715;color:white;border-top:1px solid #ffffff29}
+.facilities{display:grid;grid-template-columns:minmax(18rem,1fr) 3fr;gap:2.6vw;align-items:center;padding:1.65rem var(--pad);background:#181715;color:white;border-top:1px solid #ffffff29}
 .facilities label{position:relative;min-width:0}
 .facilities label span{display:block;color:var(--gold);text-transform:uppercase;font-size:.77em;letter-spacing:.15em;font-weight:580}
 .facilities select{appearance:none;border:1px solid #ffffff59;border-radius:.25rem;cursor:pointer;margin-top:.55rem;padding:.78em 2.4em .78em 1em;font-weight:460;background:#242320;color:#fff;line-height:1.3;text-overflow:ellipsis}

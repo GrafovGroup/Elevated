@@ -59,7 +59,7 @@ export function directory({t,over,url,label,pages,ask,tile}){
      if(topics[id])sections.push({title:topics[id],links:[]})
      sections.at(-1).links.push(`<a data-group="${pages[id].group||'cb'}" data-keywords="${keywords(pages[id])}" href="${url(id)}">${i(pages[id].icon)}<span>${label(id)}</span>${i('ne')}</a>`)
    }
-   return `<div class="family">${tile(image)}<h3>${t(name)}</h3>${sections.map(({title,links})=>`<div class="family-topic"><h4>${t(title)}</h4>${links.join('')}</div>`).join('')}</div>`
+   return `<div class="family">${tile(image)}<h3>${t(name)}</h3><div>${sections.map(({title,links})=>`<div class="family-topic"><h4>${t(title)}</h4>${links.join('')}</div>`).join('')}</div></div>`
  }
  const filters=[['','All solutions|Tout'],['c','Commercial|Commercial'],['b','Residential|Résidentiel'],['a','Accessibility|Accessibilité']]
  return `<section id="solutions" class="block">

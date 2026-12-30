@@ -60,7 +60,8 @@ async function allRoutes(browser){
         registry.set(key,path)
       }
     }
-    assert.equal(await p.locator('footer').getByRole('navigation',{name:/\S/}).count(),3,path+' footer groups')
+    const footerMenus=p.locator('footer').getByRole('navigation',{name:/\S/})
+    assert.deepEqual(await footerMenus.evaluateAll(menus=>menus.map(menu=>menu.querySelectorAll('a').length)),[5,6,8,8],path+' footer links by group')
   }
   assert.equal(check[1],'https://elevated.ca'+path)
   assert.equal(await p.locator('head link[rel=canonical]').count(),1,path)
@@ -89,6 +90,25 @@ async function allRoutes(browser){
       if(box('nav').height>box('header').height+1)a.push('nav height')
       if(box('nav').width&&(box('nav').right>=box('.tools').left||box('.logo').right>=box('nav').left))a.push('nav overlap')
       if(document.querySelector('.hero')&&box('.actions').bottom>box('.slidebar').top)a.push('hero overlap')
+      const gutter=box('header .logo').left
+      if(innerWidth<=920&&document.querySelector('#studio')&&Math.abs(box('.studio-intro').left-gutter)>1)a.push('designer gutter')
+      const dates=document.querySelector('.d-fields:has([type=date])')
+      if(dates&&new Set(Array.from(dates.querySelectorAll('input'),field=>field.offsetHeight)).size>1)a.push('date and text input heights')
+      for(const el of document.querySelectorAll('.footmain,.footbase,.story>.crumb,.service-actions,.related>#related-title,.directory,.market-grid,.area-groups,.resource-title')){
+        if(el.clientWidth&&Math.abs(el.getBoundingClientRect().left-gutter)>1)a.push('gutter '+el.className)
+      }
+      // Columns sharing a row must stay aligned when translated labels wrap.
+      for(const [cards,content] of [['.footmain>[role]','a'],['.market-grid article','p,.under'],['.area-group','summary'],['.family','.family-topic:first-child a:first-of-type'],['.industry a','p']]){
+        const rows=new Map()
+        for(const card of document.querySelectorAll(cards)){
+          const {top,width}=card.getBoundingClientRect()
+          if(!width)continue
+          const items=Array.from(card.querySelectorAll(content),el=>el.getBoundingClientRect().top)
+          const previous=rows.get(top)
+          if(previous&&items.some((y,i)=>i<previous.length&&Math.abs(y-previous[i])>1))a.push('uneven '+cards)
+          if(!previous||items.length>previous.length)rows.set(top,items)
+        }
+      }
       return a
     })
     if(issues.length)errors.push([path,width,...issues])

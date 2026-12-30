@@ -92,9 +92,9 @@
 }
 @media(max-width:920px){
  #studio{grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:2.8rem var(--pad);gap:1.2rem}
- .studio-intro,.cab-editor,.cab-stage{grid-column:1;grid-row:auto;width:100%;max-width:620px;justify-self:center}
+ .studio-intro,.cab-editor,.cab-stage{grid-column:1;grid-row:auto;min-width:0}
  .studio-intro p{margin:.65rem 0 0;font-size:.94rem}
- .cab-art{max-width:55svh;margin:auto}
+ .cab-art{max-width:min(55svh,100%);margin:auto}
  .cab-tabs{margin-top:.85em}
  .choice-panel{min-height:10.5em;padding-top:1.3em}
  .chip{height:4rem}
@@ -106,7 +106,6 @@
  .studio-intro h2{font-size:clamp(1.72em,8vw,2.15em)}
  .studio-intro .over{margin-bottom:.8em}
  .studio-intro p{display:none}
- .cab-art{max-width:46svh}
  .cab-tabs{margin-top:.45em}
  .cab-tabs button{font-size:clamp(.69rem,3.04vw,.82rem);padding-block:.9em}
  .cab-tabs .ic{width:1.68em;height:1.68em}
@@ -141,8 +140,7 @@
 #review #quoted-cab{max-width:22rem;margin:0 0 1.4rem;position:static}
 @media(max-width:580px){
  .cab-config:has(#quoted-cab:not([hidden])){grid-template-columns:minmax(0,1fr);gap:1em}
- .cab-config:has(#quoted-cab:not([hidden])) .cab-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
- .cab-fields select{padding-inline:.36em}
+ .cab-config:has(#quoted-cab:not([hidden])) .cab-fields{grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr))}
  #quoted-cab{position:static;width:min(100%,16rem);margin:auto}
 }
 
@@ -171,7 +169,9 @@
 .cab-zoom button+button{border-top:1px solid #ffffff60}
 .cab-zoom button:disabled{color:#cdc9bf;cursor:default}
 .cab-views{display:flex;align-items:stretch;gap:.1rem;justify-content:space-between;padding:.28rem;border:1px solid var(--line);border-radius:.55rem;margin-top:.72rem;background:#f1efe9}
-.cab-views button{display:grid;place-items:center;font-size:.83rem;letter-spacing:-.015em;color:#423e38;min-height:max(40px,2.65rem);border-radius:.32rem;line-height:1.2;padding:.38em;min-width:2.42rem}
+/* Reserve the camera bar while the renderer loads. Keep inactive controls out of focus. */
+html:not(.nojs) .cab-art:not([hidden]):has(.markers[hidden])+.cab-views[hidden]{display:flex!important;visibility:hidden}
+.cab-views button{display:grid;place-items:center;font-size:.83rem;letter-spacing:-.015em;color:#423e38;min-height:max(40px,2.65rem);border-radius:.32rem;line-height:1.2;padding:.38em;min-width:2.42rem;transition:none}
 .cab-views [data-pose]{flex:1}
 .cab-views button:hover{background:#e1d9cf;color:#100e09}
 .cab-views button[aria-pressed=true]{background:#171512;color:white}
