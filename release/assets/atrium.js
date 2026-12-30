@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
    lift(817,91,217,389,498,421*travel(t+2.7,15.7,1.7))
    lift(1080,458,200,377,30,-390*travel(t+3.1,12.8,1.35))
  }
- const secondAtrium=photo.getAttribute('src').endsWith('/fr-homepage.webp')
+ const secondAtrium=document.documentElement.lang.startsWith('fr')
  function render(t){
    ctx.clearRect(752,0,544,1024)
    if(secondAtrium)return montreal(t)

@@ -51,14 +51,14 @@
 .samples [aria-pressed=true] .ic{opacity:1}
 .samples button:hover .chip,.samples [aria-pressed=true] .chip{outline:1px solid #8d877d;outline-offset:3px}
 .samples [aria-pressed=true] .chip{outline:2px solid #1c1a15}
-[data-sample=walnut] .chip{background-image:url(images/yorkville.webp);background-position:37% 40%;background-size:360%}
-[data-sample=oak] .chip,[data-sample=smoke] .chip{background-image:url(images/pacific.webp);background-position:48% 40%;background-size:325%}
+[data-sample=walnut] .chip{background-image:url(images/elevator-cab-yorkville.webp);background-position:37% 40%;background-size:360%}
+[data-sample=oak] .chip,[data-sample=smoke] .chip{background-image:url(images/elevator-cab-pacific.webp);background-position:48% 40%;background-size:325%}
 [data-sample=smoke] .chip{filter:grayscale(.45) brightness(.56) contrast(1.4)}
-[data-sample=marble] .chip{background-image:url(images/metropolitan.webp);background-position:64% 41%;background-size:290%}
+[data-sample=marble] .chip{background-image:url(images/elevator-cab-metropolitan.webp);background-position:64% 41%;background-size:290%}
 [data-sample=stone] .chip,[data-sample=terrazzo] .chip,[data-sample=slate] .chip{background-size:375%;background-position:50% 100%}
-[data-sample=stone] .chip,[data-sample=perimeter] .chip{background-image:url(images/yorkville.webp)}
-[data-sample=terrazzo] .chip,[data-sample=panel] .chip{background-image:url(images/pacific.webp)}
-[data-sample=slate] .chip,[data-sample=linear] .chip{background-image:url(images/metropolitan.webp)}
+[data-sample=stone] .chip,[data-sample=perimeter] .chip{background-image:url(images/elevator-cab-yorkville.webp)}
+[data-sample=terrazzo] .chip,[data-sample=panel] .chip{background-image:url(images/elevator-cab-pacific.webp)}
+[data-sample=slate] .chip,[data-sample=linear] .chip{background-image:url(images/elevator-cab-metropolitan.webp)}
 [data-part=ceiling] .chip{background-size:100% 490%;background-position:center top}
 [data-sample=warm] .chip{background:radial-gradient(ellipse at 50% 0,#fffcf0,#ffddaa 40%,#d89454)}
 [data-sample=neutral] .chip{background:radial-gradient(ellipse at 50% 0,white,#fffef6 40%,#c2bdb6)}

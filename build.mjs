@@ -12,6 +12,7 @@ import {guide} from './guide.mjs'
 import {symbol,allBrands,fronts} from './concepts.mjs'
 import {networks} from './extended.mjs'
 import {picture,photoTag} from './pictures.mjs'
+import {imageRedirects} from './image-redirects.mjs'
 import {directory,groups,intake,specs} from './directory.mjs'
 import {config,makeStudio,designFields} from './studio.mjs'
 import {planner,checks} from './planner.mjs'
@@ -23,7 +24,7 @@ const live=process.argv.includes('--release')
 const dest=live?'release':'dist'
 const root=mkdtempSync('.elevated-')
 cpSync('assets',root+'/assets',{recursive:true,filter:file=>!file.split('/').some(part=>part.startsWith('.'))})
-writeFileSync(root+'/assets/mark-1.svg',symbol().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#dcbc8f'))
+writeFileSync(root+'/assets/elevated-logo.svg',symbol().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#dcbc8f'))
 writeFileSync(root+'/assets/expand.svg',i('chev').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#805a28'))
 const pages = Object.fromEntries(services.map(s=>[s.id,s]))
 const commercialSlides=[
@@ -191,6 +192,7 @@ ${!id?'<script src="/assets/atrium.js" defer></script>':''}
 writeFileSync(root+'/robots.txt',live?'User-agent: *\nAllow: /\nSitemap: https://elevated.ca/sitemap.xml\n':'User-agent: *\nDisallow: /\n')
 if(live){
  writeFileSync(root+'/.htaccess',readFileSync('whc.conf'))
+ writeFileSync(root+'/assets/.htaccess',imageRedirects(root))
  // WHC's web server resolves ErrorDocument by directory.
  writeFileSync(root+'/fr/.htaccess','ErrorDocument 404 /fr/404.html\n')
 }

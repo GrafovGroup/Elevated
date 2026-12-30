@@ -19,6 +19,7 @@ The ready-to-host copy is in release. Deploy its contents, including .htaccess, 
 ## Editing
 
 - Assign each page and secondary editorial image its own photograph in photography.mjs. Keys combine the locale and shared route ID. The page photo supplies its localized description and search previews. A tile also needs its 720px rendition. Run search-check.mjs to check full-size photos, responsive variants, deferred slides, error pages and social metadata. Keep studio textures and interface icons separate.
+- Choose a short filename that describes the subject in the page language. Use lowercase letters and hyphens, with the same base name for a tile and its -720.webp version. When replacing a published path, record it in image-redirects.json relative to assets/ and point all previous names directly to the final file. Deploy the images before the HTML and include release/assets/.htaccess to preserve old links. Test the old URLs for one permanent redirect and the new URLs for a direct 200 response.
 
 - build.mjs generates both languages. catalogue.mjs, extended.mjs, directory.mjs, company.mjs, markets.mjs and answers.mjs supply content. Preserve existing public paths and language pairs.
 - descriptions.mjs supplies shorter English and French search descriptions when needed. Each language falls back to its page introduction. The search check enforces 25–160 characters on sitemap pages and checks consistency with Open Graph and structured data.

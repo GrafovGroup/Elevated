@@ -35,7 +35,7 @@ export function searchHead({live,id,fr,t,url,title,description:summary,image,ser
  const name=(titles[id]?.[locale]??title)+' — Elevated'
  const photo=absolute('/assets/images/'+image.file+'.webp')
  const nodes=[
-  {'@type':'Organization','@id':provider,name:'Elevated',url:origin+'/',logo:origin+'/assets/mark-1.svg'},
+  {'@type':'Organization','@id':provider,name:'Elevated',url:origin+'/',logo:origin+'/assets/elevated-logo.svg'},
   {'@type':'WebSite','@id':site,url:origin+'/',name:'Elevated',inLanguage:['en-CA','fr-CA'],publisher:{'@id':provider}}
  ]
  const web={'@type':id==='request'?'ContactPage':id==='locations'?'CollectionPage':'WebPage','@id':page+'#page',url:page,name,inLanguage:lang,description,image:photo,isPartOf:{'@id':site}}
@@ -54,7 +54,7 @@ export function searchHead({live,id,fr,t,url,title,description:summary,image,ser
  const graph=JSON.stringify({'@context':'https://schema.org','@graph':nodes}).replaceAll('<','\\u003c')
  return `<title>${escape(name)}</title><meta name="description" content="${escape(description)}">
  <meta name="robots" content="${live&&candidate(id)?'index,follow':'noindex,nofollow'}"><meta name="theme-color" content="#10100f">
- <link rel="icon" type="image/svg+xml" href="/assets/mark-1.svg"><link rel="canonical" href="${page}">
+ <link rel="icon" type="image/svg+xml" href="/assets/elevated-logo.svg"><link rel="canonical" href="${page}">
  ${['en','fr'].map(l=>`<link rel="alternate" hreflang="${l}-CA" href="${absolute(url(id,(l==='fr')!==fr))}">`).join('')}
  <meta property="og:type" content="website"><meta property="og:site_name" content="Elevated">
  <meta property="og:locale" content="${fr?'fr_CA':'en_CA'}"><meta property="og:locale:alternate" content="${fr?'en_CA':'fr_CA'}">

@@ -24,7 +24,7 @@ const cabDesigner=(()=>{
    const images={}
    await Promise.all(Object.keys(presets).map(async id=>{
      const im=new Image()
-     im.src='/assets/images/'+id+'.webp'
+     im.src='/assets/images/elevator-cab-'+id+'.webp'
      await im.decode()
      images[id]=im
    }))

@@ -158,7 +158,7 @@ async function journey(browser,width,fr){
  await p.waitForURL('**/request/')
  await check('[name=jobs]','2')
  await p.goto(base+'advertising/')
- await p.setInputFiles('#art','assets/images/pacific.webp')
+ await p.setInputFiles('#art','assets/images/elevator-cab-pacific.webp')
  await p.waitForSelector('#poster:visible')
  assert.equal(await p.getByRole('img',{name:fr?/Aperçu de votre publicité/:/Preview of your ad/}).count(),1)
  await click('#reset-ad')

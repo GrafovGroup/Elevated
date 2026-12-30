@@ -428,7 +428,7 @@ const cabRoom=(()=>{
      if(ready)return
      const rooms=await Promise.all(['lower','upper'].map(async name=>{
        const img=new Image()
-       img.src='/assets/images/'+name+'.webp'
+       img.src='/assets/images/elevator-ride-'+name+'-floors.webp'
        await img.decode()
        return img
      }))
@@ -458,7 +458,7 @@ const cabRoom=(()=>{
  async function load(canvas){
    if(!atlas){
      atlas=new Image()
-     atlas.src='/assets/images/materials.webp'
+     atlas.src='/assets/images/elevator-cab-materials.webp'
    }
    await atlas.decode()
    return create(canvas,atlas)
