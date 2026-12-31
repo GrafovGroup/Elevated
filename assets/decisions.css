@@ -5,8 +5,8 @@
 .decision-head{display:grid;grid-template-columns:1.28fr 1fr;position:relative;background:#161614;color:white;isolation:isolate}
 .decision-head>div:first-child{padding:3vw 0 3.4vw var(--pad)}
 .decision-head>div+div{position:absolute;inset:0 0 0 48%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 55%)}
-.decision-head h1{font-size:clamp(2.6rem,4.55vw,9rem);line-height:.99;letter-spacing:-.061em;text-wrap:balance}
-.decision-head p{max-width:55ch;line-height:1.55;color:#ded9d2;margin-top:1.15rem}
+.decision-head h1{overflow-wrap:anywhere}
+.decision-head p{line-height:1.55;color:#ded9d2;margin-top:1.15rem}
 .decision-head .work-back,.decision-head .work-back .ic{color:var(--gold)}
 .decision,.decision-notes,.library-kit,.resources{--muted:#554f45;--bronze:#785322}
 .decision{padding:2.1rem var(--pad) 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -18,22 +18,22 @@
 .scope-choices button{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:1.35rem 1.55rem;position:relative}
 .scope-choices button+button{border-left:1px solid #bcb6aa}
 .scope-choices button:hover,.path-list button:hover,.car-set button:hover{background:#f2ebdf}
-.scope-choices button span{font-size:.86rem;line-height:1.1;letter-spacing:.06em;color:var(--bronze)}
+.scope-choices button span{font-size:var(--small);line-height:1.1;letter-spacing:.06em;color:var(--bronze)}
 .scope-choices button strong{display:block;font-size:clamp(1.32rem,2vw,3.6rem);font-weight:490;letter-spacing:-.043em;margin:.35em 0 .2em;line-height:1.17}
-.scope-choices button small{display:block;font-size:.86rem;line-height:1.45;color:var(--muted);max-width:38ch}
+.scope-choices button small{display:block;font-size:var(--small);line-height:1.45;color:var(--muted);max-width:38ch}
 .scope-choices b{border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:transparent;border:1px solid #b9b2a7;width:1.45rem;height:1.45rem}
 .scope-choices [aria-pressed=true],.scope-choices [aria-pressed=true]:hover,.car-set [aria-pressed=true],.car-set [aria-pressed=true]:hover{background:#23221f;color:white}
 .scope-choices [aria-pressed=true] span{color:var(--gold)}
 .scope-choices [aria-pressed=true] b{color:#151411;background:var(--gold)}
 .scope-choices [aria-pressed=true] small{color:#e1dcd4}
-.d-hint,.d-edit p,.decision-finish p,.resources p,.library-kit p,.fleet-info p{color:var(--muted);font-size:.92rem;line-height:1.58;margin:1em 0}
+.d-hint,.d-edit p,.decision-finish p,.resources p,.library-kit p,.fleet-info p{color:var(--muted);font-size:1rem;line-height:1.6;margin:1em 0}
 .d-split{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:5.1vw;align-items:start;margin:2.4rem 0 3rem}
-.decision h2,.library-kit h2,.resources h2{font-size:clamp(1.6rem,2.35vw,5rem);display:flex;align-items:baseline;gap:.65em;line-height:1.11;text-wrap:pretty}
-.decision h2 small{font-size:.85rem;color:var(--bronze);letter-spacing:.05em}
+.decision h2,.library-kit h2,.resources h2{font-size:var(--panel-title);display:flex;align-items:baseline;gap:.65em;line-height:1.11;text-wrap:pretty}
+.decision h2 small{font-size:var(--small);color:var(--bronze);letter-spacing:.05em}
 .d-edit>h2:not(:first-child){margin-top:1.2em;padding-top:1.1em;border-top:1px solid var(--line)}
 .d-fields,.portfolio-tools,.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.3rem;margin:1.3rem 0}
 .d-fields,.match{align-items:end}
-.d-edit label,.library-kit label,.fleet label{font-size:.86rem;min-width:0}
+.d-edit label,.library-kit label,.fleet label{font-size:var(--label);min-width:0}
 .decision :is(select,input),.library-kit input{background-color:#fff;font-variant-numeric:tabular-nums;min-height:2.8rem;padding-block:.66rem;border-color:#aca89e}
 .decision .d-fields:has([type=date]) input{min-height:3.25rem}
 .decision input:invalid{border-color:#ab3016}
@@ -47,7 +47,7 @@
 .fee-side>div{margin-top:.65em}
 .ledger,.kit-preview{color:#fff;background:radial-gradient(ellipse at top right,#343128,#1b1b19 66%);padding:2.15rem;min-width:0;border-radius:.25rem}
 .ledger{position:sticky;top:1rem;max-height:calc(100dvh - 2rem);overflow:auto;scrollbar-width:thin;scrollbar-color:#998975 #252421}
-.ledger-label,.legend-key{display:flex;align-items:center;gap:.7em;color:var(--gold);font-size:.8rem;font-weight:510;letter-spacing:.07em;text-transform:uppercase}
+.ledger-label,.legend-key{display:flex;align-items:center;gap:.7em;color:var(--gold);font-size:var(--caption);font-weight:560;letter-spacing:.065em;text-transform:uppercase}
 .ledger-label:before{content:"";height:.58rem;width:.58rem;flex:none;border-radius:50%;background:var(--gold);box-shadow:0 0 14px #e2c29388}
 .ledger .ledger-label{line-height:1.5}
 .ledger h4{font-size:1rem;font-weight:530;line-height:1.35;letter-spacing:-.01em;margin:0}
@@ -56,7 +56,8 @@
 .ledger h5+p{margin-top:0}
 .ledger>h4+.ledger-value{margin-top:.2em}
 .ledger-value{font-weight:470;line-height:1.07;letter-spacing:-.05em;font-size:clamp(1.7rem,2.65vw,5rem);margin:.6em 0 .18em;color:var(--gold)}
-.ledger p,.ledger small{color:#dedad3;font-size:.9rem;line-height:1.55;margin:.6em 0}
+.ledger p,.ledger small{color:#dedad3;font-size:var(--label);line-height:1.55;margin:.6em 0}
+.ledger p{font-size:1rem}
 .bill,.handover-date{padding:1.25em 0;border-bottom:1px solid #ffffff3d}
 .bill strong,.handover-date strong{font-size:1.34rem;font-weight:470;letter-spacing:-.04em}
 .gold-band{height:.42rem;background:#fff2;border-radius:.1em;margin:.7em 0}
@@ -70,7 +71,7 @@
 .decision-finish p{margin:0}
 .decision [role=alert],.decision .warn{color:#972d1b;font-weight:550}
 .decision-notes{margin-inline:var(--pad)}
-.decision-notes h2{font-size:clamp(1.72rem,2.3vw,4.5rem)}
+.decision-notes h2{font-size:var(--panel-title)}
 .decision-notes .actions{align-self:start}
 .decision-jump{display:none}
 .car-set{justify-content:flex-start;gap:.6rem}
@@ -88,7 +89,7 @@
 .curves .repair:not([stroke]){stroke:#fff;stroke-dasharray:7 6}
 .curves .picked:not([stroke]){stroke:var(--gold);stroke-width:5}
 .years{display:grid;grid-template-columns:repeat(5,1fr);gap:1px}
-.years button{background:#ffffff10;color:#f1eeea;border-bottom:2px solid transparent;padding:.7rem .1rem;letter-spacing:-.02em;font-size:.84rem}
+.years button{background:#ffffff10;color:#f1eeea;border-bottom:2px solid transparent;padding:.7rem .1rem;letter-spacing:-.02em;font-size:var(--small)}
 .years button:hover,.years [aria-pressed=true]{background:#ffffff20;color:var(--gold);border-color:var(--gold)}
 .legend-key{margin:1rem 0;text-transform:none;letter-spacing:normal;color:#d9d4cc}
 .fleet{border-top:1px solid var(--line);padding:2rem 0}
@@ -132,7 +133,7 @@
  .resources article,.resource-title{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1rem}
  .resources .under{grid-column:2}
  .phase-row{grid-template-columns:1fr;gap:.65em}
- .phase-row>div:last-child{font-size:.84rem}
+ .phase-row>div:last-child{font-size:var(--small)}
  .phase-row>div:first-child{display:flex;gap:1em;align-items:center;flex-wrap:wrap}
  .scope-choices button{padding:1rem}
  .decision input,.decision select,.car-set button{scroll-margin-top:5em}
@@ -141,8 +142,6 @@
  .decision-head{grid-template-columns:1fr}
  .decision-head>div:first-child{padding-right:var(--pad)}
  .decision-head>div+div{left:28%;opacity:.31}
- .decision-head h1{font-size:clamp(2.1rem,9.4vw,3.5rem)}
- .decision-head p{font-size:.93rem}
  .decision-top{align-items:start;gap:.4rem;margin-bottom:1.1rem}
  .decision-top>div{justify-content:space-between;gap:.55rem}.decision-top>div:has([data-example]){width:100%}
  .decision-top .over{justify-content:start}
@@ -158,9 +157,8 @@
  .decision .d-fields,.library-kit .d-fields{align-items:end}
  .resources .under,.resources .actions{grid-column:1}
  .ledger,.kit-preview{padding:1.25rem}
- .ledger-label{font-size:.76rem}
- .years button{font-size:.74rem}
- .phase-row>div:last-child{font-size:clamp(.68rem,3vw,.9rem)}
+ .years button{font-size:var(--caption)}
+ .phase-row>div:last-child{font-size:clamp(.75rem,3.35vw,.875rem)}
  .decision .path-list button{padding:.9rem .5rem;gap:.55em}
  .decision-finish .actions,.decision-finish .button{width:100%}
  .decision-notes{grid-template-columns:minmax(0,1fr);padding-block:2rem;gap:1.2rem}
@@ -207,8 +205,8 @@
  .all-scopes table,.all-scopes tbody{display:block}
  .all-scopes tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  .all-scopes th:first-child{grid-column:1/-1;width:auto;padding:.8rem 0 .4rem}
- .all-scopes td{padding:.6rem .2rem;font-size:.85rem}
- .all-scopes td span{display:block;font-size:.74rem;font-weight:530;margin-bottom:.3em;line-height:1.2}
+ .all-scopes td{padding:.6rem .2rem;font-size:var(--small)}
+ .all-scopes td span{display:block;font-size:var(--caption);font-weight:530;margin-bottom:.3em;line-height:1.2}
 }
 
 .scope-check{font-weight:600;color:#715020}

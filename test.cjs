@@ -87,6 +87,19 @@ async function allRoutes(browser){
         if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)a.push(el.className+' '+el.textContent.slice(0,30))
       }
       const box=q=>document.querySelector(q).getBoundingClientRect()
+      // Check actual rendered sizes after the font loads, including translated text.
+      for(const el of document.querySelectorAll('main p,footer p,footer a,.tools .button,.intro .actions .button')){
+        if(!el.clientHeight||!el.textContent.trim())continue
+        const style=getComputedStyle(el),px=parseFloat(style.fontSize)
+        const prose=el.matches('p')
+        if(px<(prose?16:14))a.push('small text '+px+'px '+el.textContent.slice(0,30))
+        if(prose&&el.textContent.trim().length>55){
+          if(parseFloat(style.lineHeight)<px*1.45-.1)a.push('tight line height '+el.textContent.slice(0,30))
+          const line=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
+          if(line>px*37)a.push('long line '+el.textContent.slice(0,30))
+        }
+      }
+      if(innerWidth<=580&&new Set([...document.querySelectorAll('.intro .actions .button')].map(el=>el.offsetHeight)).size>1)a.push('uneven mobile hero buttons')
       if(box('nav').height>box('header').height+1)a.push('nav height')
       if(box('nav').width&&(box('nav').right>=box('.tools').left||box('.logo').right>=box('nav').left))a.push('nav overlap')
       if(document.querySelector('.hero')&&box('.actions').bottom>box('.slidebar').top)a.push('hero overlap')
