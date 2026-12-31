@@ -38,7 +38,6 @@
 .decision .d-fields:has([type=date]) input{min-height:3.25rem}
 .decision input:invalid{border-color:#ab3016}
 .portfolio-tools>div{display:flex;align-items:start;flex-direction:column;justify-content:end;gap:.5em}
-.portfolio-tools .under{padding:.2em 0}
 .match{margin:0;padding:.95rem 0 1.1rem;border:0;border-bottom:1px solid var(--line);min-width:0;align-items:start}
 .match legend{float:left;grid-column:1/-1;padding:0;font-size:1.06rem;font-weight:520;letter-spacing:-.022em}
 .match{row-gap:.5rem}
@@ -89,7 +88,7 @@
 .curves .repair:not([stroke]){stroke:#fff;stroke-dasharray:7 6}
 .curves .picked:not([stroke]){stroke:var(--gold);stroke-width:5}
 .years{display:grid;grid-template-columns:repeat(5,1fr);gap:1px}
-.years button{background:#ffffff10;color:#f1eeea;border-bottom:2px solid transparent;padding:.7rem .1rem;letter-spacing:-.02em;font-size:var(--small)}
+.years button{min-height:var(--tap);background:#ffffff10;color:#f1eeea;border-bottom:2px solid transparent;padding:.7rem .1rem;letter-spacing:-.02em;font-size:var(--small)}
 .years button:hover,.years [aria-pressed=true]{background:#ffffff20;color:var(--gold);border-color:var(--gold)}
 .legend-key{margin:1rem 0;text-transform:none;letter-spacing:normal;color:#d9d4cc}
 .fleet{border-top:1px solid var(--line);padding:2rem 0}
@@ -163,7 +162,7 @@
  .decision-finish .actions,.decision-finish .button{width:100%}
  .decision-notes{grid-template-columns:minmax(0,1fr);padding-block:2rem;gap:1.2rem}
  .decision-notes .actions{flex-direction:column;align-items:start}
- .decision-finish .actions{gap:.8em 1.5em}
+ .decision-finish .actions{gap:.75rem 1.5rem;justify-content:center}
  .portfolio-tools,.d-fields:has([type=date]){grid-template-columns:1fr}
 }
 @media(max-width:440px){

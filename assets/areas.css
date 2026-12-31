@@ -1,5 +1,5 @@
 /* Local planning and service answers use the same page gutters as the commercial entrance. */
-body .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:.8em;font-size:var(--small);line-height:1.45;margin-bottom:clamp(1.5rem,2.3vw,2rem);color:#e4ded3}
+body .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:0 .8em;font-size:var(--small);line-height:1.45;margin-block:-.75rem clamp(.75rem,2.3vw - .75rem,1.25rem);color:#e4ded3}
 .crumb .way{width:.88em;height:.88em;color:var(--gold)}
 .crumb a:hover,.location-head .under:hover{color:var(--gold)}
 .detail.location-head{grid-template-columns:1.14fr 1fr}
@@ -37,7 +37,7 @@ body .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:.8em;font-size:va
 .community>p{margin-top:2em}
 .project-pick{background:#ebe5d9;display:grid;align-items:end;grid-template-columns:minmax(0,1fr) minmax(25rem,1.1fr) auto;gap:.97em 1.65em;padding:2.15rem var(--pad)}
 .project-pick label{min-width:0}
-.project-pick :is(input,select),.project-pick .button{min-height:3.45rem}
+.project-pick :is(input,select){min-height:var(--action)}
 .project-pick p{grid-column:1/-1;font-size:1rem}
 .project-pick .button{align-self:end}
 .market-grid{margin-top:2.15em}

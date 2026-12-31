@@ -62,19 +62,24 @@ const photo=(id,mode)=>photoTag(id,fr,mode)
 const over=txt=>`<div class="over">${txt}</div>`
 const relatedLinks=makeLinks({pages,tools:workPages,url,t,i})
 const work=commercial({t,url,over,ask,photo,relatedLinks})
-const header=id=>`<a class="skip" href="#main">${t('Skip to content|Aller au contenu')}</a>
+const header=id=>{
+const service=pages[id]&&id!=='jobs'?id:''
+return `<a class="skip" href="#main">${t('Skip to content|Aller au contenu')}</a>
 <header>${logo}
 <nav id="nav" aria-label="${t('Main|Principal')}">
+<div class="menu-actions">
+${ask(service,quote,'button gold')}
+${ask('repairs',t('Request service|Demander un service'),'button outline')}
+</div>
 ${mega(t('Products|Produits'),groups.slice(0,2))}
 ${mega('Services',groups.slice(2))}
 <a href="${url('modernization')}">${t('Modernization|Modernisation')}</a>
 <a href="${url('interiors')}">${t('Interiors|Design intérieur')}</a>
 ${areaLink()}
 <details class="menu work-menu"><summary>${t('Resources|Ressources')} ${i('chev')}</summary><div><a href="${url('about')}">${t('About Elevated|À propos')}</a>${work.toolsMenu}${links(more,true)}</div></details>
-${ask('repairs',t('Request service|Demander un service'),'button outline mobile-action')}
-${ask('',t('Get a quote|Demander une soumission'),'button gold mobile-action')}
 </nav>
-<div class="tools">${language(id,true)}${ask()}<button id="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu">${i('menu')}${i('close')}</button></div></header>`
+<div class="tools">${language(id,true)}${ask(service)}<button id="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu">${i('menu')}${i('close')}</button></div></header>`
+}
 const footerGroup=(id,title,items)=>`<div role="navigation" aria-labelledby="foot-${id}"><div class="foot-label" id="foot-${id}">${t(title)}</div>${items}</div>`
 const footer=id=>`<footer><div class="footmain"><div>${logo}<p>${t('Tell us where your building is in Canada. We’ll check equipment eligibility, service availability and timing.|Indiquez l’emplacement de votre immeuble au Canada. Nous vérifierons les appareils admissibles, la disponibilité du service et les délais.')}</p>${ask('',t('Contact Elevated|Joindre Elevated'),'under')}</div>
 ${footerGroup('products','Products|Produits',links(products.slice(0,5)))}${footerGroup('services','Services',links(support)+areaLink())}
@@ -118,11 +123,12 @@ const adPreview=`<div class="ad-preview"><div>${photo('advertising')}<img alt="$
 <small>${t('Portrait JPG, PNG or WebP · 8 MB max. Your image stays on this device and clears when you leave this page.|JPG, PNG ou WebP vertical · 8 Mo max. Votre image reste sur cet appareil et s’efface à la sortie de la page.')}</small><span role="status"></span></div></div>`
 function detail(s){
 let {id,group,desc,opts,note}=s
+const secondary=work.detailCta(id)
 let cta=id==='jobs'?t('Check openings|Consulter les postes'):id==='interiors'?t('Design your cab in 3D|Créer votre cabine en 3D'):id==='repairs'?t('Request service|Demander un service'):quote
 return `<section class="detail">
 <div class="story"><div class="crumb" role="navigation" aria-label="${t('Breadcrumb|Fil d’Ariane')}"><a href="${url()}">${t('Home|Accueil')}</a>${i('next')}<span>${label(id)}</span></div>
 <h1>${serviceHeadings[id]?.[fr?'fr':'en']??serviceName(s,t)}</h1><p>${t(desc)}</p>
-<div class="actions service-actions">${id==='jobs'||id==='interiors'?`<a class="button gold" href="#${id==='jobs'?'board':'studio'}">${cta}${i('down')}</a>`:ask(id,cta)}${work.detailCta(id)}</div></div>
+<div class="actions service-actions">${id==='jobs'||id==='interiors'?`<a class="button gold" href="#${id==='jobs'?'board':'studio'}">${cta}${i('down')}</a>`:ask(id,cta)}${secondary?`<div class="service-links">${secondary}</div>`:''}</div></div>
 ${id==='advertising'?adPreview:`<div class="visual ${id}">${photo(id)}</div>`}</section>
 ${id==='jobs'?board:`${id==='interiors'?makeStudio(t,ask,over,photo,true):id==='modernization'?planner(t,over,ask):''}
 ${id==='monitoring'?work.report():''}

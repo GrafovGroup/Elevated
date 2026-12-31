@@ -30,7 +30,14 @@ function toggleNav(open){
   burger.setAttribute('aria-expanded',String(open))
   if(!open)menus.forEach(m=>m.open=false)
 }
-burger.onclick=()=>{toggleNav(!nav.classList.contains('active'));if(nav.classList.contains('active'))$('summary',nav).focus()}
+burger.onclick=()=>{
+  const open=!nav.classList.contains('active')
+  toggleNav(open)
+  if(open){
+    nav.scrollTop=0
+    $('.menu-actions a',nav).focus({preventScroll:true})
+  }
+}
 menus.forEach(m=>m.addEventListener('toggle',()=>{if(m.open)menus.forEach(other=>{if(m!==other)other.open=false})}))
 document.addEventListener('click',e=>{if(!e.target.closest('nav,#burger')||e.target.closest('nav a'))toggleNav(false)})
 document.addEventListener('keydown',e=>{

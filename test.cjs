@@ -87,6 +87,19 @@ async function allRoutes(browser){
         if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)a.push(el.className+' '+el.textContent.slice(0,30))
       }
       const box=q=>document.querySelector(q).getBoundingClientRect()
+      // Standalone actions need room to tap. Inline links in prose use the text line.
+      for(const el of document.querySelectorAll('.button,.under,.tools a,.back,.work-back,.filters button,.stepper button,.site-fields button,.plan-reset,.sw-select label,.cab-actions button,.scene-tools button,.cab-history button')){
+        if(!el.offsetHeight||el.closest('details:not([open])'))continue
+        const primary=el.matches('main .button')
+        if(el.offsetWidth<44||el.offsetHeight<(primary?56:44))a.push('small target '+(el.innerText||el.ariaLabel||el.className).slice(0,32))
+      }
+      if(innerWidth<=580){
+        for(const el of document.querySelectorAll('.story .actions .button,.cab-actions .button,.plan-output .button,.project-actions .button,.decision-finish .button,.short-contact .button,#edit .button')){
+          const group=el.parentElement,style=getComputedStyle(group)
+          const available=group.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
+          if(el.offsetWidth&&Math.abs(el.offsetWidth-available)>1)a.push('uneven mobile CTA '+el.innerText)
+        }
+      }
       // Check actual rendered sizes after the font loads, including translated text.
       for(const el of document.querySelectorAll('main p,footer p,footer a,.tools .button,.intro .actions .button')){
         if(!el.clientHeight||!el.textContent.trim())continue
@@ -137,7 +150,11 @@ async function journey(browser,width,fr){
  const check=async(q,v)=>assert.equal(await p.inputValue(q),v)
  const click=async q=>{await p.locator(q).first().click()}
  await p.goto(base)
- if(width<1041)await click('#burger')
+ if(width<1041){
+   await click('#burger')
+   assert.ok(await p.locator('.menu-actions .gold:focus').count())
+   assert.deepEqual(await p.locator('.menu-actions a').evaluateAll(links=>links.map(a=>a.offsetWidth>=44&&a.offsetHeight>=44)),[true,true])
+ }
  await click('.menu summary')
  await click('nav a[href$="/stairlifts/"]')
  await p.waitForURL('**/stairlifts/')

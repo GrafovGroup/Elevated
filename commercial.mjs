@@ -57,7 +57,7 @@ export function commercial({t,url,over,ask,photo,relatedLinks}){
  <div><label for="n-${key}">${t(label)}</label><div class="stepper"><button type="button" data-inc="-1" aria-label="${t('Decrease|Réduire')} · ${t(label)}">−</button><input id="n-${key}" type="number" data-key="${key}" inputmode="numeric" min="${min}" max="${max}" value="${value}" required><button type="button" data-inc="1" aria-label="${t('Increase|Augmenter')} · ${t(label)}">+</button></div></div>
  <input type="range" min="${min}" max="${sliderMax}" value="${value}" data-range="${key}" step="${key==='reserve'?5000:1}" aria-label="${t(label)} · ${t('Slider|Curseur')}"></div>`
  const group=(key,label,values)=>`<fieldset class="sw-select"><legend>${t(label)}</legend><div>${values.map(([id,name],j)=>`<label><input type="radio" name="${key}" data-key="${key}" value="${id}" ${j===(key==='term'?1:0)?'checked':''}><span>${t(name)}</span></label>`).join('')}</div></fieldset>`
- const attach=(label)=>`<button type="button" class="button gold" data-attach>${t(label)} ${i('ne')}</button>`
+ const attach=(label,tone='ink')=>`<button type="button" class="button ${tone}" data-attach>${t(label)} ${i('ne')}</button>`
  const exportBtn=(name='Download CSV|Télécharger le CSV')=>`<button type="button" class="under" data-export>${t(name)} ${i('down')}</button>`
  const printBtn=`<button type="button" data-print class="under">${t('Print / PDF|Imprimer / PDF')}</button>`
  const reset=`<button type="button" class="plan-reset" data-reset>${i('modern')}${t('Reset|Réinitialiser')}</button>`
@@ -89,7 +89,7 @@ export function commercial({t,url,over,ask,photo,relatedLinks}){
  ${cap?'':`<div class="period">${group('period','Display|Affichage',[[12,'Year|Année'],[1,'Month|Mois']])}</div>`}</div>
  <p data-sequence-warning role="status" hidden></p><div data-graphic></div><div data-ledger></div>
  <div class="plan-comparison" data-compare-row hidden><p></p><button type="button" data-revert>${t('Restore original|Rétablir la version initiale')}</button></div>
- <div class="project-actions">${attach(cap?'Review this project|Réviser ce projet':'Request a contract|Demander un contrat')}<button type="button" data-pin class="under">${i('plus')}${t('Compare|Comparer')}</button></div>
+ <div class="project-actions">${attach(cap?'Review this project|Réviser ce projet':'Request a contract|Demander un contrat','gold')}<button type="button" data-pin class="under">${i('plus')}${t('Compare|Comparer')}</button></div>
  </div></div>
  <div class="work-foot">${link(cap?'repair-or-modernize':'compare-contracts')}<a class="return-settings js" href="#settings">${i("up")}${t("Adjust estimate|Ajuster les montants")}</a><div class="actions js">${exportBtn()}${printBtn}</div>
  ${ask(service,t('Skip to a quote|Demander un prix directement'),'under')}</div>
@@ -113,7 +113,7 @@ export function commercial({t,url,over,ask,photo,relatedLinks}){
  <div class="js"><datalist id="contract-cities">${cityOptions(t)}</datalist>${siteRow}<div data-sites></div><div class="add-site"><button type="button" class="under" data-add>${i('plus')} ${t('Add a building|Ajouter un immeuble')}</button><strong role="status" data-count></strong></div>
  <div class="work-pair">${choice('coverage','Scope to price|Couverture à chiffrer',[[1,'Preventive visits|Visites préventives'],[2,'Visits and labour|Visites et main-d’œuvre'],[3,'Visits, labour and parts|Visites, main-d’œuvre et pièces']])}
  ${choice('report','Reporting|Rapports',[[1,'By building|Par immeuble'],[2,'One portfolio report|Rapport consolidé'],[3,'Both|Les deux']])}</div>
- ${alert}<div class="actions"><button type="button" class="under" data-match>${t('Compare coverage|Comparer les contrats')} ${i('ne')}</button>${attach('Review contract request|Vérifier la demande')}<button type="button" class="button ink" data-calculate>${t('Estimate these elevators|Estimer pour ce parc')} ${i('ne')}</button>${exportBtn()}${printBtn}</div>${explanation}</div></section>
+ ${alert}<div class="actions">${attach('Review contract request|Vérifier la demande')}<button type="button" class="under" data-match>${t('Compare coverage|Comparer les contrats')} ${i('ne')}</button><button type="button" class="under" data-calculate>${t('Estimate these elevators|Estimer pour ce parc')} ${i('ne')}</button>${exportBtn()}${printBtn}</div>${explanation}</div></section>
  <section class="method"><h2>${t('Compare contracts on equal terms.|Comparez les mêmes services.')}</h2><div>
  <p>${t('Ask for a visit schedule, labour hours, service records and an equipment list for each building. Identify who pays for travel, testing, after-hours calls and parts that are no longer manufactured.|Demandez un calendrier, les heures de travail, les rapports et la liste des appareils de chaque immeuble. Précisez qui paie les déplacements, les essais, les appels hors horaire et les pièces retirées du marché.')}</p>
  <h3>${t('Coordinating renewal dates|Coordonner les dates de renouvellement')}</h3>

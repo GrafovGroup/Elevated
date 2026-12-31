@@ -27,7 +27,7 @@ html:not(.nojs) .request-fallback{display:none}
 [data-sequence-warning]{padding:1em;border-left:3px solid #94351f;color:#742916;line-height:1.45;background:#fcf0e2}
 @media (max-width:980px){.company{grid-template-columns:minmax(0,1fr);gap:3em}.company-head img{max-height:36vh}}
 @media (max-width:760px){
- .hero.commercial .intro .actions .button{white-space:normal;line-height:1.25;text-wrap:balance;text-align:center;min-height:4.4em;padding-inline:.7em}
+ .hero.commercial .intro .actions .button{white-space:normal;line-height:1.25;padding:.55em .7em}
  .hero .intro .repair-link{margin-top:.45rem}
  .hero.commercial{padding-top:clamp(12rem,29svh,21rem)}
  .hero.commercial .intro .actions .ic{flex-shrink:0}
@@ -59,11 +59,14 @@ picture.responsive>source{display:none}
 
 /* Navigation and service links shared with the commercial tools. */
 .work-menu>div a:nth-child(7){border-top:1px solid #ffffff36}
-.service-actions{gap:.85em 1.35em}
-.work-cta{color:var(--gold)}
-@media(max-width:1260px){.service-actions{flex-direction:column;align-items:start}}
+.service-actions{flex-direction:column;align-items:start}
+.service-links{display:flex;gap:.5rem 1.5rem;flex-wrap:wrap;max-width:100%}
+.work-cta,.work-head .actions .under{color:var(--gold);font-size:var(--label)}
+@media(max-width:580px){
+ .service-links{display:grid;width:100%;gap:.25rem}
+ .service-links .under,.work-head .actions .under{justify-content:space-between;min-height:3rem;width:100%;border-color:#ffffff52}
+}
 @media(max-width:1040px){.work-menu>div a{white-space:normal}}
-@media(max-width:620px){.work-cta{font-size:.95em}}
 @media(min-width:1041px){
  .menu.work-menu>div{left:auto;right:-2em;min-width:21em}
  .menu.mega>div{max-width:61vw}
